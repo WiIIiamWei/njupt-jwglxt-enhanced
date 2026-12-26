@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         南邮教务 · Miuix
 // @namespace    local.njupt.miuix
-// @version      7.15.1
+// @version      7.15.3
 // @description  整页教务工作台、课程周历与日程、图表与成绩、考试、选课、申请、信息维护和评价。
 // @license      MIT
 // @homepageURL  https://github.com/WiIIiamWei/njupt-jwglxt-enhanced
@@ -27370,42 +27370,42 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     return safeRoute(node.getAttribute("href"));
   }
   function useWorkspace(reset) {
-    const tabs = shallowRef([]), current = ref(""), loading = ref(""), problem = ref("");
-    const refs = /* @__PURE__ */ new Map();
+    const tabs = shallowRef([]), current = ref("");
+    const active = /* @__PURE__ */ __name(() => tabs.value.find((t) => t.key === current.value), "active");
     let serial = 0;
-    const select = /* @__PURE__ */ __name((id2) => {
-      current.value = id2;
+    const select = /* @__PURE__ */ __name((tab) => {
+      current.value = tab.key;
       reset();
+      if (tab.status.value !== "ready") return;
       nextTick(() => {
         try {
-          refs.get(id2)?.contentWindow?.dispatchEvent(new Event("resize"));
+          tab.frame?.contentWindow?.dispatchEvent(new Event("resize"));
         } catch {
         }
       });
     }, "select");
-    function remove2(id2) {
-      tabs.value = tabs.value.filter((t) => t.key !== id2);
-      refs.delete(id2);
-      if (current.value === id2) current.value = "";
-      if (problem.value === id2) problem.value = "";
-      if (loading.value === id2) loading.value = "";
+    function remove2(tab) {
+      clearTimeout(tab.timer);
+      tabs.value = tabs.value.filter((t) => t !== tab);
+      if (current.value === tab.key) current.value = "";
     }
     __name(remove2, "remove");
     function visit(row) {
-      if (tabs.value.some((t) => t.key === row.key)) {
-        select(row.key);
-        return;
-      }
+      const existing = tabs.value.find((t) => t.key === row.key);
+      if (existing) return select(existing);
       const src = menuRoute(row.node);
       const forms = src ? [] : [...document.forms].filter((f) => f.target === "_blank" && safeRoute(f.getAttribute("action")) && !f.querySelector("input[type=password],input[type=file]") && (f.matches("#form_index,#formMenu,#menuForm,#form1,#form") || f.querySelector("[name=gnmkdm],[name=su],[name=gnmkdmKey]")));
       if (!src && !forms.length) {
         row.node.click();
         return;
       }
-      const key4 = row.key, name2 = "nyTab" + ++serial;
-      tabs.value = [...tabs.value, { ...row, name: name2, src }];
-      loading.value = key4;
-      select(key4);
+      const name2 = "nyTab" + ++serial;
+      const tab = { ...row, name: name2, src, status: ref("loading") };
+      tab.timer = setTimeout(() => {
+        tab.status.value = "problem";
+      }, 12e3);
+      tabs.value = [...tabs.value, tab];
+      select(tab);
       if (!src) nextTick(() => {
         const original = forms.map((f) => [f, f.target]);
         try {
@@ -27415,56 +27415,54 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
           for (const [f, value2] of original) if (f.target === name2) f.target = value2;
         }
       });
-      setTimeout(() => {
-        if (loading.value === key4) problem.value = key4;
-      }, 12e3);
     }
     __name(visit, "visit");
-    function loaded(t, el) {
-      try {
-        if (el.contentWindow.location.href === "about:blank") return;
-        if (!el.contentDocument?.body) {
-          problem.value = t.key;
-          return;
-        }
-        if (loading.value === t.key) loading.value = "";
-        if (problem.value === t.key) problem.value = "";
-      } catch {
-        problem.value = t.key;
-      }
+    function loaded(t, event) {
+      const doc2 = event.currentTarget.contentDocument;
+      if (doc2?.URL === "about:blank") return;
+      const status = doc2?.body ? "ready" : "problem";
+      clearTimeout(t.timer);
+      if (event.type === "load" && status === "ready" && t.status.value === "loading") {
+        t.timer = setTimeout(() => {
+          t.status.value = "ready";
+        }, 300);
+      } else t.status.value = status;
     }
     __name(loaded, "loaded");
     function render(visible3) {
+      const tab = active();
       return h("div", { class: "work-surface", style: { display: visible3 ? "flex" : "none" } }, [
         h("div", { class: "work-tabs" }, tabs.value.map((t) => h("div", { key: t.key, class: ["work-tab", { active: t.key === current.value }] }, [
-          h("button", { type: "button", onClick: /* @__PURE__ */ __name(() => select(t.key), "onClick") }, t.title),
-          h("button", { type: "button", "aria-label": "关闭" + t.title, onClick: /* @__PURE__ */ __name(() => remove2(t.key), "onClick") }, "×")
+          h("button", { type: "button", onClick: /* @__PURE__ */ __name(() => select(t), "onClick") }, t.title),
+          h("button", { type: "button", "aria-label": "关闭" + t.title, onClick: /* @__PURE__ */ __name(() => remove2(t), "onClick") }, "×")
         ]))),
-        problem.value === current.value && current.value ? h("div", { class: "work-status" }, [
+        tab?.status.value === "problem" ? h("div", { class: "work-status" }, [
           "页面尚未显示。",
           h(Y, { onClick: /* @__PURE__ */ __name(() => {
-            const origin = tabs.value.find((t) => t.key === current.value);
-            if (origin?.node.isConnected) origin.node.click();
+            if (tab.node.isConnected) tab.node.click();
           }, "onClick") }, () => "由学校打开")
-        ]) : loading.value === current.value && current.value ? h("div", { class: "work-status", role: "status" }, "正在加载…") : null,
+        ]) : tab?.status.value === "loading" ? h("div", { class: "work-status", role: "status" }, "正在加载…") : null,
         ...tabs.value.map((t) => h("iframe", {
           key: t.key,
           name: t.name,
           src: t.src || void 0,
           title: t.title,
           class: "work-frame",
-          ref: /* @__PURE__ */ __name((el) => el ? refs.set(t.key, el) : refs.delete(t.key), "ref"),
-          onLoad: /* @__PURE__ */ __name((e) => loaded(t, e.target), "onLoad"),
-          style: { display: current.value === t.key ? "block" : "none" }
+          ref: /* @__PURE__ */ __name((el) => {
+            t.frame = el;
+          }, "ref"),
+          onLoad: /* @__PURE__ */ __name((e) => loaded(t, e), "onLoad"),
+          onNyReady: /* @__PURE__ */ __name((e) => loaded(t, e), "onNyReady"),
+          style: { display: current.value === t.key ? "block" : "none", visibility: t.status.value === "loading" ? "hidden" : "" }
         }))
       ]);
     }
     __name(render, "render");
     function list() {
-      return tabs.value.length ? h("div", { class: "opened" }, [h("small", "已打开"), ...tabs.value.map((t) => h("button", { type: "button", class: "navitem", onClick: /* @__PURE__ */ __name(() => select(t.key), "onClick"), "aria-pressed": current.value === t.key }, t.title))]) : null;
+      return tabs.value.length ? h("div", { class: "opened" }, [h("small", "已打开"), ...tabs.value.map((t) => h("button", { type: "button", class: "navitem", onClick: /* @__PURE__ */ __name(() => select(t), "onClick"), "aria-pressed": current.value === t.key }, t.title))]) : null;
     }
     __name(list, "list");
-    const title = /* @__PURE__ */ __name(() => tabs.value.find((t) => t.key === current.value)?.title || "教务工作台", "title");
+    const title = /* @__PURE__ */ __name(() => active()?.title || "教务工作台", "title");
     return { visit, render, list, current, title };
   }
   function independentNav(icon2) {
@@ -28952,15 +28950,33 @@ html[data-nymx=on] body :is(.alert-danger,.alert-error):not([data-ny-notice] *){
 }
 @media(prefers-reduced-motion:reduce){html[data-nymx=on] body [data-ny-notice] *{transition:none!important;animation:none!important}}
 
+/* The school's backdrop plugin sizes both layers to the busy form. Keep
+   their hit areas intact, even while suppressing flashes for fast requests. */
+html[data-nymx=on] body :is(.widget-backdrop,.blockUI.blockOverlay,.loadmask){
+ background:var(--ny-overlay)!important
+}
+@keyframes ny-defer-mask{from,to{filter:opacity(0)}}
+html[data-nymx=on] body :is(.widget-backdrop,.widget-backdrop-loading){
+ filter:none;animation:ny-defer-mask .15s
+}
+html[data-nymx=on] body .widget-backdrop-loading{background:transparent!important}
+html[data-nymx=on] body .widget-backdrop-loading .image:has(+ .msg:not(:empty)) .icon-spinner{display:none}
+html[data-nymx=on] body .widget-backdrop-loading .msg:not(:empty){
+ width:fit-content;max-width:calc(100% - 16px);margin-inline:auto;overflow-wrap:anywhere
+}
+
 /* jqGrid reuses this element and controls its visibility during each request. */
 html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading]){
  position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
  width:max-content!important;max-width:calc(100vw - 32px)!important;height:auto!important;
- margin:0!important;padding:16px 22px!important;box-sizing:border-box;
+ margin:0!important;z-index:1035;pointer-events:none
+}
+html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty)){
+ padding:16px 22px!important;box-sizing:border-box;
  border:1px solid var(--ny-line)!important;border-radius:19px!important;
  color:var(--ny-text)!important;background:var(--ny-surface)!important;
  font:500 15px/1.6 MiSans,"Microsoft YaHei",system-ui,sans-serif!important;text-shadow:none!important;
- box-shadow:0 12px 46px #0003!important;z-index:1035;pointer-events:none;
+ box-shadow:0 12px 46px #0003!important;
 }
 html[data-nymx=on] body [data-ny-loading] :is(div,span,p){background:none!important;border:none!important;color:inherit!important;padding:0!important;margin:0!important;display:inline}
 html[data-nymx=on] body :is(#loading_status,.bootbox .loading-spinner,.bootbox .loading-spinner span){
@@ -28974,7 +28990,7 @@ html[data-nymx=on] :is(#loading_status,.bootbox .loading-spinner) .icon-spinner{
 html[data-nymx=on] body [data-ny-notice=loading] .modal-dialog{width:min(290px,calc(100vw - 32px))!important}
 html[data-nymx=on] body [data-ny-notice=loading] [data-ny-notice-box]::before,
 html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before,
-html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner)::before{
+html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty),#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner)::before{
  content:""!important;display:inline-block!important;box-sizing:border-box!important;
  width:20px!important;height:20px!important;margin:0 11px 0 0!important;vertical-align:middle;
  border-radius:50%;border:3px solid var(--ny-line);border-top-color:var(--ny-blue);
@@ -28986,7 +29002,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
 }
 @keyframes ny-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:no-preference){
- html[data-nymx=on] :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner,
+ html[data-nymx=on] :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty),#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner,
    [data-ny-notice=loading] [data-ny-notice-box],[data-ny-notice=loading][data-ny-notice-box])::before{animation:ny-spin .8s linear infinite}
 }
 }
@@ -29055,7 +29071,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       closeSelector = ".close,.ny-dismiss,.ui-dialog-titlebar-close,.swal2-close,.layui-layer-close,.jconfirm-closeIcon,.bootstrap-dialog-close-button button";
       negative = /^(?:取消|返回|关闭|否|放弃|不再提醒|稍后|cancel|no|close)$/i;
       label2 = /* @__PURE__ */ __name((n) => (n?.value || n?.textContent || n?.title || "").replace(/\s/g, ""), "label");
-      loadingText = /^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|数据加载中)[.…，,]*(?:请稍[候后][.…]*)?$/;
+      loadingText = /^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|正在(?:处理|提交|保存)中?|(?:(?:数据)?加载|处理|提交|保存)中)[.…，,]*(?:请稍[候后][.…]*)?$/;
       loadingRoots = ".blockUI.blockMsg,.loadmask-msg,.loading,#loading,[role=status]";
       __name(styleLoading, "styleLoading");
       frame2 = ".modal-content,.ui-dialog,.layui-layer,.sweet-alert,.swal2-popup,.swal-modal,.jconfirm-box,dialog";
@@ -33013,7 +33029,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   init_site();
 
   // src/theme.css
-  var theme_default = "/* Shared by the school DOM and the script's shadow roots. */\nhtml:is([data-nymx=on],[data-ny-login]) {\n  --ny-bg: #f5f6f9;\n  --ny-emblem: #0b3190;\n  --ny-rail: #edf0f6;\n  --ny-surface: #fff;\n  --ny-subtle: #f7f9fd;\n  --ny-control: #f0f3f8;\n  --ny-header: #edf3fc;\n  --ny-line: #e8edf5;\n  --ny-outline: #aab7cb;\n  --ny-text: #172237;\n  --ny-body: #455770;\n  --ny-sub: #62728a;\n  --ny-blue: #1666d5;\n  --ny-primary: #2168d8;\n  --ny-tint: #e7f0ff;\n  --ny-hover: #eff5ff;\n  --ny-success: #067456;\n  --ny-success-bg: #ddf7ed;\n  --ny-danger: #b63043;\n  --ny-danger-bg: #ffecee;\n  --ny-warning: #89500b;\n  --ny-warning-bg: #fff1da;\n  --ny-purple: #6747bd;\n  --ny-purple-bg: #ece5ff;\n  --ny-glass: #ffffffbd;\n  --ny-backdrop: #111e33;\n  --ny-overlay: #16294355;\n}\n\n@media screen and (prefers-color-scheme: dark) {\n  html:is([data-nymx=on],[data-ny-login]) {\n    color-scheme: dark;\n    --ny-bg: #121316;\n    --ny-emblem: #fff;\n    --ny-rail: #1b1d23;\n    --ny-surface: #22242a;\n    --ny-subtle: #1c1e24;\n    --ny-control: #30343e;\n    --ny-header: #2b303b;\n    --ny-line: #3a414e;\n    --ny-outline: #8795aa;\n    --ny-text: #f4f6fb;\n    --ny-body: #ced7e6;\n    --ny-sub: #b0bbce;\n    --ny-blue: #91c1ff;\n    --ny-tint: #21395c;\n    --ny-hover: #2b374b;\n    --ny-success: #73e3bf;\n    --ny-success-bg: #163e35;\n    --ny-danger: #ff9ba8;\n    --ny-danger-bg: #482730;\n    --ny-warning: #ffcb80;\n    --ny-warning-bg: #45321e;\n    --ny-purple: #c7b0ff;\n    --ny-purple-bg: #382d53;\n    --ny-glass: #171d29bd;\n    --ny-backdrop: #02050a;\n    --ny-overlay: #02050a99;\n    background-color: var(--ny-bg);\n  }\n\n  /* Bootstrap, jqGrid and Chosen also supply their own light surfaces. */\n  html[data-nymx=on] :is(.panel,.panel-body,.modal-content,.modal-body,.ui-dialog-content,\n    .layui-layer-content,.well,.list-group-item,.ui-widget-content,.ui-widget-header,.tab-content,\n    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content) {\n    color: var(--ny-text);\n    background-color: var(--ny-surface);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.form-control,.input-group-addon,.chosen-single,.chosen-search input,\n    .select2-selection,.ui-pg-selbox,.ui-pg-input) {\n    color: var(--ny-text);\n    background-color: var(--ny-control);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.chosen-container,.select2-container) :is(.chosen-single,.chosen-drop,.select2-selection__rendered) {\n    color: var(--ny-text);\n    background-image: none;\n    text-shadow: none;\n  }\n  html[data-nymx=on] :is(.table-striped>tbody>tr:nth-of-type(odd),.ui-jqgrid .ui-priority-secondary) {\n    background-color: var(--ny-subtle);\n  }\n  html[data-nymx=on] :is(.table-hover>tbody>tr:hover,.ui-state-hover) {\n    background-color: var(--ny-hover);\n  }\n  html[data-nymx=on] :is(.ui-jqgrid tr.jqgrow,.form-group label,.table td) {\n    color: inherit;\n  }\n  html[data-nymx=on] :is(a:not(.btn,.label),.text-primary,.text-info) {color:var(--ny-blue)}\n  html[data-nymx=on] :is(.text-muted,.help-block) {color:var(--ny-sub)}\n  html[data-nymx=on] :is(input,textarea)::placeholder {color:var(--ny-sub)!important}\n  html[data-nymx=on] :is(.text-danger,.red,.has-error .help-block) {color:var(--ny-danger)}\n  html[data-nymx=on] .text-success {color:var(--ny-success)}\n  html[data-nymx=on] .text-warning {color:var(--ny-warning)}\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).success,\n  html[data-nymx=on] :is(.table tr.success>td,.alert-success) {\n    background-color: var(--ny-success-bg);\n    color: var(--ny-success);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).danger,\n  html[data-nymx=on] :is(.table tr.danger>td,.alert-danger) {\n    background-color: var(--ny-danger-bg);\n    color: var(--ny-danger);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).warning,\n  html[data-nymx=on] :is(.table tr.warning>td,.alert-warning) {\n    background-color: var(--ny-warning-bg);\n    color: var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).info,\n  html[data-nymx=on] :is(.table tr.info>td,.alert-info) {\n    background-color: var(--ny-tint);\n    color: var(--ny-blue);\n  }\n\n  html[data-nymx=on] :is(.breadcrumb,.popover,.popover-title,pre,.progress,.ui-menu,.ui-tooltip) {\n    background:var(--ny-control);color:var(--ny-text);border-color:var(--ny-line);\n  }\n  html[data-nymx=on] :is(.breadcrumb>.active,.dropdown-header),html[data-nymx=on] .breadcrumb>li+li::before {color:var(--ny-sub)}\n  html[data-nymx=on] :is(hr,.pagination>li>a,.pagination>li>span,.alert) {border-color:var(--ny-line)}\n  html[data-nymx=on] .dropdown-menu .divider {background:var(--ny-line)}\n  html[data-nymx=on] :is(.badge,.progress-bar) {background:var(--ny-primary);color:white}\n  html[data-nymx=on] :is(.progress-bar-success,.label-success) {background:var(--ny-success-bg);color:var(--ny-success)}\n  html[data-nymx=on] :is(.progress-bar-danger,.label-danger) {background:var(--ny-danger-bg);color:var(--ny-danger)}\n  html[data-nymx=on] :is(.btn-warning,.progress-bar-warning,.label-warning,mark) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] .has-error :is(.help-block,.control-label,.form-control-feedback) {color:var(--ny-danger)!important}\n  html[data-nymx=on] .has-error :is(.form-control,.input-group-addon) {border-color:var(--ny-danger)}\n  html[data-nymx=on] :is(.dropdown-menu>li>a,.chosen-results li,.select2-results__option) {color:var(--ny-text)}\n  html[data-nymx=on] :is(.dropdown-menu>.active>a,.list-group-item.active,.btn-default.active,.btn-default:active,\n    .chosen-container .chosen-results li.highlighted,.select2-container .select2-results__option--highlighted[aria-selected],\n    .select2-container .select2-results__option--highlighted.select2-results__option--selectable,.ui-menu .ui-state-active) {\n    background:var(--ny-primary);color:white;border-color:var(--ny-primary);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.dropdown-menu>li:not(.disabled)>a:is(:hover,:focus),.nav-tabs>li>a:hover,\n    .chosen-container-multi .chosen-choices li.search-choice,.select2-container .select2-selection__choice,\n    .select2-container .select2-results__option:is([aria-selected=true],.select2-results__option--selected):not(.select2-results__option--highlighted)) {\n    color:var(--ny-blue);background:var(--ny-tint);border-color:var(--ny-line);box-shadow:none;\n  }\n  html[data-nymx=on] :is(.select2-selection__choice__remove,.select2-selection__placeholder,\n    .chosen-container .chosen-results .no-results,.chosen-container .chosen-results li.disabled-result,\n    .select2-container .select2-results__option[aria-disabled=true],.dropdown-menu>.disabled>a) {\n    color:var(--ny-sub);background:transparent;\n  }\n  html[data-nymx=on] .chosen-container .chosen-choices {background-image:none}\n  html[data-nymx=on] .chosen-container .chosen-choices li.search-field input[type=text] {color:var(--ny-text)!important}\n  html[data-nymx=on] .chosen-container .chosen-results li.active-result em {background:var(--ny-warning-bg);color:var(--ny-warning)}\n  html[data-nymx=on] :is(.chosen-single div b,.search-choice-close,.ui-datepicker .ui-icon) {filter:brightness(2)}\n  html[data-nymx=on] .pagination>.disabled>:is(a,span) {opacity:.6}\n\n  /* Calendars can be appended directly to the body after opening a form. */\n  html[data-nymx=on] :is(.datepicker,.daterangepicker,.daterangepicker .calendar-table,.layui-laydate,\n    .layui-laydate .layui-laydate-list,.ui-datepicker .ui-widget-header) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-default,.datepicker td.day,.layui-laydate td,\n    .layui-laydate-header :is(i,span),.layui-laydate-footer span) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.datepicker td:is(.old,.new,.disabled),.layui-laydate td:is(.laydate-day-prev,.laydate-day-next)) {\n    color:var(--ny-sub);opacity:.7;\n  }\n  html[data-nymx=on] :is(.datepicker td.today,.ui-datepicker .ui-state-highlight) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-hover,.datepicker td.day:not(.disabled):hover,\n    .datepicker td.range,.datepicker td span:hover,.daterangepicker td.in-range,.daterangepicker td.available:hover,\n    .layui-laydate td:hover,.layui-laydate-list li:hover) {\n    background:var(--ny-tint)!important;color:var(--ny-blue)!important;\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-active,.datepicker td:is(.active,.selected),\n    .datepicker td span.active,.layui-laydate .layui-this,.daterangepicker td.active) {\n    background:var(--ny-primary)!important;color:white!important;text-shadow:none;\n  }\n}\n";
+  var theme_default = "/* Shared by the school DOM and the script's shadow roots. */\nhtml:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {\n  --ny-bg: #f5f6f9;\n  --ny-emblem: #0b3190;\n  --ny-rail: #edf0f6;\n  --ny-surface: #fff;\n  --ny-subtle: #f7f9fd;\n  --ny-control: #f0f3f8;\n  --ny-header: #edf3fc;\n  --ny-line: #e8edf5;\n  --ny-outline: #aab7cb;\n  --ny-text: #172237;\n  --ny-body: #455770;\n  --ny-sub: #62728a;\n  --ny-blue: #1666d5;\n  --ny-primary: #2168d8;\n  --ny-tint: #e7f0ff;\n  --ny-hover: #eff5ff;\n  --ny-success: #067456;\n  --ny-success-bg: #ddf7ed;\n  --ny-danger: #b63043;\n  --ny-danger-bg: #ffecee;\n  --ny-warning: #89500b;\n  --ny-warning-bg: #fff1da;\n  --ny-purple: #6747bd;\n  --ny-purple-bg: #ece5ff;\n  --ny-glass: #ffffffbd;\n  --ny-backdrop: #111e33;\n  --ny-overlay: #16294355;\n}\n\n@media screen {\n  html[data-ny-pending] {background:var(--ny-bg)!important}\n  html[data-ny-pending] body {opacity:0!important;pointer-events:none!important}\n}\n\n@media screen and (prefers-color-scheme: dark) {\n  html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {\n    color-scheme: dark;\n    --ny-bg: #121316;\n    --ny-emblem: #fff;\n    --ny-rail: #1b1d23;\n    --ny-surface: #22242a;\n    --ny-subtle: #1c1e24;\n    --ny-control: #30343e;\n    --ny-header: #2b303b;\n    --ny-line: #3a414e;\n    --ny-outline: #8795aa;\n    --ny-text: #f4f6fb;\n    --ny-body: #ced7e6;\n    --ny-sub: #b0bbce;\n    --ny-blue: #91c1ff;\n    --ny-tint: #21395c;\n    --ny-hover: #2b374b;\n    --ny-success: #73e3bf;\n    --ny-success-bg: #163e35;\n    --ny-danger: #ff9ba8;\n    --ny-danger-bg: #482730;\n    --ny-warning: #ffcb80;\n    --ny-warning-bg: #45321e;\n    --ny-purple: #c7b0ff;\n    --ny-purple-bg: #382d53;\n    --ny-glass: #171d29bd;\n    --ny-backdrop: #02050a;\n    --ny-overlay: #02050a99;\n    background-color: var(--ny-bg);\n  }\n\n  /* Bootstrap, jqGrid and Chosen also supply their own light surfaces. */\n  html[data-nymx=on] :is(.panel,.panel-body,.modal-content,.modal-body,.ui-dialog-content,\n    .layui-layer-content,.well,.list-group-item,.ui-widget-content,.ui-widget-header,.tab-content,\n    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content) {\n    color: var(--ny-text);\n    background-color: var(--ny-surface);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.form-control,.input-group-addon,.chosen-single,.chosen-search input,\n    .select2-selection,.ui-pg-selbox,.ui-pg-input) {\n    color: var(--ny-text);\n    background-color: var(--ny-control);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.chosen-container,.select2-container) :is(.chosen-single,.chosen-drop,.select2-selection__rendered) {\n    color: var(--ny-text);\n    background-image: none;\n    text-shadow: none;\n  }\n  html[data-nymx=on] :is(.table-striped>tbody>tr:nth-of-type(odd),.ui-jqgrid .ui-priority-secondary) {\n    background-color: var(--ny-subtle);\n  }\n  html[data-nymx=on] :is(.table-hover>tbody>tr:hover,.ui-state-hover) {\n    background-color: var(--ny-hover);\n  }\n  html[data-nymx=on] :is(.ui-jqgrid tr.jqgrow,.form-group label,.table td) {\n    color: inherit;\n  }\n  html[data-nymx=on] :is(a:not(.btn,.label),.text-primary,.text-info) {color:var(--ny-blue)}\n  html[data-nymx=on] :is(.text-muted,.help-block) {color:var(--ny-sub)}\n  html[data-nymx=on] :is(input,textarea)::placeholder {color:var(--ny-sub)!important}\n  html[data-nymx=on] :is(.text-danger,.red,.has-error .help-block) {color:var(--ny-danger)}\n  html[data-nymx=on] .text-success {color:var(--ny-success)}\n  html[data-nymx=on] .text-warning {color:var(--ny-warning)}\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).success,\n  html[data-nymx=on] :is(.table tr.success>td,.alert-success) {\n    background-color: var(--ny-success-bg);\n    color: var(--ny-success);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).danger,\n  html[data-nymx=on] :is(.table tr.danger>td,.alert-danger) {\n    background-color: var(--ny-danger-bg);\n    color: var(--ny-danger);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).warning,\n  html[data-nymx=on] :is(.table tr.warning>td,.alert-warning) {\n    background-color: var(--ny-warning-bg);\n    color: var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).info,\n  html[data-nymx=on] :is(.table tr.info>td,.alert-info) {\n    background-color: var(--ny-tint);\n    color: var(--ny-blue);\n  }\n\n  html[data-nymx=on] :is(.breadcrumb,.popover,.popover-title,pre,.progress,.ui-menu,.ui-tooltip) {\n    background:var(--ny-control);color:var(--ny-text);border-color:var(--ny-line);\n  }\n  html[data-nymx=on] :is(.breadcrumb>.active,.dropdown-header),html[data-nymx=on] .breadcrumb>li+li::before {color:var(--ny-sub)}\n  html[data-nymx=on] :is(hr,.pagination>li>a,.pagination>li>span,.alert) {border-color:var(--ny-line)}\n  html[data-nymx=on] .dropdown-menu .divider {background:var(--ny-line)}\n  html[data-nymx=on] :is(.badge,.progress-bar) {background:var(--ny-primary);color:white}\n  html[data-nymx=on] :is(.progress-bar-success,.label-success) {background:var(--ny-success-bg);color:var(--ny-success)}\n  html[data-nymx=on] :is(.progress-bar-danger,.label-danger) {background:var(--ny-danger-bg);color:var(--ny-danger)}\n  html[data-nymx=on] :is(.btn-warning,.progress-bar-warning,.label-warning,mark) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] .has-error :is(.help-block,.control-label,.form-control-feedback) {color:var(--ny-danger)!important}\n  html[data-nymx=on] .has-error :is(.form-control,.input-group-addon) {border-color:var(--ny-danger)}\n  html[data-nymx=on] :is(.dropdown-menu>li>a,.chosen-results li,.select2-results__option) {color:var(--ny-text)}\n  html[data-nymx=on] :is(.dropdown-menu>.active>a,.list-group-item.active,.btn-default.active,.btn-default:active,\n    .chosen-container .chosen-results li.highlighted,.select2-container .select2-results__option--highlighted[aria-selected],\n    .select2-container .select2-results__option--highlighted.select2-results__option--selectable,.ui-menu .ui-state-active) {\n    background:var(--ny-primary);color:white;border-color:var(--ny-primary);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.dropdown-menu>li:not(.disabled)>a:is(:hover,:focus),.nav-tabs>li>a:hover,\n    .chosen-container-multi .chosen-choices li.search-choice,.select2-container .select2-selection__choice,\n    .select2-container .select2-results__option:is([aria-selected=true],.select2-results__option--selected):not(.select2-results__option--highlighted)) {\n    color:var(--ny-blue);background:var(--ny-tint);border-color:var(--ny-line);box-shadow:none;\n  }\n  html[data-nymx=on] :is(.select2-selection__choice__remove,.select2-selection__placeholder,\n    .chosen-container .chosen-results .no-results,.chosen-container .chosen-results li.disabled-result,\n    .select2-container .select2-results__option[aria-disabled=true],.dropdown-menu>.disabled>a) {\n    color:var(--ny-sub);background:transparent;\n  }\n  html[data-nymx=on] .chosen-container .chosen-choices {background-image:none}\n  html[data-nymx=on] .chosen-container .chosen-choices li.search-field input[type=text] {color:var(--ny-text)!important}\n  html[data-nymx=on] .chosen-container .chosen-results li.active-result em {background:var(--ny-warning-bg);color:var(--ny-warning)}\n  html[data-nymx=on] :is(.chosen-single div b,.search-choice-close,.ui-datepicker .ui-icon) {filter:brightness(2)}\n  html[data-nymx=on] .pagination>.disabled>:is(a,span) {opacity:.6}\n\n  /* Calendars can be appended directly to the body after opening a form. */\n  html[data-nymx=on] :is(.datepicker,.daterangepicker,.daterangepicker .calendar-table,.layui-laydate,\n    .layui-laydate .layui-laydate-list,.ui-datepicker .ui-widget-header) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-default,.datepicker td.day,.layui-laydate td,\n    .layui-laydate-header :is(i,span),.layui-laydate-footer span) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.datepicker td:is(.old,.new,.disabled),.layui-laydate td:is(.laydate-day-prev,.laydate-day-next)) {\n    color:var(--ny-sub);opacity:.7;\n  }\n  html[data-nymx=on] :is(.datepicker td.today,.ui-datepicker .ui-state-highlight) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-hover,.datepicker td.day:not(.disabled):hover,\n    .datepicker td.range,.datepicker td span:hover,.daterangepicker td.in-range,.daterangepicker td.available:hover,\n    .layui-laydate td:hover,.layui-laydate-list li:hover) {\n    background:var(--ny-tint)!important;color:var(--ny-blue)!important;\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-active,.datepicker td:is(.active,.selected),\n    .datepicker td span.active,.layui-laydate .layui-this,.daterangepicker td.active) {\n    background:var(--ny-primary)!important;color:white!important;text-shadow:none;\n  }\n}\n";
 
   // src/login.css
   var login_default = '@media screen {\n  html[data-ny-login] body {\n    min-width:0!important;\n    min-height:100dvh;\n    box-sizing:border-box;\n    padding:clamp(28px,14vh,165px) 16px 24px!important;\n    background:radial-gradient(ellipse at top,var(--ny-tint),transparent 70%),var(--ny-bg)!important;\n    color:var(--ny-text);\n    font:15px/1.55 MiSans,"Microsoft YaHei",system-ui,sans-serif;\n  }\n  html[data-ny-login] .container_1170 {\n    width:min(100%,1040px)!important;\n    min-width:0!important;\n    padding:0;\n  }\n  /* Only collapse the stock software illustration. School announcements can occupy this column. */\n  .container_1170:has(.sl_log_lf>img:only-child[src*="login_bg_pic.jpg"]) .sl_log_lf {display:none}\n  html[data-ny-login] .container_1170:not(:has(.sl_log_lf)),\n  html[data-ny-login] .container_1170:has(.sl_log_lf>img:only-child[src*="login_bg_pic.jpg"]) {\n    max-width:424px;\n  }\n  .sl_log_top {margin:0 0 24px}\n  .sl_log_top .logo_1 {\n    display:flex;align-items:center;gap:14px;padding:0;\n    font:650 26px/1.3 MiSans,"Microsoft YaHei",system-ui,sans-serif;\n    color:var(--ny-text);\n  }\n  .sl_log_top .ny-emblem {width:50px;flex:none;color:var(--ny-emblem)}\n  .sl_log_top .ny-emblem svg {display:block;width:100%;height:auto}\n  .sl_log_top a,.sl_log_rt a {color:var(--ny-blue)}\n  .sl_log_bor4 {\n    display:flex;align-items:center;margin:0;\n    background:var(--ny-surface);border:1px solid var(--ny-line);border-radius:26px;\n    box-shadow:0 14px 48px #0c244411;\n  }\n  .sl_log_rt {flex:1;float:none;min-width:0;width:auto;padding:0}\n  .sl_log_rt form {\n    padding:clamp(22px,5vw,36px);height:auto!important;\n    border-radius:inherit;background:transparent;\n  }\n  .sl_log_rt .tab-content,.sl_log_rt .tab-pane {background:transparent;border:0}\n  .sl_log_rt h5 {font:600 20px/1.5 MiSans,"Microsoft YaHei",system-ui,sans-serif;margin:0 0 22px;color:var(--ny-text)}\n  .sl_log_rt .form-group {margin:0 0 16px!important;padding:0}\n  .sl_log_rt .form-group:last-child {margin-bottom:0!important}\n  .sl_log_rt .input-group {\n    width:100%;border-radius:15px;background:var(--ny-control);\n    box-shadow:inset 0 0 0 1px var(--ny-line);\n  }\n  .sl_log_rt .input-group:focus-within {outline:2px solid var(--ny-blue)}\n  .sl_log_rt .form-control,.sl_log_rt .input-group-addon {\n    height:50px;border:none;background:transparent;color:var(--ny-text);font-size:16px;box-shadow:none;\n  }\n  .sl_log_rt .input-group-addon {padding:0 4px 0 16px}\n  .sl_log_rt .form-control::placeholder {color:var(--ny-sub)!important;opacity:1}\n  .sl_log_rt .input-group-addon img[src*="/log_ic0"] {filter:invert(1) brightness(6) invert(1);mix-blend-mode:multiply}\n  .sl_log_rt .form-control:autofill {\n    -webkit-text-fill-color:var(--ny-text);box-shadow:inset 0 0 0 60px var(--ny-control);\n  }\n  .sl_log_rt .btn {\n    min-height:48px;border:0;border-radius:15px;\n    background:var(--ny-tint);color:var(--ny-blue);font-size:16px;font-weight:600;\n  }\n  .sl_log_rt :is(#dl,.btn-primary) {background:var(--ny-primary);color:white}\n  .sl_log_rt .btn:enabled:hover {filter:brightness(1.08)}\n  .sl_log_rt :is(a,.btn):focus-visible {outline:2px solid var(--ny-blue);outline-offset:3px}\n  .sl_log_rt :is(.sl_danger,.sl_warning) {\n    padding:10px 14px;margin:0 0 16px;border:0;border-radius:12px;font-size:14px;\n    color:var(--ny-danger);background:var(--ny-danger-bg);overflow-wrap:anywhere;\n  }\n  .sl_log_rt .sl_warning {color:var(--ny-warning);background:var(--ny-warning-bg)}\n  .sl_log_rt :is(.sl_danger,.sl_warning) .glyphicon {color:inherit}\n  .sl_log_rt :is(#yzmDiv,.form-group:has(#yzmPic,#dlyzm)) {\n    min-width:0;max-width:100%;margin-inline:0;overflow-wrap:anywhere;\n  }\n  .sl_log_rt :is(#yzmDiv,.input-group,.form-group):not([hidden]):has(> #yzm,> #dlyzm) {\n    display:flex;align-items:center;gap:8px;flex-wrap:wrap;\n  }\n  .sl_log_rt :is(#yzm,#dlyzm) {\n    flex:1 1 96px;min-width:0;width:100%;height:48px;padding:0 12px;\n    border:1px solid var(--ny-line);border-radius:12px;background:var(--ny-control);\n    color:var(--ny-text);font-size:16px;box-sizing:border-box;\n  }\n  .sl_log_rt .input-group :is(#yzm,#dlyzm) {width:auto;max-width:100%;border:0;background:transparent}\n  .sl_log_rt :is(#yzm,#dlyzm):not(.input-group *):focus-visible {outline:2px solid var(--ny-blue);outline-offset:-2px}\n  .sl_log_rt .input-group :is(#yzm,#dlyzm):focus {outline:0;box-shadow:none}\n  .sl_log_rt #yzmPic {\n    width:auto;max-width:100%;max-height:50px;object-fit:contain;vertical-align:middle;\n    border-radius:8px;background:white;cursor:pointer;\n  }\n  .sl_log_rt .input-group-addon:has(#yzmPic) {padding:4px;width:auto}\n  .sl_log_rt .input-group:has(#yzmPic) .input-group-addon {width:auto;flex:none}\n  .sl_log_rt :is(.captcha_wrapper,.zfdun_container,.zfdun) {padding-inline:0;max-width:100%;height:auto;min-height:245px}\n  .sl_log_rt :is(.captcha_wrapper,.zfdun_container) iframe {max-width:100%}\n  .sl_log_rt .tablogin a {background:transparent;border:0;color:var(--ny-sub)}\n  .sl_log_rt .tablogin .active a {background:var(--ny-tint);color:var(--ny-blue)}\n  .sl_log_rt #qcodepc>p {color:var(--ny-text)}\n  .sl_log_rt #qcodepc>span,.sl_log_rt .tipsqrcode {color:var(--ny-sub)}\n  .sl_log_rt :is(#qrcode-img,.img-thumbnail) {max-width:100%;background:white;border-color:white}\n  .sl_log_rt #qrcode-img img {max-width:100%;height:auto}\n  html[data-ny-login] .footer {\n    position:static;margin:24px auto 0;max-width:660px;\n    font:12px/1.8 system-ui,sans-serif;color:var(--ny-sub);overflow-wrap:anywhere;text-wrap:balance;\n  }\n  @media(max-width:767px){\n    html[data-ny-login] .container_1170 {max-width:424px}\n    .sl_log_top .logo_1 {font-size:23px}\n  }\n  @media(prefers-color-scheme:dark){\n    .sl_log_rt .input-group-addon img[src*="/log_ic0"] {filter:invert(1) brightness(7);mix-blend-mode:screen}\n  }\n  @media(max-height:580px){\n    html[data-ny-login] body {padding-top:22px!important}\n  }\n}\n';
@@ -33091,11 +33107,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   }
   __name(styleLogin, "styleLogin");
   function start() {
-    if (unrelatedVPN || !document.body || !/html/i.test(document.contentType)) return;
-    if (!topLevel && ["ny-week-source", "ny-gpa-source", "ny-menu-source"].includes(window.name)) return;
-    const path = sitePath(location);
-    if (schoolSite && /^\/xtgl\/login_slogin\.html\/?$/i.test(path)) return styleLogin();
-    if (/login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path)) return;
+    if (!document.body) return;
     guardRestore();
     const page2 = document.documentElement;
     if (document.querySelector("#njupt-miuix,#ny-exam-view-host,#ny-study-view-host")) return;
@@ -33106,7 +33118,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     style.textContent = theme_default + "\n" + school_default + "\n" + pages_default;
     (document.head || page2).appendChild(style);
     page2.setAttribute("data-nymx", "on");
-    const kind = specialPage(path);
+    const kind = specialPage(sitePath(location));
     if (kind) return mountSpecial(kind, page2, style);
     const host = document.createElement("div");
     host.id = "njupt-miuix";
@@ -33178,9 +33190,59 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     keep.observe(document.body, { childList: true });
   }
   __name(start, "start");
-  if (document.readyState === "loading" || !document.body) document.addEventListener("DOMContentLoaded", start, { once: true });
-  else start();
-  window.addEventListener("load", start, { once: true });
+  function coverPage() {
+    const style = document.createElement("style");
+    style.textContent = theme_default;
+    let observer2;
+    function cover() {
+      const page2 = document.documentElement;
+      if (!page2) return;
+      observer2?.disconnect();
+      page2.setAttribute("data-ny-pending", "");
+      (document.head || page2).append(style);
+    }
+    __name(cover, "cover");
+    function release3() {
+      clearTimeout(timer);
+      observer2?.disconnect();
+      document.documentElement?.removeAttribute("data-ny-pending");
+      style.remove();
+    }
+    __name(release3, "release");
+    const timer = setTimeout(release3, 4e3);
+    if (document.documentElement) cover();
+    else {
+      observer2 = new MutationObserver(cover);
+      observer2.observe(document, { childList: true });
+    }
+    return release3;
+  }
+  __name(coverPage, "coverPage");
+  function boot() {
+    if (unrelatedVPN || !/html/i.test(document.contentType)) return;
+    if (!topLevel && ["ny-week-source", "ny-gpa-source", "ny-menu-source"].includes(window.name)) return;
+    const path = sitePath(location);
+    const loginPage = schoolSite && /^\/xtgl\/login_slogin\.html\/?$/i.test(path);
+    if (!loginPage && /login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path)) return;
+    const mount2 = loginPage ? styleLogin : start;
+    const waiting = document.readyState === "loading" || !document.body;
+    const release3 = waiting && !loginPage ? coverPage() : null;
+    function ready() {
+      try {
+        mount2();
+      } finally {
+        release3?.();
+        const frame3 = window.frameElement;
+        if (frame3?.classList.contains("work-frame")) frame3.dispatchEvent(new Event("ny-ready"));
+      }
+    }
+    __name(ready, "ready");
+    if (waiting) document.addEventListener("DOMContentLoaded", ready, { once: true });
+    else ready();
+    window.addEventListener("load", mount2, { once: true });
+  }
+  __name(boot, "boot");
+  boot();
 })();
 /*! Bundled license information:
 

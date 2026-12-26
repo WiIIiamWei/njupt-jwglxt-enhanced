@@ -1,5 +1,5 @@
 /* Shared by the school DOM and the script's shadow roots. */
-html:is([data-nymx=on],[data-ny-login]) {
+html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {
   --ny-bg: #f5f6f9;
   --ny-emblem: #0b3190;
   --ny-rail: #edf0f6;
@@ -29,8 +29,13 @@ html:is([data-nymx=on],[data-ny-login]) {
   --ny-overlay: #16294355;
 }
 
+@media screen {
+  html[data-ny-pending] {background:var(--ny-bg)!important}
+  html[data-ny-pending] body {opacity:0!important;pointer-events:none!important}
+}
+
 @media screen and (prefers-color-scheme: dark) {
-  html:is([data-nymx=on],[data-ny-login]) {
+  html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {
     color-scheme: dark;
     --ny-bg: #121316;
     --ny-emblem: #fff;
