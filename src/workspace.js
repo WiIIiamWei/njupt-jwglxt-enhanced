@@ -40,25 +40,27 @@ function menuRoute(node){
 }
 
 export function useWorkspace(reset){
-  const tabs=shallowRef([]),current=ref(''),loading=ref(''),problem=ref('')
-  const refs=new Map()
+  const tabs=shallowRef([]),current=ref('')
+  const active=()=>tabs.value.find(t=>t.key===current.value)
   let serial=0
-  const select=id=>{
-    current.value=id
+  const select=tab=>{
+    current.value=tab.key
     reset()
+    // Touching a new frame's window can initialize scripts on about:blank
+    // instead of the first same-origin navigation.
+    if(tab.status.value!=='ready')return
     nextTick(()=>{
-      try{refs.get(id)?.contentWindow?.dispatchEvent(new Event('resize'))}catch{}
+      try{tab.frame?.contentWindow?.dispatchEvent(new Event('resize'))}catch{}
     })
   }
-  function remove(id){
-    tabs.value=tabs.value.filter(t=>t.key!==id)
-    refs.delete(id)
-    if(current.value===id)current.value=''
-    if(problem.value===id)problem.value=''
-    if(loading.value===id)loading.value=''
+  function remove(tab){
+    clearTimeout(tab.timer)
+    tabs.value=tabs.value.filter(t=>t!==tab)
+    if(current.value===tab.key)current.value=''
   }
   function visit(row){
-    if(tabs.value.some(t=>t.key===row.key)){select(row.key);return}
+    const existing=tabs.value.find(t=>t.key===row.key)
+    if(existing)return select(existing)
     const src=menuRoute(row.node)
     // A normal link is safe to embed directly. For the school's JavaScript menus,
     // direct only its existing blank-target navigation forms to a named frame.
@@ -67,10 +69,11 @@ export function useWorkspace(reset){
       !f.querySelector('input[type=password],input[type=file]') &&
       (f.matches('#form_index,#formMenu,#menuForm,#form1,#form') || f.querySelector('[name=gnmkdm],[name=su],[name=gnmkdmKey]')))
     if(!src&&!forms.length){row.node.click();return}
-    const key=row.key,name='nyTab'+(++serial)
-    tabs.value=[...tabs.value,{...row,name,src}]
-    loading.value=key
-    select(key)
+    const name='nyTab'+(++serial)
+    const tab={...row,name,src,status:ref('loading')}
+    tab.timer=setTimeout(()=>{tab.status.value='problem'},12000)
+    tabs.value=[...tabs.value,tab]
+    select(tab)
     if(!src)nextTick(()=>{
       const original=forms.map(f=>[f,f.target])
       try{
@@ -80,37 +83,39 @@ export function useWorkspace(reset){
         for(const [f,value] of original)if(f.target===name)f.target=value
       }
     })
-    setTimeout(()=>{if(loading.value===key)problem.value=key},12000)
   }
-  function loaded(t,el){
-    try{
-      if(el.contentWindow.location.href==='about:blank')return
-      if(!el.contentDocument?.body){problem.value=t.key;return}
-      if(loading.value===t.key)loading.value=''
-      if(problem.value===t.key)problem.value=''
-    }catch{problem.value=t.key}
+  function loaded(t,event){
+    const doc=event.currentTarget.contentDocument
+    if(doc?.URL==='about:blank')return
+    const status=doc?.body?'ready':'problem'
+    clearTimeout(t.timer)
+    // Some userscript managers inject after load. Give them a short window,
+    // but still show a usable school page if the script never runs here.
+    if(event.type==='load'&&status==='ready'&&t.status.value==='loading'){
+      t.timer=setTimeout(()=>{t.status.value='ready'},300)
+    }else t.status.value=status
   }
   function render(visible){
+    const tab=active()
     return h('div',{class:'work-surface',style:{display:visible?'flex':'none'}},[
       h('div',{class:'work-tabs'},tabs.value.map(t=>h('div',{key:t.key,class:['work-tab',{active:t.key===current.value}]},[
-        h('button',{type:'button',onClick:()=>select(t.key)},t.title),
-        h('button',{type:'button','aria-label':'关闭'+t.title,onClick:()=>remove(t.key)},'×')
+        h('button',{type:'button',onClick:()=>select(t)},t.title),
+        h('button',{type:'button','aria-label':'关闭'+t.title,onClick:()=>remove(t)},'×')
       ]))),
-      problem.value===current.value && current.value?h('div',{class:'work-status'},[
+      tab?.status.value==='problem'?h('div',{class:'work-status'},[
         '页面尚未显示。',h(Button,{onClick:()=>{
-          const origin=tabs.value.find(t=>t.key===current.value)
-          if(origin?.node.isConnected)origin.node.click()
+          if(tab.node.isConnected)tab.node.click()
         }},()=>'由学校打开')
-      ]):loading.value===current.value && current.value?h('div',{class:'work-status',role:'status'},'正在加载…'):null,
+      ]):tab?.status.value==='loading'?h('div',{class:'work-status',role:'status'},'正在加载…'):null,
       ...tabs.value.map(t=>h('iframe',{key:t.key,name:t.name,src:t.src||undefined,title:t.title,class:'work-frame',
-        ref:el=>el?refs.set(t.key,el):refs.delete(t.key),onLoad:e=>loaded(t,e.target),
-        style:{display:current.value===t.key?'block':'none'}}))
+        ref:el=>{t.frame=el},onLoad:e=>loaded(t,e),onNyReady:e=>loaded(t,e),
+        style:{display:current.value===t.key?'block':'none',visibility:t.status.value==='loading'?'hidden':''}}))
     ])
   }
   function list(){
-    return tabs.value.length?h('div',{class:'opened'},[h('small','已打开'),...tabs.value.map(t=>h('button',{type:'button',class:'navitem',onClick:()=>select(t.key),'aria-pressed':current.value===t.key},t.title))]):null
+    return tabs.value.length?h('div',{class:'opened'},[h('small','已打开'),...tabs.value.map(t=>h('button',{type:'button',class:'navitem',onClick:()=>select(t),'aria-pressed':current.value===t.key},t.title))]):null
   }
-  const title=()=>tabs.value.find(t=>t.key===current.value)?.title||'教务工作台'
+  const title=()=>active()?.title||'教务工作台'
   return {visit,render,list,current,title}
 }
 

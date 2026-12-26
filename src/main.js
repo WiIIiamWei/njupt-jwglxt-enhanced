@@ -59,11 +59,7 @@ function styleLogin(){
   if(title)title.textContent='教务系统'
 }
 function start(){
-  if(unrelatedVPN||!document.body||!/html/i.test(document.contentType))return
-  if(!topLevel&&['ny-week-source','ny-gpa-source','ny-menu-source'].includes(window.name))return
-  const path=sitePath(location)
-  if(schoolSite&&/^\/xtgl\/login_slogin\.html\/?$/i.test(path))return styleLogin()
-  if(/login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path))return
+  if(!document.body)return
   guardRestore()
   const page=document.documentElement
   if(document.querySelector('#njupt-miuix,#ny-exam-view-host,#ny-study-view-host'))return
@@ -74,7 +70,7 @@ function start(){
   style.textContent=colors+'\n'+skin+'\n'+pages
   ;(document.head||page).appendChild(style)
   page.setAttribute('data-nymx','on')
-  const kind=specialPage(path)
+  const kind=specialPage(sitePath(location))
   if(kind)return mountSpecial(kind,page,style)
   const host=document.createElement('div')
   host.id='njupt-miuix'
@@ -141,6 +137,55 @@ function start(){
   keep.observe(page,{childList:true})
   keep.observe(document.body,{childList:true})
 }
-if(document.readyState==='loading'||!document.body)document.addEventListener('DOMContentLoaded',start,{once:true})
-else start()
-window.addEventListener('load',start,{once:true})
+
+// The parser can paint the school's body long before DOMContentLoaded. Keep
+// layout measurable for the school's scripts and for our initial table scan.
+function coverPage(){
+  const style=document.createElement('style')
+  style.textContent=colors
+  let observer
+  function cover(){
+    const page=document.documentElement
+    if(!page)return
+    observer?.disconnect()
+    page.setAttribute('data-ny-pending','')
+    ;(document.head||page).append(style)
+  }
+  function release(){
+    clearTimeout(timer)
+    observer?.disconnect()
+    document.documentElement?.removeAttribute('data-ny-pending')
+    style.remove()
+  }
+  const timer=setTimeout(release,4000)
+  if(document.documentElement)cover()
+  else{
+    observer=new MutationObserver(cover)
+    observer.observe(document,{childList:true})
+  }
+  return release
+}
+
+function boot(){
+  if(unrelatedVPN||!/html/i.test(document.contentType))return
+  if(!topLevel&&['ny-week-source','ny-gpa-source','ny-menu-source'].includes(window.name))return
+  const path=sitePath(location)
+  const loginPage=schoolSite&&/^\/xtgl\/login_slogin\.html\/?$/i.test(path)
+  if(!loginPage&&/login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path))return
+  const mount=loginPage?styleLogin:start
+  const waiting=document.readyState==='loading'||!document.body
+  const release=waiting&&!loginPage?coverPage():null
+  function ready(){
+    try{mount()}finally{
+      release?.()
+      // A workspace tab can appear as soon as it is styled, even if an
+      // unrelated image or other resource is still delaying window.load.
+      const frame=window.frameElement
+      if(frame?.classList.contains('work-frame'))frame.dispatchEvent(new Event('ny-ready'))
+    }
+  }
+  if(waiting)document.addEventListener('DOMContentLoaded',ready,{once:true})
+  else ready()
+  window.addEventListener('load',mount,{once:true})
+}
+boot()
