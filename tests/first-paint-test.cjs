@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const {chromium}=require(process.env.PW_PATH||'playwright')
+const {chromium,firefox}=require(process.env.PW_PATH||'playwright')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const origin='https://fixture.invalid'
 const home='/xtgl/index_initMenu.html'
@@ -8,7 +8,8 @@ const menu=`<nav><ul class="navbar-nav"><li><a class="dropdown-toggle">信息查
   <li><a href="/native">个人信息维护</a></li></ul></li></ul></nav>`
 
 ;(async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+  const useFirefox=process.argv.includes('--firefox')
+  const browser=useFirefox?await firefox.launch():await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
   try{
     const p=await browser.newPage({colorScheme:'dark'})
     p.setDefaultTimeout(3500)
@@ -18,6 +19,7 @@ const menu=`<nav><ul class="navbar-nav"><li><a class="dropdown-toggle">信息查
     await p.clock.install()
     await p.route('**/*',async r=>{
       const path=new URL(r.request().url()).pathname
+      if(path==='/userscript.js')return r.fulfill({contentType:'application/javascript; charset=utf-8',body:script})
       if(path==='/block.js'){
         await parser.promise
         return r.fulfill({contentType:'application/javascript',body:''})
@@ -27,10 +29,13 @@ const menu=`<nav><ul class="navbar-nav"><li><a class="dropdown-toggle">信息查
         return r.fulfill({status:204})
       }
       const tail=r.request().frame()===p.mainFrame()?'<script src="/block.js"></script>':path==='/native'?'':'<img src="/slow.png">'
-      return r.fulfill({contentType:'text/html; charset=utf-8',body:`<!doctype html><title>教务查询</title><body style="background:red">
+      // Firefox can run addInitScript on the provisional empty window only.
+      // Load the script in the actual child document, before its body parses.
+      const head=useFirefox&&path==='/normal'?'<script src="/userscript.js"></script>':''
+      return r.fulfill({contentType:'text/html; charset=utf-8',body:`<!doctype html><title>教务查询</title>${head}<body style="background:red">
         <div id="original">学校原页面</div>${path===home?menu:''}${tail}`})
     })
-    await p.addInitScript({content:`if(location.origin==='${origin}'&&!['/late','/native'].includes(location.pathname)){\n${script}\n}`})
+    await p.addInitScript({content:`if(location.origin==='${origin}'&&(window===top||(${!useFirefox}&&location.pathname==='/normal'))){\n${script}\n}`})
     const original=p.locator('#original')
     const painted=()=>original.evaluate(el=>el.checkVisibility({opacityProperty:true,visibilityProperty:true}))
     for(const path of ['/sso/login','/print','/request',home]){

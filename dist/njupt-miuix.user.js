@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         南邮教务 · Miuix
 // @namespace    local.njupt.miuix
-// @version      7.15.2
+// @version      7.15.3
 // @description  整页教务工作台、课程周历与日程、图表与成绩、考试、选课、申请、信息维护和评价。
 // @license      MIT
 // @homepageURL  https://github.com/WiIIiamWei/njupt-jwglxt-enhanced
@@ -28950,15 +28950,33 @@ html[data-nymx=on] body :is(.alert-danger,.alert-error):not([data-ny-notice] *){
 }
 @media(prefers-reduced-motion:reduce){html[data-nymx=on] body [data-ny-notice] *{transition:none!important;animation:none!important}}
 
+/* The school's backdrop plugin sizes both layers to the busy form. Keep
+   their hit areas intact, even while suppressing flashes for fast requests. */
+html[data-nymx=on] body :is(.widget-backdrop,.blockUI.blockOverlay,.loadmask){
+ background:var(--ny-overlay)!important
+}
+@keyframes ny-defer-mask{from,to{filter:opacity(0)}}
+html[data-nymx=on] body :is(.widget-backdrop,.widget-backdrop-loading){
+ filter:none;animation:ny-defer-mask .15s
+}
+html[data-nymx=on] body .widget-backdrop-loading{background:transparent!important}
+html[data-nymx=on] body .widget-backdrop-loading .image:has(+ .msg:not(:empty)) .icon-spinner{display:none}
+html[data-nymx=on] body .widget-backdrop-loading .msg:not(:empty){
+ width:fit-content;max-width:calc(100% - 16px);margin-inline:auto;overflow-wrap:anywhere
+}
+
 /* jqGrid reuses this element and controls its visibility during each request. */
 html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading]){
  position:fixed!important;inset:50% auto auto 50%!important;transform:translate(-50%,-50%)!important;
  width:max-content!important;max-width:calc(100vw - 32px)!important;height:auto!important;
- margin:0!important;padding:16px 22px!important;box-sizing:border-box;
+ margin:0!important;z-index:1035;pointer-events:none
+}
+html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty)){
+ padding:16px 22px!important;box-sizing:border-box;
  border:1px solid var(--ny-line)!important;border-radius:19px!important;
  color:var(--ny-text)!important;background:var(--ny-surface)!important;
  font:500 15px/1.6 MiSans,"Microsoft YaHei",system-ui,sans-serif!important;text-shadow:none!important;
- box-shadow:0 12px 46px #0003!important;z-index:1035;pointer-events:none;
+ box-shadow:0 12px 46px #0003!important;
 }
 html[data-nymx=on] body [data-ny-loading] :is(div,span,p){background:none!important;border:none!important;color:inherit!important;padding:0!important;margin:0!important;display:inline}
 html[data-nymx=on] body :is(#loading_status,.bootbox .loading-spinner,.bootbox .loading-spinner span){
@@ -28972,7 +28990,7 @@ html[data-nymx=on] :is(#loading_status,.bootbox .loading-spinner) .icon-spinner{
 html[data-nymx=on] body [data-ny-notice=loading] .modal-dialog{width:min(290px,calc(100vw - 32px))!important}
 html[data-nymx=on] body [data-ny-notice=loading] [data-ny-notice-box]::before,
 html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before,
-html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner)::before{
+html[data-nymx=on] body :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty),#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner)::before{
  content:""!important;display:inline-block!important;box-sizing:border-box!important;
  width:20px!important;height:20px!important;margin:0 11px 0 0!important;vertical-align:middle;
  border-radius:50%;border:3px solid var(--ny-line);border-top-color:var(--ny-blue);
@@ -28984,7 +29002,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
 }
 @keyframes ny-spin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:no-preference){
- html[data-nymx=on] :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner,
+ html[data-nymx=on] :is(.ui-jqgrid .loading,.loading[id^="load_"],[data-ny-loading],.widget-backdrop-loading .msg:not(:empty),#loading_status,.bootbox:not([data-ny-notice]) .loading-spinner,
    [data-ny-notice=loading] [data-ny-notice-box],[data-ny-notice=loading][data-ny-notice-box])::before{animation:ny-spin .8s linear infinite}
 }
 }
@@ -29053,7 +29071,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       closeSelector = ".close,.ny-dismiss,.ui-dialog-titlebar-close,.swal2-close,.layui-layer-close,.jconfirm-closeIcon,.bootstrap-dialog-close-button button";
       negative = /^(?:取消|返回|关闭|否|放弃|不再提醒|稍后|cancel|no|close)$/i;
       label2 = /* @__PURE__ */ __name((n) => (n?.value || n?.textContent || n?.title || "").replace(/\s/g, ""), "label");
-      loadingText = /^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|数据加载中)[.…，,]*(?:请稍[候后][.…]*)?$/;
+      loadingText = /^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|正在(?:处理|提交|保存)中?|(?:(?:数据)?加载|处理|提交|保存)中)[.…，,]*(?:请稍[候后][.…]*)?$/;
       loadingRoots = ".blockUI.blockMsg,.loadmask-msg,.loading,#loading,[role=status]";
       __name(styleLoading, "styleLoading");
       frame2 = ".modal-content,.ui-dialog,.layui-layer,.sweet-alert,.swal2-popup,.swal-modal,.jconfirm-box,dialog";
