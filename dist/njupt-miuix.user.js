@@ -24807,6 +24807,14 @@ html[data-ny-shell] body :is(.panel-heading,.panel-title,.sl_title,.modal-header
 html[data-ny-shell] body :is(.panel-heading,.modal-header,.ui-dialog-titlebar,.ui-jqgrid-titlebar){padding:16px 21px!important}
 html[data-ny-shell] body :is(.panel-body,.modal-body,.well,.question,.course-item,.list-group-item,fieldset){padding:18px 21px!important}
 html[data-ny-shell] body [data-ny-block=actions]{background:none!important;border:0!important;padding-block:5px;white-space:normal}
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn){
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
+ background:var(--ny-surface)!important;border:0!important;border-radius:18px!important;
+ padding:12px 20px!important;margin:0 0 16px!important;color:var(--ny-body)!important;box-sizing:border-box!important
+}
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn)::before,
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn)::after{content:none!important;display:none!important}
+html[data-ny-shell][data-nymx=on] body .sl_aff_btn>[class*=col-]{width:auto!important;flex:1 1 auto;float:none!important;padding:0!important}
 html[data-ny-shell] body :is(.form-group,.control-group){margin-inline:0!important}
 html[data-ny-shell] body :is(.control-label,.form-group>label,.input-group-addon){color:var(--ny-sub)!important;font-weight:500!important}
 html[data-ny-shell] body :is(button,.btn,.ui-button,input[type=button],input[type=submit],input[type=reset],.layui-layer-btn a):not(.close,.ui-datepicker-prev,.ui-datepicker-next,.ui-dialog-titlebar-close,.ui-pg-button,.navbar-toggle){
@@ -24833,13 +24841,13 @@ html[data-ny-shell] body [data-ny-block=plain]{width:100%;border-spacing:0;borde
 html[data-ny-shell] body [data-ny-block=plain]:not(.timetable,.timetable1,.table-xspj) :is(td,th){
  padding:13px 15px;border:0!important;border-bottom:1px solid var(--ny-line)!important;font-size:14px;color:inherit;vertical-align:middle
 }
-html[data-ny-shell] body :is(table thead th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid .ui-jqgrid-hdiv,.right_table_head td){
+html[data-ny-shell] body :is(table thead th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid .ui-jqgrid-hdiv,.ui-jqgrid .ui-jqgrid-labels,.ui-jqgrid .frozen-div,.right_table_head td){
  background:var(--ny-header)!important;color:var(--ny-body)!important;border:0!important;font-size:14px!important;font-weight:550!important;text-shadow:none!important
 }
 html[data-ny-shell] body :is(.ui-jqgrid tr.jqgrow,.ui-jqgrid .ui-jqgrid-btable tr.jqgrow td){border-width:0 0 1px!important;border-color:var(--ny-line)!important}
-html[data-ny-shell] body .ui-jqgrid tr.jqgrow td{height:42px;vertical-align:middle}
+html[data-ny-shell] body .ui-jqgrid tr.jqgrow td{height:38px;vertical-align:middle}
 html[data-ny-shell] body :is(.ui-jqgrid tr.ui-state-highlight,.table tr.selected,.table tr.active)>td{background:var(--ny-tint)!important;color:var(--ny-blue)!important}
-html[data-ny-shell] body :is(.ui-jqgrid,.ui-jqgrid-view,.ui-jqgrid-pager,.ui-jqgrid-bdiv,.ui-jqgrid-btable){border-color:transparent!important;background-color:var(--ny-surface)}
+html[data-ny-shell] body :is(.ui-jqgrid,.ui-jqgrid-view,.ui-jqgrid-pager,.ui-jqgrid-bdiv,.ui-jqgrid-btable,.ui-jqgrid .frozen-bdiv){border-color:transparent!important;background-color:var(--ny-surface)}
 html[data-ny-shell] body :is([data-ny-block=page],.ui-pg-table td,.ui-pg-div){background:var(--ny-surface)!important;color:var(--ny-sub)!important;border:0!important;border-radius:15px!important;font-size:13px!important}
 html[data-ny-shell] body :is(.ui-pg-button,.pagination a,.pagination span){border-radius:10px!important;color:var(--ny-blue)!important;background:var(--ny-tint)!important}
 html[data-ny-shell] body .ui-pg-button.ui-state-disabled{opacity:.4}
@@ -29513,8 +29521,9 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
    float:none!important;height:auto!important;background:transparent!important;border:0!important;padding:0!important;
    position:static!important;margin:0!important;box-shadow:none!important
  }
- html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] .ui-jqgrid-htable tr{
-   display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px!important;height:auto!important
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body [data-ny-eval-grid] .ui-jqgrid-htable tr{
+   display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 10px!important;height:auto!important;
+   background:transparent!important;border:0!important
  }
  html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body .ui-jqgrid[data-ny-eval-grid] table.ui-jqgrid-htable tr>th:not([colspan]){
    flex:1 0 max-content;width:auto!important;min-width:0!important;max-width:100%!important;height:auto!important;margin:0!important;
@@ -29635,10 +29644,25 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
    position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;
    clip-path:inset(50%)!important;overflow:hidden!important;pointer-events:none!important;white-space:nowrap!important
  }
- html[data-ny-shell][data-nybiz=evaluate] body .panel-pjdx #pyDiv{border:0!important;margin-top:12px!important;border-radius:18px!important}
- html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body :is(.panel-pjdx,.xspj-body) textarea.form-control{
+ html[data-ny-shell][data-nybiz=evaluate] body .panel-pjdx #pyDiv{
+   border:0!important;margin-top:12px!important;padding:16px 20px!important;
+   border-radius:18px!important;background:var(--ny-surface)!important;color:var(--ny-text)!important
+ }
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body :is(.table-xspj td:not([data-ny-scale-cell]),#pyDiv) :is(div,p,pre,span,font,.form-control-static):not(.ny-eval-scale,.red){
+   border:0!important;box-shadow:none!important;background:transparent!important;color:var(--ny-body)!important
+ }
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body :is(.table-xspj td:not([data-ny-scale-cell]),#pyDiv) hr{display:none!important}
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body .table-xspj td .red{color:var(--ny-danger)!important}
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body #pyDiv>:is(p,label,strong,h4,h5):first-child{
+   display:block;margin:0 0 8px!important;font-weight:600!important;color:var(--ny-text)!important
+ }
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body #pyDiv :is(.form-control-static,pre,div,p:not(:first-child)):not(:has(textarea,input,div,p,pre)):not(:empty){
+   padding:10px 14px!important;border-radius:12px!important;background:var(--ny-control)!important;color:var(--ny-body)!important;line-height:1.6!important
+ }
+ html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body :is(.panel-pjdx,.xspj-body,#pyDiv) textarea{
    width:100%!important;max-width:100%!important;padding:12px 15px!important;min-height:105px!important;resize:vertical;
-   line-height:1.65!important;background:var(--ny-control)!important;color:var(--ny-text)!important;box-sizing:border-box!important
+   line-height:1.65!important;border:1px solid var(--ny-line)!important;border-radius:14px!important;
+   background:var(--ny-control)!important;color:var(--ny-text)!important;opacity:1!important;box-sizing:border-box!important
  }
  html[data-ny-shell][data-nybiz=evaluate] body .xspj-body .btn-toolbar{
    display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:12px 0!important;padding:0!important
@@ -31195,7 +31219,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   var table_layout_default;
   var init_table_layout = __esm({
     "src/table-layout.css"() {
-      table_layout_default = '@media screen{\nhtml[data-nymx=on][data-ny-shell] body .ny-table-frame{\n max-width:100%;min-width:0;min-height:0;overflow:auto;max-height:72vh;overscroll-behavior-inline:contain;\n background:var(--ny-surface);border-radius:19px;margin:0 0 18px;scrollbar-width:thin;scrollbar-color:var(--ny-outline) transparent;\n box-shadow:0 2px 14px #223e7008;position:relative;isolation:isolate\n}\nhtml[data-nymx=on][data-ny-shell] body .ny-table-frame:focus-visible{outline:2px solid #377df5;outline-offset:2px}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-replaced]){\n border:0!important;background-color:var(--ny-surface)!important;color:var(--ny-text)!important;box-shadow:none!important;\n border-collapse:separate!important;border-spacing:0!important;margin:0!important;line-height:1.55!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout]:not([data-ny-replaced],[hidden],.hidden,.hide){\n width:100%!important;table-layout:auto!important;max-width:none!important;min-width:100%;border-radius:0!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout] thead{position:sticky;top:0;z-index:2}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] :is(thead tr,tr[data-ny-head])>:is(th,td){\n text-align:start;background:var(--ny-header)!important;color:var(--ny-body)!important;font-size:13px!important;\n font-weight:600!important;line-height:1.45!important;white-space:normal!important;vertical-align:middle!important;\n border:0!important;border-bottom:1px solid var(--ny-line)!important;box-shadow:none!important;text-shadow:none!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-layout=head],[data-ny-layout=engine])>thead>tr>:is(th,td){\n padding:14px 16px!important;min-width:86px\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.jqgfirstrow,[data-ny-head])>td{\n border:none!important;border-bottom:1px solid var(--ny-line)!important;box-shadow:none!important;vertical-align:middle!important;\n line-height:1.6!important;text-overflow:ellipsis!important;white-space:normal;overflow-wrap:normal\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-layout=engine],[data-ny-layout=head])>tbody>tr>td{padding:13px 16px!important;min-width:76px;max-width:460px}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout=engine]>tbody>tr.jqgrow>td{padding-block:9px!important;min-height:44px;height:auto!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:nth-child(even):not(.jqgfirstrow,.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit],[data-ny-head]){background-color:var(--ny-subtle)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit]):is(:hover,:focus-within)>td:not(.success,.warning,.danger,.info){background-color:var(--ny-hover)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr[aria-selected=true]:not(.success,.warning,.danger,.info,[data-ny-hit])>td{background-color:var(--ny-tint)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=number]{\n font-variant-numeric:tabular-nums;text-align:right!important;white-space:nowrap!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=title]{color:var(--ny-text)!important;font-weight:550!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=title]{min-width:174px!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=description]{min-width:230px!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=time]{min-width:141px!important;font-variant-numeric:tabular-nums}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=action]{text-align:center!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=action] :is(a,button,input[type=button]){display:inline-flex;align-items:center;justify-content:center;min-height:31px;border:0;border-radius:11px;background-color:var(--ny-tint);color:var(--ny-blue);padding:6px 12px!important;font-size:13px;font-weight:550;text-decoration:none;margin:3px}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=state]{text-align:center!important;font-size:13px!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=ok]{color:var(--ny-success)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=wait]{color:var(--ny-warning)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=bad]{color:var(--ny-danger)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status]:not([data-ny-status=""])::before{content:"";display:inline-block;width:7px;height:7px;border-radius:10px;background:currentColor;vertical-align:middle;margin-right:7px}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th div.ui-jqgrid-sortable{height:auto;line-height:1.5;white-space:normal;overflow-wrap:anywhere;padding-block:9px}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-bdiv,.ui-jqgrid-hdiv){scrollbar-width:thin}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-pg-table :is(td,.ui-pg-div){padding:5px;border:0!important}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-pg-table .ui-pg-button:not(.ui-state-disabled){cursor:pointer;color:var(--ny-blue)!important}\n@media(max-width:720px){\n html[data-ny-shell][data-nymx=on] body .ny-table-frame{max-height:67dvh}\n html[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout]:not([data-ny-replaced],[hidden],.hide,.hidden,[style*="display: none"],[style*="display:none"]){display:table!important;overflow:visible!important}\n html[data-ny-shell][data-nymx=on] body .ny-table-frame table[data-ny-layout=list] tr>:first-child:not([colspan],[rowspan]){position:sticky;left:0;background:var(--ny-surface);z-index:1;max-width:145px!important;min-width:92px!important}\n}\n}\n@media screen{\nhtml[data-ny-shell][data-nymx=on] body table:is([data-ny-layout=engine],[data-ny-layout=list],.ui-jqgrid-btable)>tbody>tr:not(.jqgfirstrow,[data-ny-head])>td:not([data-ny-column=description],[colspan]){\n white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;\n text-overflow:ellipsis!important;vertical-align:middle!important;line-height:1.6!important\n}\nhtml[data-ny-shell][data-nymx=on] body :is(.ui-jqgrid-btable,.ui-jqgrid-htable) tr:not(.jqgfirstrow)>:is(td,th):not([colspan]){\n overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;overflow-wrap:normal!important;\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid table.ui-jqgrid-htable th div.ui-jqgrid-sortable{\n white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>:is(td,th):has(input[type=checkbox]):not([colspan]){\n text-align:center!important;vertical-align:middle!important;padding-inline:4px!important;white-space:nowrap!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>:is(td,th):has(input[type=checkbox]) .ui-jqgrid-sortable{\n display:flex;align-items:center;justify-content:center;padding-inline:0!important;overflow:visible!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-column=description]{\n white-space:normal!important;overflow-wrap:anywhere!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout=list] tr>td:not([data-ny-column=description]){max-width:none!important}\n}\n';
+      table_layout_default = '@media screen{\nhtml[data-nymx=on][data-ny-shell] body .ny-table-frame{\n max-width:100%;min-width:0;min-height:0;overflow:auto;max-height:72vh;overscroll-behavior-inline:contain;\n background:var(--ny-surface);border-radius:19px;margin:0 0 18px;scrollbar-width:thin;scrollbar-color:var(--ny-outline) transparent;\n box-shadow:0 2px 14px #223e7008;position:relative;isolation:isolate\n}\nhtml[data-nymx=on][data-ny-shell] body .ny-table-frame:focus-visible{outline:2px solid #377df5;outline-offset:2px}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-replaced]){\n border:0!important;background-color:var(--ny-surface)!important;color:var(--ny-text)!important;box-shadow:none!important;\n border-collapse:separate!important;border-spacing:0!important;margin:0!important;line-height:1.55!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout]:not([data-ny-replaced],[hidden],.hidden,.hide){\n width:100%!important;table-layout:auto!important;max-width:none!important;min-width:100%;border-radius:0!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout] thead{position:sticky;top:0;z-index:2}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] :is(thead tr,tr[data-ny-head])>:is(th,td){\n text-align:start;background:var(--ny-header)!important;color:var(--ny-body)!important;font-size:13px!important;\n font-weight:600!important;line-height:1.45!important;white-space:normal!important;vertical-align:middle!important;\n border:0!important;border-bottom:1px solid var(--ny-line)!important;box-shadow:none!important;text-shadow:none!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-layout=head],[data-ny-layout=engine])>thead>tr>:is(th,td){\n padding:14px 16px!important;min-width:86px\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.jqgfirstrow,[data-ny-head])>td{\n border:none!important;border-bottom:1px solid var(--ny-line)!important;box-shadow:none!important;vertical-align:middle!important;\n line-height:1.6!important;text-overflow:ellipsis!important;white-space:normal;overflow-wrap:normal\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-layout=engine],[data-ny-layout=head])>tbody>tr>td{padding:13px 16px!important;min-width:76px;max-width:460px}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout=engine]>tbody>tr.jqgrow>td{padding-block:6px!important;min-height:38px;height:auto!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:nth-child(even):not(.jqgfirstrow,.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit],[data-ny-head]){background-color:var(--ny-subtle)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit]):is(:hover,:focus-within)>td:not(.success,.warning,.danger,.info){background-color:var(--ny-hover)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr[aria-selected=true]:not(.success,.warning,.danger,.info,[data-ny-hit])>td{background-color:var(--ny-tint)!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=number]{\n font-variant-numeric:tabular-nums;text-align:right!important;white-space:nowrap!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=title]{color:var(--ny-text)!important;font-weight:550!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=title]{min-width:174px!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=description]{min-width:230px!important}\nhtml[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=time]{min-width:141px!important;font-variant-numeric:tabular-nums}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=action]{text-align:center!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=action] :is(a,button,input[type=button]){display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;border:0;border-radius:10px;background-color:var(--ny-tint);color:var(--ny-blue);padding:4px 10px!important;font-size:13px;font-weight:550;text-decoration:none;margin:2px;white-space:nowrap}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=state]{text-align:center!important;font-size:13px!important}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=ok]{color:var(--ny-success)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=wait]{color:var(--ny-warning)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=bad]{color:var(--ny-danger)!important;font-weight:600}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status]:not([data-ny-status=""])::before{content:"";display:inline-block;width:7px;height:7px;border-radius:10px;background:currentColor;vertical-align:middle;margin-right:7px}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th div.ui-jqgrid-sortable{height:auto;line-height:1.5;white-space:normal;overflow-wrap:anywhere;padding-block:9px}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-bdiv,.ui-jqgrid-hdiv){scrollbar-width:thin}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-pg-table :is(td,.ui-pg-div){padding:5px;border:0!important}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-pg-table .ui-pg-button:not(.ui-state-disabled){cursor:pointer;color:var(--ny-blue)!important}\n@media(max-width:720px){\n html[data-ny-shell][data-nymx=on] body .ny-table-frame{max-height:67dvh}\n html[data-ny-shell][data-nymx=on] body .ny-table-frame>table[data-ny-layout]:not([data-ny-replaced],[hidden],.hide,.hidden,[style*="display: none"],[style*="display:none"]){display:table!important;overflow:visible!important}\n html[data-ny-shell][data-nymx=on] body .ny-table-frame table[data-ny-layout=list] tr>:first-child:not([colspan],[rowspan]){position:sticky;left:0;background:var(--ny-surface);z-index:1;max-width:145px!important;min-width:92px!important}\n}\n}\n@media screen{\nhtml[data-ny-shell][data-nymx=on] body table:is([data-ny-layout=engine],[data-ny-layout=list],.ui-jqgrid-btable)>tbody>tr:not(.jqgfirstrow,[data-ny-head])>td:not([data-ny-column=description],[colspan]){\n white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;\n text-overflow:ellipsis!important;vertical-align:middle!important;line-height:1.6!important\n}\nhtml[data-ny-shell][data-nymx=on] body :is(.ui-jqgrid-btable,.ui-jqgrid-htable) tr:not(.jqgfirstrow)>:is(td,th):not([colspan]){\n overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important;overflow-wrap:normal!important;\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid table.ui-jqgrid-htable th div.ui-jqgrid-sortable{\n white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>:is(td,th):has(input[type=checkbox]):not([colspan]){\n text-align:center!important;vertical-align:middle!important;padding-inline:4px!important;white-space:nowrap!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>:is(td,th):has(input[type=checkbox]) .ui-jqgrid-sortable{\n display:flex;align-items:center;justify-content:center;padding-inline:0!important;overflow:visible!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-column=description]{\n white-space:normal!important;overflow-wrap:anywhere!important\n}\nhtml[data-ny-shell][data-nymx=on] body table[data-ny-layout=list] tr>td:not([data-ny-column=description]){max-width:none!important}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-first-fixed,.tablehead-second-fixed,.tablehead-third-fixed,.tablehead-last-fixed){\n background-color:var(--ny-header)!important;border-color:var(--ny-line)!important;z-index:3!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){\n background-color:var(--ny-surface)!important;border-color:var(--ny-line)!important;z-index:2!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:nth-child(even):not(.jqgfirstrow,.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit],[data-ny-head])>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){\n background-color:var(--ny-subtle)!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:not(.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit]):is(:hover,:focus-within)>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed):not(.success,.warning,.danger,.info){\n background-color:var(--ny-hover)!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:is(.ui-state-highlight,.selected,.active,[aria-selected=true]):not(.success,.warning,.danger,.info,[data-ny-hit])>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){\n background-color:var(--ny-tint)!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-first-fixed,.table-first-fixed,.tablehead-second-fixed,.table-second-fixed,.tablehead-third-fixed,.table-third-fixed,.tablehead-last-fixed,.table-last-fixed)::after{\n background-color:var(--ny-line)!important\n}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-second-fixed,.table-second-fixed){left:var(--ny-sticky-2,44px)!important}\nhtml[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-third-fixed,.table-third-fixed){left:var(--ny-sticky-3,136px)!important}\n}\n';
     }
   });
 
@@ -32413,24 +32437,41 @@ html[data-ny-shell][data-nymx=on][data-nybiz] body>:is(.container,.container-flu
  max-width:none!important;margin-inline:0!important;width:100%!important;box-sizing:border-box!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid,
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-view,.ui-jqgrid-bdiv,.ui-jqgrid-pager,.ui-jqgrid-toppager,.ui-jqgrid-sdiv){
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-view,.ui-jqgrid-bdiv:not(.frozen-bdiv),.ui-jqgrid-pager,.ui-jqgrid-toppager,.ui-jqgrid-sdiv){
  width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important
 }
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-hdiv{max-width:100%!important;overflow:hidden!important}
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-bdiv{overflow-x:auto!important;scrollbar-width:thin}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-hdiv:not(.frozen-div){max-width:100%!important;overflow:hidden!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-bdiv:not(.frozen-bdiv){overflow-x:auto!important;scrollbar-width:thin}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.frozen-div,.frozen-bdiv){overflow:hidden!important;z-index:4}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .frozen-div{border-right:1px solid var(--ny-line)!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .frozen-bdiv{border-right:1px solid var(--ny-line)!important;height:auto!important;max-height:none!important}
+html[data-ny-shell][data-nymx=on]:not([data-nybiz=evaluate]) body .ui-jqgrid:not(.modal *,.ui-dialog *,[role=dialog] *,[data-ny-eval-grid]) .ui-jqgrid-bdiv:not(.frozen-bdiv){
+ height:auto!important;max-height:none!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .mCSB_scrollTools{
+ display:none!important;visibility:hidden!important;pointer-events:none!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.mCustomScrollBox,.mCSB_container){
+ position:static!important;left:0!important;top:0!important;width:auto!important;height:auto!important;
+ max-height:none!important;margin:0!important;overflow:visible!important
+}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-view:not([data-ny-replaced]):not(:has(.ui-jqgrid-bdiv)){overflow-x:auto!important}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table:is(.ui-jqgrid-btable,.ui-jqgrid-htable,.ui-jqgrid-ftable){
  border-spacing:0!important;border-collapse:separate!important;border:0!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table:is(.ui-jqgrid-btable,.ui-jqgrid-htable,.ui-jqgrid-ftable) tr>:is(td,th){
- box-sizing:border-box!important;padding-inline:10px!important
+ box-sizing:border-box!important;padding-inline:8px!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table.ui-jqgrid-htable th div.ui-jqgrid-sortable{
  position:relative!important;display:flex;align-items:center;justify-content:center;gap:3px;
  padding:12px 0!important;margin:0!important;width:100%!important;min-height:42px!important;box-sizing:border-box
 }
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-resize{position:absolute;right:0;top:0;float:none!important}
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th{position:relative!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-resize{
+ position:absolute!important;right:0!important;top:0!important;width:10px!important;height:100%!important;
+ margin:0!important;float:none!important;z-index:5!important;cursor:col-resize!important;touch-action:none
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-resize-mark{background-color:var(--ny-blue)!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th:not(.tablehead-first-fixed,.tablehead-second-fixed,.tablehead-third-fixed,.tablehead-last-fixed){position:relative!important}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .s-ico{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 html[data-ny-shell][data-nymx=on][data-nybiz] body table:not(.ui-pg-table):not(.navtable) tr>:is(th,td):not(.ui-pg-button),
 html[data-ny-shell][data-nymx=on][data-nybiz] body table:not(.ui-pg-table) tr>:is(th,td)>:is(.ui-jqgrid-sortable,.cell,.text-right,.text-left){
@@ -32442,7 +32483,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager]{
  border:0!important;border-top:1px solid var(--ny-line)!important;padding:10px 15px!important;
  height:auto!important;min-height:58px!important;background:var(--ny-surface)!important;color:var(--ny-body)!important;border-radius:0 0 20px 20px!important;overflow-x:auto!important
 }
-html[data-ny-shell] body [data-ny-pager] :is(.ui-pager-control,.ui-pg-table){width:auto!important;height:auto!important;table-layout:auto!important;border-spacing:0!important}
+html[data-ny-shell] body [data-ny-pager] :is(.ui-pager-control,.ui-pg-table){width:auto!important;height:auto!important;table-layout:auto!important;border:0!important;border-spacing:0!important}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table{width:100%!important}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr>td{flex:1 1 0;width:auto!important;min-width:0}
@@ -32542,50 +32583,96 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     for (const pager of grid2.querySelectorAll(".ui-jqgrid-pager,.ui-jqgrid-toppager")) stylePager(pager);
     if (grid2.hasAttribute("data-ny-eval-grid") || grid2.closest(".jxb-body") || document.documentElement.dataset.nybiz === "evaluate" && grid2.querySelector("#tempGrid")) return;
     const view = grid2.querySelector(".ui-jqgrid-view") || grid2;
-    const head2 = view.querySelector(".ui-jqgrid-htable");
-    const body2 = view.querySelector(".ui-jqgrid-btable");
+    const head2 = view.querySelector(".ui-jqgrid-hdiv:not(.frozen-div) .ui-jqgrid-htable") || view.querySelector(".ui-jqgrid-htable");
+    const body2 = view.querySelector(".ui-jqgrid-bdiv:not(.frozen-bdiv) .ui-jqgrid-btable") || view.querySelector(".ui-jqgrid-btable");
     const heading3 = head2?.querySelector(".ui-jqgrid-labels") || head2?.rows[0];
     if (!heading3 || !body2 || !body2.getClientRects().length || !grid2.clientWidth) return;
-    if (grid2.querySelector(".frozen-div,.frozen-bdiv") || [...heading3.cells].some((c) => c.colSpan > 1)) return;
+    if ([...heading3.cells].some((c) => c.colSpan > 1)) return;
     const headers = [...heading3.cells];
     const source = [...body2.rows].filter((r) => r.cells.length === headers.length && !r.matches(".jqgfirstrow,.jqgroup,.footrow,.ui-subgrid"));
     const first = body2.querySelector("tr.jqgfirstrow") || source[0];
-    const viewport = body2.closest(".ui-jqgrid-bdiv") || view;
-    const hview = head2.closest(".ui-jqgrid-hdiv");
+    const viewport = body2.closest(".ui-jqgrid-bdiv:not(.frozen-bdiv)") || view;
+    const hview = head2.closest(".ui-jqgrid-hdiv:not(.frozen-div)");
     const available = viewport.clientWidth || grid2.clientWidth;
     if (available < 80) return;
-    let total = 0, weight = 0;
+    const saved2 = manualWidths.get(grid2);
+    const manual = saved2?.count === headers.length ? saved2.cols : null;
+    let total = 0, weight = 0, slack = 0;
     const geometry2 = headers.map((th, i) => {
       if (getComputedStyle(th).display === "none" || th.hidden) return null;
+      if (manual?.has(i)) {
+        const fixed = manual.get(i);
+        total += fixed;
+        return { size: fixed, minSize: fixed, flex: 0 };
+      }
       const checkbox = th.querySelector("input[type=checkbox]") || first?.cells[i]?.querySelector("input[type=checkbox]") || source[0]?.cells[i]?.querySelector("input[type=checkbox]");
       const label3 = clean10(th.querySelector(".ui-jqgrid-sortable") || th);
-      let size = checkbox ? 44 : Math.max(64, width(label3, true) + 32);
+      const headerMin = checkbox ? 44 : Math.max(52, width(label3, true) + 24);
+      let size = headerMin;
+      let hasAction = false;
       const flex = checkbox ? 0 : /名称|地点|时间|教室|项目|课程/.test(label3) ? 1.65 : 1;
       if (!checkbox) {
         for (const row of source.slice(0, 120)) {
           const cell = row.cells[i];
           if (cell.colSpan !== 1) continue;
-          const extra2 = cell.querySelector("button,.btn,select,textarea") ? 52 : cell.dataset.nyStatus ? 43 : 26;
-          size = Math.max(size, Math.min(360, width(clean10(cell), cell.dataset.nyColumn === "title") + extra2));
+          const action2 = !!(cell.querySelector("button,.btn,input[type=button],select,textarea") || (cell.dataset.nyColumn === "action" || /操作/.test(label3)) && cell.querySelector("a"));
+          if (action2) hasAction = true;
+          const iconExtra = cell.querySelector(".glyphicon,.fa,i[class*=icon],svg,img") ? 20 : 0;
+          const extra = (action2 ? 46 : cell.dataset.nyStatus ? 40 : 22) + iconExtra;
+          size = Math.max(size, Math.min(360, width(clean10(cell), cell.dataset.nyColumn === "title") + extra));
         }
-        if (/学年/.test(label3)) size = Math.max(size, 108);
+        if (/学年/.test(label3)) size = Math.max(size, 104);
       }
+      const minSize = checkbox || hasAction ? size : Math.min(size, Math.max(headerMin, 124));
       total += size;
       weight += flex;
-      return { size, flex };
+      slack += size - minSize;
+      return { size, minSize, flex };
     });
     if (!total) return;
-    const extra = Math.max(0, available - total);
-    let distributed = 0, consumed = 0;
-    const widths = geometry2.map((c) => {
-      if (!c) return 0;
-      consumed += c.flex;
-      const next = Math.round(extra * consumed / (weight || 1));
-      const w = c.size + next - distributed;
-      distributed = next;
-      return w;
-    });
+    let widths;
+    if (manual?.size) {
+      widths = geometry2.map((c) => c ? c.size : 0);
+    } else if (total < available) {
+      const extra = available - total;
+      let distributed = 0, consumed = 0;
+      widths = geometry2.map((c) => {
+        if (!c) return 0;
+        consumed += c.flex;
+        const next = Math.round(extra * consumed / (weight || 1));
+        const w = c.size + next - distributed;
+        distributed = next;
+        return w;
+      });
+    } else if (total > available && slack > 0) {
+      const trim2 = Math.min(total - available, slack);
+      let removed = 0, seen = 0;
+      widths = geometry2.map((c) => {
+        if (!c) return 0;
+        const room = c.size - c.minSize;
+        seen += room;
+        const next = Math.round(trim2 * seen / slack);
+        const w = c.size - (next - removed);
+        removed = next;
+        return w;
+      });
+    } else {
+      widths = geometry2.map((c) => c ? c.size : 0);
+    }
     const full = pixels(widths.reduce((sum, n) => sum + n, 0));
+    let firstVisible = 0, secondVisible = 0, seenVisible = 0;
+    for (const w of widths) if (w) {
+      if (seenVisible === 0) firstVisible = w;
+      else if (seenVisible === 1) {
+        secondVisible = w;
+        break;
+      }
+      seenVisible++;
+    }
+    if (firstVisible) {
+      set(grid2, "--ny-sticky-2", pixels(firstVisible));
+      set(grid2, "--ny-sticky-3", pixels(firstVisible + secondVisible));
+    }
     const tables = [head2, body2, view.querySelector(".ui-jqgrid-ftable")].filter(Boolean);
     for (const table of tables) {
       set(table, "width", full);
@@ -32612,13 +32699,54 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
       }
       hview.scrollLeft = viewport.scrollLeft;
     }
+    const frozenDiv = view.querySelector(".frozen-div");
+    const frozenBdiv = view.querySelector(".frozen-bdiv");
+    const fHead = frozenDiv?.querySelector(".ui-jqgrid-htable");
+    const fBody = frozenBdiv?.querySelector(".ui-jqgrid-btable");
+    const fHeading = fHead?.querySelector(".ui-jqgrid-labels") || fHead?.rows[0];
+    const fCount = fHeading?.cells.length || 0;
+    if (fCount > 0 && fCount <= widths.length) {
+      const fTotal = pixels(widths.slice(0, fCount).reduce((sum, n) => sum + n, 0));
+      if (frozenDiv) set(frozenDiv, "width", fTotal);
+      if (frozenBdiv) {
+        set(frozenBdiv, "width", fTotal);
+        if (hview?.offsetHeight) set(frozenBdiv, "top", pixels(hview.offsetHeight));
+      }
+      for (const fTable of [fHead, fBody].filter(Boolean)) {
+        set(fTable, "width", fTotal);
+        set(fTable, "min-width", fTotal);
+        set(fTable, "max-width", "none");
+        set(fTable, "table-layout", "fixed");
+        const cols = fTable.querySelectorAll(":scope > colgroup > col");
+        const target = fTable === fHead ? fHeading : fTable.querySelector("tr.jqgfirstrow") || fTable.rows[0];
+        for (let i = 0; i < fCount; i++) {
+          const w = widths[i];
+          if (!w) continue;
+          for (const c of [target?.cells[i], cols[i]]) {
+            if (!c || c.colSpan > 1) continue;
+            set(c, "width", pixels(w));
+            set(c, "box-sizing", "border-box");
+          }
+        }
+      }
+      if (fBody) {
+        const mainRows = [...body2.querySelectorAll("tr.jqgrow")];
+        const frozenRows = [...fBody.querySelectorAll("tr.jqgrow")];
+        if (mainRows.length === frozenRows.length) {
+          for (let r = 0; r < mainRows.length; r++) {
+            const h2 = mainRows[r].getBoundingClientRect().height;
+            if (h2 > 0) set(frozenRows[r], "height", pixels(h2));
+          }
+        }
+      }
+    }
   }
   function installGridFit() {
     const style = document.createElement("style");
     style.textContent = grid_fit_default;
     document.head.append(style);
     const pending = /* @__PURE__ */ new Set(), observed = /* @__PURE__ */ new WeakSet();
-    let scheduled = false;
+    let scheduled = false, activeDrag = null;
     const schedule = /* @__PURE__ */ __name((grid2) => {
       if (!grid2 || !grid2.matches?.(grids)) return;
       pending.add(grid2);
@@ -32630,6 +32758,72 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
         pending.clear();
       });
     }, "schedule");
+    document.addEventListener("mousedown", (e) => {
+      const handle = e.target.closest?.(".ui-jqgrid-htable th .ui-jqgrid-resize");
+      if (!handle || handle.closest("[data-ny-eval-grid]")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+    document.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 && e.pointerType === "mouse") return;
+      const handle = e.target.closest?.(".ui-jqgrid-htable th .ui-jqgrid-resize");
+      if (!handle || handle.closest("[data-ny-eval-grid]")) return;
+      const th = handle.closest("th");
+      const grid2 = th?.closest(grids);
+      const view = grid2?.querySelector(".ui-jqgrid-view") || grid2;
+      const mainHead = view?.querySelector(".ui-jqgrid-hdiv:not(.frozen-div) .ui-jqgrid-htable") || view?.querySelector(".ui-jqgrid-htable");
+      const mainRow = mainHead?.querySelector(".ui-jqgrid-labels") || mainHead?.rows[0];
+      const localRow = th?.parentElement;
+      if (!th || !localRow || !mainRow || !grid2) return;
+      const colIndex = [...localRow.cells].indexOf(th);
+      const cells = [...mainRow.cells];
+      if (colIndex < 0 || colIndex >= cells.length) return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      let manual = manualWidths.get(grid2);
+      if (!manual || manual.count !== cells.length) {
+        manual = { count: cells.length, cols: /* @__PURE__ */ new Map() };
+        manualWidths.set(grid2, manual);
+      }
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        if (getComputedStyle(cell).display === "none" || cell.hidden) continue;
+        if (!manual.cols.has(i)) manual.cols.set(i, Math.max(40, Math.round(cell.getBoundingClientRect().width)));
+      }
+      const startWidth = manual.cols.get(colIndex) || Math.max(40, Math.round(th.getBoundingClientRect().width));
+      activeDrag = { grid: grid2, colIndex, startX: e.clientX, startWidth, pointerId: e.pointerId, moved: false };
+      try {
+        handle.setPointerCapture?.(e.pointerId);
+      } catch {
+      }
+    }, true);
+    window.addEventListener("pointermove", (e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      const dx = e.clientX - activeDrag.startX;
+      if (Math.abs(dx) > 1) activeDrag.moved = true;
+      const manual = manualWidths.get(activeDrag.grid);
+      if (!manual) return;
+      manual.cols.set(activeDrag.colIndex, Math.max(40, Math.round(activeDrag.startWidth + dx)));
+      schedule(activeDrag.grid);
+    }, true);
+    const endDrag = /* @__PURE__ */ __name((e) => {
+      if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+      const { grid: grid2, moved } = activeDrag;
+      activeDrag = null;
+      if (grid2.isConnected) fit(grid2);
+      if (moved) {
+        const swallow = /* @__PURE__ */ __name((ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          ev.stopImmediatePropagation();
+        }, "swallow");
+        window.addEventListener("click", swallow, { capture: true, once: true });
+        window.setTimeout(() => window.removeEventListener("click", swallow, true), 80);
+      }
+    }, "endDrag");
+    window.addEventListener("pointerup", endDrag, true);
+    window.addEventListener("pointercancel", endDrag, true);
     const resize2 = new ResizeObserver((entries2) => {
       for (const e of entries2) schedule(e.target);
     });
@@ -32641,8 +32835,8 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
           observed.add(grid2);
           resize2.observe(grid2);
           grid2.addEventListener("scroll", (e) => {
-            if (!e.target.matches(".ui-jqgrid-bdiv")) return;
-            const h2 = grid2.querySelector(".ui-jqgrid-hdiv"), footer2 = grid2.querySelector(".ui-jqgrid-sdiv");
+            if (!e.target.matches(".ui-jqgrid-bdiv:not(.frozen-bdiv)")) return;
+            const h2 = grid2.querySelector(".ui-jqgrid-hdiv:not(.frozen-div)"), footer2 = grid2.querySelector(".ui-jqgrid-sdiv");
             if (h2) h2.scrollLeft = e.target.scrollLeft;
             if (footer2) footer2.scrollLeft = e.target.scrollLeft;
           }, true);
@@ -32654,6 +32848,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     const observer2 = new MutationObserver((changes) => {
       for (const change of changes) {
         const target = change.target.nodeType === 1 ? change.target : change.target.parentElement;
+        if (change.type === "attributes" && change.attributeName === "style" && (target?.matches(".ui-jqgrid-resize-mark,.mCSB_dragger,.mCSB_container,.ui-jqgrid-htable,.ui-jqgrid-btable,.ui-jqgrid-ftable,.ui-jqgrid-hdiv,.ui-jqgrid-hbox,.frozen-div,.frozen-bdiv,col,th") || target?.matches("tr.jqgrow") && target.closest(".frozen-bdiv") || target?.parentElement?.matches("tr.jqgfirstrow"))) continue;
         const grid2 = target?.closest(grids);
         if (grid2) schedule(grid2);
         else if (change.type === "attributes" && target?.matches(".modal,.tab-pane,[role=dialog],.collapse")) discover(target);
@@ -32670,7 +32865,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     discover(document.body);
     document.fonts?.ready.then(() => discover(document.body));
   }
-  var grids, names, clean10, set, pixels, canvas;
+  var grids, names, clean10, set, pixels, canvas, manualWidths;
   var init_grid_fit2 = __esm({
     "src/grid-fit.js"() {
       init_grid_fit();
@@ -32678,10 +32873,11 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
       names = { first: "首页", prev: "上一页", next: "下一页", last: "末页" };
       clean10 = /* @__PURE__ */ __name((el) => (el?.textContent || "").replace(/\s+/g, " ").trim(), "clean");
       set = /* @__PURE__ */ __name((el, key4, value2) => {
-        if (el && (el.style.getPropertyValue(key4) !== value2 || el.style.getPropertyPriority(key4) !== "important")) el.style.setProperty(key4, value2, "important");
+        if (el && (el.style.getPropertyValue(key4) !== value2 || el.style.getPropertyPriority(key4) === "important")) el.style.setProperty(key4, value2);
       }, "set");
       pixels = /* @__PURE__ */ __name((n) => Math.max(0, Math.round(n)) + "px", "pixels");
       canvas = document.createElement("canvas").getContext("2d");
+      manualWidths = /* @__PURE__ */ new WeakMap();
       __name(width, "width");
       __name(stylePager, "stylePager");
       __name(bookTotals, "bookTotals");
@@ -33013,7 +33209,186 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   init_site();
 
   // src/theme.css
-  var theme_default = "/* Shared by the school DOM and the script's shadow roots. */\nhtml:is([data-nymx=on],[data-ny-login]) {\n  --ny-bg: #f5f6f9;\n  --ny-emblem: #0b3190;\n  --ny-rail: #edf0f6;\n  --ny-surface: #fff;\n  --ny-subtle: #f7f9fd;\n  --ny-control: #f0f3f8;\n  --ny-header: #edf3fc;\n  --ny-line: #e8edf5;\n  --ny-outline: #aab7cb;\n  --ny-text: #172237;\n  --ny-body: #455770;\n  --ny-sub: #62728a;\n  --ny-blue: #1666d5;\n  --ny-primary: #2168d8;\n  --ny-tint: #e7f0ff;\n  --ny-hover: #eff5ff;\n  --ny-success: #067456;\n  --ny-success-bg: #ddf7ed;\n  --ny-danger: #b63043;\n  --ny-danger-bg: #ffecee;\n  --ny-warning: #89500b;\n  --ny-warning-bg: #fff1da;\n  --ny-purple: #6747bd;\n  --ny-purple-bg: #ece5ff;\n  --ny-glass: #ffffffbd;\n  --ny-backdrop: #111e33;\n  --ny-overlay: #16294355;\n}\n\n@media screen and (prefers-color-scheme: dark) {\n  html:is([data-nymx=on],[data-ny-login]) {\n    color-scheme: dark;\n    --ny-bg: #121316;\n    --ny-emblem: #fff;\n    --ny-rail: #1b1d23;\n    --ny-surface: #22242a;\n    --ny-subtle: #1c1e24;\n    --ny-control: #30343e;\n    --ny-header: #2b303b;\n    --ny-line: #3a414e;\n    --ny-outline: #8795aa;\n    --ny-text: #f4f6fb;\n    --ny-body: #ced7e6;\n    --ny-sub: #b0bbce;\n    --ny-blue: #91c1ff;\n    --ny-tint: #21395c;\n    --ny-hover: #2b374b;\n    --ny-success: #73e3bf;\n    --ny-success-bg: #163e35;\n    --ny-danger: #ff9ba8;\n    --ny-danger-bg: #482730;\n    --ny-warning: #ffcb80;\n    --ny-warning-bg: #45321e;\n    --ny-purple: #c7b0ff;\n    --ny-purple-bg: #382d53;\n    --ny-glass: #171d29bd;\n    --ny-backdrop: #02050a;\n    --ny-overlay: #02050a99;\n    background-color: var(--ny-bg);\n  }\n\n  /* Bootstrap, jqGrid and Chosen also supply their own light surfaces. */\n  html[data-nymx=on] :is(.panel,.panel-body,.modal-content,.modal-body,.ui-dialog-content,\n    .layui-layer-content,.well,.list-group-item,.ui-widget-content,.ui-widget-header,.tab-content,\n    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content) {\n    color: var(--ny-text);\n    background-color: var(--ny-surface);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.form-control,.input-group-addon,.chosen-single,.chosen-search input,\n    .select2-selection,.ui-pg-selbox,.ui-pg-input) {\n    color: var(--ny-text);\n    background-color: var(--ny-control);\n    border-color: var(--ny-line);\n  }\n  html[data-nymx=on] :is(.chosen-container,.select2-container) :is(.chosen-single,.chosen-drop,.select2-selection__rendered) {\n    color: var(--ny-text);\n    background-image: none;\n    text-shadow: none;\n  }\n  html[data-nymx=on] :is(.table-striped>tbody>tr:nth-of-type(odd),.ui-jqgrid .ui-priority-secondary) {\n    background-color: var(--ny-subtle);\n  }\n  html[data-nymx=on] :is(.table-hover>tbody>tr:hover,.ui-state-hover) {\n    background-color: var(--ny-hover);\n  }\n  html[data-nymx=on] :is(.ui-jqgrid tr.jqgrow,.form-group label,.table td) {\n    color: inherit;\n  }\n  html[data-nymx=on] :is(a:not(.btn,.label),.text-primary,.text-info) {color:var(--ny-blue)}\n  html[data-nymx=on] :is(.text-muted,.help-block) {color:var(--ny-sub)}\n  html[data-nymx=on] :is(input,textarea)::placeholder {color:var(--ny-sub)!important}\n  html[data-nymx=on] :is(.text-danger,.red,.has-error .help-block) {color:var(--ny-danger)}\n  html[data-nymx=on] .text-success {color:var(--ny-success)}\n  html[data-nymx=on] .text-warning {color:var(--ny-warning)}\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).success,\n  html[data-nymx=on] :is(.table tr.success>td,.alert-success) {\n    background-color: var(--ny-success-bg);\n    color: var(--ny-success);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).danger,\n  html[data-nymx=on] :is(.table tr.danger>td,.alert-danger) {\n    background-color: var(--ny-danger-bg);\n    color: var(--ny-danger);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).warning,\n  html[data-nymx=on] :is(.table tr.warning>td,.alert-warning) {\n    background-color: var(--ny-warning-bg);\n    color: var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).info,\n  html[data-nymx=on] :is(.table tr.info>td,.alert-info) {\n    background-color: var(--ny-tint);\n    color: var(--ny-blue);\n  }\n\n  html[data-nymx=on] :is(.breadcrumb,.popover,.popover-title,pre,.progress,.ui-menu,.ui-tooltip) {\n    background:var(--ny-control);color:var(--ny-text);border-color:var(--ny-line);\n  }\n  html[data-nymx=on] :is(.breadcrumb>.active,.dropdown-header),html[data-nymx=on] .breadcrumb>li+li::before {color:var(--ny-sub)}\n  html[data-nymx=on] :is(hr,.pagination>li>a,.pagination>li>span,.alert) {border-color:var(--ny-line)}\n  html[data-nymx=on] .dropdown-menu .divider {background:var(--ny-line)}\n  html[data-nymx=on] :is(.badge,.progress-bar) {background:var(--ny-primary);color:white}\n  html[data-nymx=on] :is(.progress-bar-success,.label-success) {background:var(--ny-success-bg);color:var(--ny-success)}\n  html[data-nymx=on] :is(.progress-bar-danger,.label-danger) {background:var(--ny-danger-bg);color:var(--ny-danger)}\n  html[data-nymx=on] :is(.btn-warning,.progress-bar-warning,.label-warning,mark) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] .has-error :is(.help-block,.control-label,.form-control-feedback) {color:var(--ny-danger)!important}\n  html[data-nymx=on] .has-error :is(.form-control,.input-group-addon) {border-color:var(--ny-danger)}\n  html[data-nymx=on] :is(.dropdown-menu>li>a,.chosen-results li,.select2-results__option) {color:var(--ny-text)}\n  html[data-nymx=on] :is(.dropdown-menu>.active>a,.list-group-item.active,.btn-default.active,.btn-default:active,\n    .chosen-container .chosen-results li.highlighted,.select2-container .select2-results__option--highlighted[aria-selected],\n    .select2-container .select2-results__option--highlighted.select2-results__option--selectable,.ui-menu .ui-state-active) {\n    background:var(--ny-primary);color:white;border-color:var(--ny-primary);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.dropdown-menu>li:not(.disabled)>a:is(:hover,:focus),.nav-tabs>li>a:hover,\n    .chosen-container-multi .chosen-choices li.search-choice,.select2-container .select2-selection__choice,\n    .select2-container .select2-results__option:is([aria-selected=true],.select2-results__option--selected):not(.select2-results__option--highlighted)) {\n    color:var(--ny-blue);background:var(--ny-tint);border-color:var(--ny-line);box-shadow:none;\n  }\n  html[data-nymx=on] :is(.select2-selection__choice__remove,.select2-selection__placeholder,\n    .chosen-container .chosen-results .no-results,.chosen-container .chosen-results li.disabled-result,\n    .select2-container .select2-results__option[aria-disabled=true],.dropdown-menu>.disabled>a) {\n    color:var(--ny-sub);background:transparent;\n  }\n  html[data-nymx=on] .chosen-container .chosen-choices {background-image:none}\n  html[data-nymx=on] .chosen-container .chosen-choices li.search-field input[type=text] {color:var(--ny-text)!important}\n  html[data-nymx=on] .chosen-container .chosen-results li.active-result em {background:var(--ny-warning-bg);color:var(--ny-warning)}\n  html[data-nymx=on] :is(.chosen-single div b,.search-choice-close,.ui-datepicker .ui-icon) {filter:brightness(2)}\n  html[data-nymx=on] .pagination>.disabled>:is(a,span) {opacity:.6}\n\n  /* Calendars can be appended directly to the body after opening a form. */\n  html[data-nymx=on] :is(.datepicker,.daterangepicker,.daterangepicker .calendar-table,.layui-laydate,\n    .layui-laydate .layui-laydate-list,.ui-datepicker .ui-widget-header) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-default,.datepicker td.day,.layui-laydate td,\n    .layui-laydate-header :is(i,span),.layui-laydate-footer span) {\n    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);text-shadow:none;\n  }\n  html[data-nymx=on] :is(.datepicker td:is(.old,.new,.disabled),.layui-laydate td:is(.laydate-day-prev,.laydate-day-next)) {\n    color:var(--ny-sub);opacity:.7;\n  }\n  html[data-nymx=on] :is(.datepicker td.today,.ui-datepicker .ui-state-highlight) {\n    background:var(--ny-warning-bg);color:var(--ny-warning);\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-hover,.datepicker td.day:not(.disabled):hover,\n    .datepicker td.range,.datepicker td span:hover,.daterangepicker td.in-range,.daterangepicker td.available:hover,\n    .layui-laydate td:hover,.layui-laydate-list li:hover) {\n    background:var(--ny-tint)!important;color:var(--ny-blue)!important;\n  }\n  html[data-nymx=on] :is(.ui-datepicker .ui-state-active,.datepicker td:is(.active,.selected),\n    .datepicker td span.active,.layui-laydate .layui-this,.daterangepicker td.active) {\n    background:var(--ny-primary)!important;color:white!important;text-shadow:none;\n  }\n}\n";
+  var theme_default = `/* Shared by the school DOM and the script's shadow roots. */
+html:is([data-nymx=on],[data-ny-login]) {
+  --ny-bg: #f5f6f9;
+  --ny-emblem: #0b3190;
+  --ny-rail: #edf0f6;
+  --ny-surface: #fff;
+  --ny-subtle: #f7f9fd;
+  --ny-control: #f0f3f8;
+  --ny-header: #edf3fc;
+  --ny-line: #e8edf5;
+  --ny-outline: #aab7cb;
+  --ny-text: #172237;
+  --ny-body: #455770;
+  --ny-sub: #62728a;
+  --ny-blue: #1666d5;
+  --ny-primary: #2168d8;
+  --ny-tint: #e7f0ff;
+  --ny-hover: #eff5ff;
+  --ny-success: #067456;
+  --ny-success-bg: #ddf7ed;
+  --ny-danger: #b63043;
+  --ny-danger-bg: #ffecee;
+  --ny-warning: #89500b;
+  --ny-warning-bg: #fff1da;
+  --ny-purple: #6747bd;
+  --ny-purple-bg: #ece5ff;
+  --ny-glass: #ffffffbd;
+  --ny-backdrop: #111e33;
+  --ny-overlay: #16294355;
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  html:is([data-nymx=on],[data-ny-login]) {
+    color-scheme: dark;
+    --ny-bg: #121316;
+    --ny-emblem: #fff;
+    --ny-rail: #1b1d23;
+    --ny-surface: #22242a;
+    --ny-subtle: #1c1e24;
+    --ny-control: #30343e;
+    --ny-header: #2b303b;
+    --ny-line: #3a414e;
+    --ny-outline: #8795aa;
+    --ny-text: #f4f6fb;
+    --ny-body: #ced7e6;
+    --ny-sub: #b0bbce;
+    --ny-blue: #91c1ff;
+    --ny-tint: #21395c;
+    --ny-hover: #2b374b;
+    --ny-success: #73e3bf;
+    --ny-success-bg: #163e35;
+    --ny-danger: #ff9ba8;
+    --ny-danger-bg: #482730;
+    --ny-warning: #ffcb80;
+    --ny-warning-bg: #45321e;
+    --ny-purple: #c7b0ff;
+    --ny-purple-bg: #382d53;
+    --ny-glass: #171d29bd;
+    --ny-backdrop: #02050a;
+    --ny-overlay: #02050a99;
+    background-color: var(--ny-bg);
+  }
+
+  /* Bootstrap, jqGrid and Chosen also supply their own light surfaces. */
+  html[data-nymx=on] :is(.panel,.panel-body,.modal-content,.modal-body,.ui-dialog-content,
+    .layui-layer-content,.well,.list-group-item,.ui-widget-content,.ui-widget-header,.tab-content,
+    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content,.sl_aff_btn,.sl_bar_btn) {
+    color: var(--ny-text);
+    background-color: var(--ny-surface);
+    border-color: var(--ny-line);
+  }
+  html[data-nymx=on] :is(.form-control,.input-group-addon,.chosen-single,.chosen-search input,
+    .select2-selection,.ui-pg-selbox,.ui-pg-input) {
+    color: var(--ny-text);
+    background-color: var(--ny-control);
+    border-color: var(--ny-line);
+  }
+  html[data-nymx=on] :is(.chosen-container,.select2-container) :is(.chosen-single,.chosen-drop,.select2-selection__rendered) {
+    color: var(--ny-text);
+    background-image: none;
+    text-shadow: none;
+  }
+  html[data-nymx=on] :is(.table-striped>tbody>tr:nth-of-type(odd),.ui-jqgrid .ui-priority-secondary) {
+    background-color: var(--ny-subtle);
+  }
+  html[data-nymx=on] :is(.table-hover>tbody>tr:hover,.ui-state-hover) {
+    background-color: var(--ny-hover);
+  }
+  html[data-nymx=on] :is(.ui-jqgrid tr.jqgrow,.form-group label,.table td) {
+    color: inherit;
+  }
+  html[data-nymx=on] :is(a:not(.btn,.label),.text-primary,.text-info) {color:var(--ny-blue)}
+  html[data-nymx=on] :is(.text-muted,.help-block) {color:var(--ny-sub)}
+  html[data-nymx=on] :is(input,textarea)::placeholder {color:var(--ny-sub)!important}
+  html[data-nymx=on] :is(.text-danger,.red,font[color=red],[style*="color:red"],[style*="color: red"],.has-error .help-block) {color:var(--ny-danger)!important}
+  html[data-nymx=on] .text-success {color:var(--ny-success)}
+  html[data-nymx=on] .text-warning {color:var(--ny-warning)}
+  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).success,
+  html[data-nymx=on] :is(.table tr.success>td,.alert-success) {
+    background-color: var(--ny-success-bg);
+    color: var(--ny-success);
+  }
+  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).danger,
+  html[data-nymx=on] :is(.table tr.danger>td,.alert-danger) {
+    background-color: var(--ny-danger-bg);
+    color: var(--ny-danger);
+  }
+  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).warning,
+  html[data-nymx=on] :is(.table tr.warning>td,.alert-warning) {
+    background-color: var(--ny-warning-bg);
+    color: var(--ny-warning);
+  }
+  html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).info,
+  html[data-nymx=on] :is(.table tr.info>td,.alert-info) {
+    background-color: var(--ny-tint);
+    color: var(--ny-blue);
+  }
+
+  html[data-nymx=on] :is(.breadcrumb,.popover,.popover-title,pre,.progress,.ui-menu,.ui-tooltip) {
+    background:var(--ny-control);color:var(--ny-text);border-color:var(--ny-line);
+  }
+  html[data-nymx=on] :is(.breadcrumb>.active,.dropdown-header),html[data-nymx=on] .breadcrumb>li+li::before {color:var(--ny-sub)}
+  html[data-nymx=on] :is(hr,.pagination>li>a,.pagination>li>span,.alert) {border-color:var(--ny-line)}
+  html[data-nymx=on] .dropdown-menu .divider {background:var(--ny-line)}
+  html[data-nymx=on] :is(.badge,.progress-bar) {background:var(--ny-primary);color:white}
+  html[data-nymx=on] :is(.progress-bar-success,.label-success) {background:var(--ny-success-bg);color:var(--ny-success)}
+  html[data-nymx=on] :is(.progress-bar-danger,.label-danger) {background:var(--ny-danger-bg);color:var(--ny-danger)}
+  html[data-nymx=on] :is(.btn-warning,.progress-bar-warning,.label-warning,mark) {
+    background:var(--ny-warning-bg);color:var(--ny-warning);
+  }
+  html[data-nymx=on] .has-error :is(.help-block,.control-label,.form-control-feedback) {color:var(--ny-danger)!important}
+  html[data-nymx=on] .has-error :is(.form-control,.input-group-addon) {border-color:var(--ny-danger)}
+  html[data-nymx=on] :is(.dropdown-menu>li>a,.chosen-results li,.select2-results__option) {color:var(--ny-text)}
+  html[data-nymx=on] :is(.dropdown-menu>.active>a,.list-group-item.active,.btn-default.active,.btn-default:active,
+    .chosen-container .chosen-results li.highlighted,.select2-container .select2-results__option--highlighted[aria-selected],
+    .select2-container .select2-results__option--highlighted.select2-results__option--selectable,.ui-menu .ui-state-active) {
+    background:var(--ny-primary);color:white;border-color:var(--ny-primary);text-shadow:none;
+  }
+  html[data-nymx=on] :is(.dropdown-menu>li:not(.disabled)>a:is(:hover,:focus),.nav-tabs>li>a:hover,
+    .chosen-container-multi .chosen-choices li.search-choice,.select2-container .select2-selection__choice,
+    .select2-container .select2-results__option:is([aria-selected=true],.select2-results__option--selected):not(.select2-results__option--highlighted)) {
+    color:var(--ny-blue);background:var(--ny-tint);border-color:var(--ny-line);box-shadow:none;
+  }
+  html[data-nymx=on] :is(.select2-selection__choice__remove,.select2-selection__placeholder,
+    .chosen-container .chosen-results .no-results,.chosen-container .chosen-results li.disabled-result,
+    .select2-container .select2-results__option[aria-disabled=true],.dropdown-menu>.disabled>a) {
+    color:var(--ny-sub);background:transparent;
+  }
+  html[data-nymx=on] .chosen-container .chosen-choices {background-image:none}
+  html[data-nymx=on] .chosen-container .chosen-choices li.search-field input[type=text] {color:var(--ny-text)!important}
+  html[data-nymx=on] .chosen-container .chosen-results li.active-result em {background:var(--ny-warning-bg);color:var(--ny-warning)}
+  html[data-nymx=on] :is(.chosen-single div b,.search-choice-close,.ui-datepicker .ui-icon) {filter:brightness(2)}
+  html[data-nymx=on] .pagination>.disabled>:is(a,span) {opacity:.6}
+
+  /* Calendars can be appended directly to the body after opening a form. */
+  html[data-nymx=on] :is(.datepicker,.daterangepicker,.daterangepicker .calendar-table,.layui-laydate,
+    .layui-laydate .layui-laydate-list,.ui-datepicker .ui-widget-header) {
+    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);
+  }
+  html[data-nymx=on] :is(.ui-datepicker .ui-state-default,.datepicker td.day,.layui-laydate td,
+    .layui-laydate-header :is(i,span),.layui-laydate-footer span) {
+    background:var(--ny-surface);border-color:var(--ny-line);color:var(--ny-text);text-shadow:none;
+  }
+  html[data-nymx=on] :is(.datepicker td:is(.old,.new,.disabled),.layui-laydate td:is(.laydate-day-prev,.laydate-day-next)) {
+    color:var(--ny-sub);opacity:.7;
+  }
+  html[data-nymx=on] :is(.datepicker td.today,.ui-datepicker .ui-state-highlight) {
+    background:var(--ny-warning-bg);color:var(--ny-warning);
+  }
+  html[data-nymx=on] :is(.ui-datepicker .ui-state-hover,.datepicker td.day:not(.disabled):hover,
+    .datepicker td.range,.datepicker td span:hover,.daterangepicker td.in-range,.daterangepicker td.available:hover,
+    .layui-laydate td:hover,.layui-laydate-list li:hover) {
+    background:var(--ny-tint)!important;color:var(--ny-blue)!important;
+  }
+  html[data-nymx=on] :is(.ui-datepicker .ui-state-active,.datepicker td:is(.active,.selected),
+    .datepicker td span.active,.layui-laydate .layui-this,.daterangepicker td.active) {
+    background:var(--ny-primary)!important;color:white!important;text-shadow:none;
+  }
+}
+`;
 
   // src/login.css
   var login_default = '@media screen {\n  html[data-ny-login] body {\n    min-width:0!important;\n    min-height:100dvh;\n    box-sizing:border-box;\n    padding:clamp(28px,14vh,165px) 16px 24px!important;\n    background:radial-gradient(ellipse at top,var(--ny-tint),transparent 70%),var(--ny-bg)!important;\n    color:var(--ny-text);\n    font:15px/1.55 MiSans,"Microsoft YaHei",system-ui,sans-serif;\n  }\n  html[data-ny-login] .container_1170 {\n    width:min(100%,1040px)!important;\n    min-width:0!important;\n    padding:0;\n  }\n  /* Only collapse the stock software illustration. School announcements can occupy this column. */\n  .container_1170:has(.sl_log_lf>img:only-child[src*="login_bg_pic.jpg"]) .sl_log_lf {display:none}\n  html[data-ny-login] .container_1170:not(:has(.sl_log_lf)),\n  html[data-ny-login] .container_1170:has(.sl_log_lf>img:only-child[src*="login_bg_pic.jpg"]) {\n    max-width:424px;\n  }\n  .sl_log_top {margin:0 0 24px}\n  .sl_log_top .logo_1 {\n    display:flex;align-items:center;gap:14px;padding:0;\n    font:650 26px/1.3 MiSans,"Microsoft YaHei",system-ui,sans-serif;\n    color:var(--ny-text);\n  }\n  .sl_log_top .ny-emblem {width:50px;flex:none;color:var(--ny-emblem)}\n  .sl_log_top .ny-emblem svg {display:block;width:100%;height:auto}\n  .sl_log_top a,.sl_log_rt a {color:var(--ny-blue)}\n  .sl_log_bor4 {\n    display:flex;align-items:center;margin:0;\n    background:var(--ny-surface);border:1px solid var(--ny-line);border-radius:26px;\n    box-shadow:0 14px 48px #0c244411;\n  }\n  .sl_log_rt {flex:1;float:none;min-width:0;width:auto;padding:0}\n  .sl_log_rt form {\n    padding:clamp(22px,5vw,36px);height:auto!important;\n    border-radius:inherit;background:transparent;\n  }\n  .sl_log_rt .tab-content,.sl_log_rt .tab-pane {background:transparent;border:0}\n  .sl_log_rt h5 {font:600 20px/1.5 MiSans,"Microsoft YaHei",system-ui,sans-serif;margin:0 0 22px;color:var(--ny-text)}\n  .sl_log_rt .form-group {margin:0 0 16px!important;padding:0}\n  .sl_log_rt .form-group:last-child {margin-bottom:0!important}\n  .sl_log_rt .input-group {\n    width:100%;border-radius:15px;background:var(--ny-control);\n    box-shadow:inset 0 0 0 1px var(--ny-line);\n  }\n  .sl_log_rt .input-group:focus-within {outline:2px solid var(--ny-blue)}\n  .sl_log_rt .form-control,.sl_log_rt .input-group-addon {\n    height:50px;border:none;background:transparent;color:var(--ny-text);font-size:16px;box-shadow:none;\n  }\n  .sl_log_rt .input-group .form-control:first-child {border-top-left-radius:15px;border-bottom-left-radius:15px}\n  .sl_log_rt .input-group .form-control:last-child {border-top-right-radius:15px;border-bottom-right-radius:15px}\n  .sl_log_rt .input-group-addon {padding:0 4px 0 16px}\n  .sl_log_rt .form-control::placeholder {color:var(--ny-sub)!important;opacity:1}\n  .sl_log_rt .input-group-addon img[src*="/log_ic0"] {filter:invert(1) brightness(6) invert(1);mix-blend-mode:multiply}\n  .sl_log_rt .form-control:autofill {\n    -webkit-text-fill-color:var(--ny-text);caret-color:var(--ny-text);filter:none;\n    box-shadow:inset 0 1px 0 var(--ny-line),inset 0 -1px 0 var(--ny-line),inset -1px 0 0 var(--ny-line),inset 0 0 0 60px var(--ny-control);\n  }\n  .sl_log_rt .form-control:first-child:autofill {\n    box-shadow:inset 0 0 0 1px var(--ny-line),inset 0 0 0 60px var(--ny-control);\n  }\n  .sl_log_rt .btn {\n    min-height:48px;border:0;border-radius:15px;\n    background:var(--ny-tint);color:var(--ny-blue);font-size:16px;font-weight:600;\n  }\n  .sl_log_rt :is(#dl,.btn-primary) {background:var(--ny-primary);color:white}\n  .sl_log_rt .btn:enabled:hover {filter:brightness(1.08)}\n  .sl_log_rt :is(a,.btn):focus-visible {outline:2px solid var(--ny-blue);outline-offset:3px}\n  .sl_log_rt :is(.sl_danger,.sl_warning) {\n    padding:10px 14px;margin:0 0 16px;border:0;border-radius:12px;font-size:14px;\n    color:var(--ny-danger);background:var(--ny-danger-bg);overflow-wrap:anywhere;\n  }\n  .sl_log_rt .sl_warning {color:var(--ny-warning);background:var(--ny-warning-bg)}\n  .sl_log_rt :is(.sl_danger,.sl_warning) .glyphicon {color:inherit}\n  .sl_log_rt :is(#yzmDiv,.form-group:has(#yzmPic,#dlyzm)) {\n    min-width:0;max-width:100%;margin-inline:0;overflow-wrap:anywhere;\n  }\n  .sl_log_rt :is(#yzmDiv,.input-group,.form-group):not([hidden]):has(> #yzm,> #dlyzm) {\n    display:flex;align-items:center;gap:8px;flex-wrap:wrap;\n  }\n  .sl_log_rt :is(#yzm,#dlyzm) {\n    flex:1 1 96px;min-width:0;width:100%;height:48px;padding:0 12px;\n    border:1px solid var(--ny-line);border-radius:12px;background:var(--ny-control);\n    color:var(--ny-text);font-size:16px;box-sizing:border-box;\n  }\n  .sl_log_rt .input-group :is(#yzm,#dlyzm) {width:auto;max-width:100%;border:0;background:transparent}\n  .sl_log_rt :is(#yzm,#dlyzm):not(.input-group *):focus-visible {outline:2px solid var(--ny-blue);outline-offset:-2px}\n  .sl_log_rt .input-group :is(#yzm,#dlyzm):focus {outline:0;box-shadow:none}\n  .sl_log_rt #yzmPic {\n    width:auto;max-width:100%;max-height:50px;object-fit:contain;vertical-align:middle;\n    border-radius:8px;background:white;cursor:pointer;\n  }\n  .sl_log_rt .input-group-addon:has(#yzmPic) {padding:4px;width:auto}\n  .sl_log_rt .input-group:has(#yzmPic) .input-group-addon {width:auto;flex:none}\n  .sl_log_rt :is(.captcha_wrapper,.zfdun_container,.zfdun) {padding-inline:0;max-width:100%;height:auto;min-height:245px}\n  .sl_log_rt :is(.captcha_wrapper,.zfdun_container) iframe {max-width:100%}\n  .sl_log_rt .tablogin a {background:transparent;border:0;color:var(--ny-sub)}\n  .sl_log_rt .tablogin .active a {background:var(--ny-tint);color:var(--ny-blue)}\n  .sl_log_rt #qcodepc>p {color:var(--ny-text)}\n  .sl_log_rt #qcodepc>span,.sl_log_rt .tipsqrcode {color:var(--ny-sub)}\n  .sl_log_rt :is(#qrcode-img,.img-thumbnail) {max-width:100%;background:white;border-color:white}\n  .sl_log_rt #qrcode-img img {max-width:100%;height:auto}\n  html[data-ny-login] .footer {\n    position:static;margin:24px auto 0;max-width:660px;\n    font:12px/1.8 system-ui,sans-serif;color:var(--ny-sub);overflow-wrap:anywhere;text-wrap:balance;\n  }\n  @media(max-width:767px){\n    html[data-ny-login] .container_1170 {max-width:424px}\n    .sl_log_top .logo_1 {font-size:23px}\n  }\n  @media(prefers-color-scheme:dark){\n    .sl_log_rt .input-group-addon img[src*="/log_ic0"] {filter:invert(1) brightness(7);mix-blend-mode:screen}\n  }\n  @media(max-height:580px){\n    html[data-ny-login] body {padding-top:22px!important}\n  }\n}\n';

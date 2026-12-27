@@ -64,7 +64,7 @@ html:is([data-nymx=on],[data-ny-login]) {
   /* Bootstrap, jqGrid and Chosen also supply their own light surfaces. */
   html[data-nymx=on] :is(.panel,.panel-body,.modal-content,.modal-body,.ui-dialog-content,
     .layui-layer-content,.well,.list-group-item,.ui-widget-content,.ui-widget-header,.tab-content,
-    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content) {
+    .chosen-results,.select2-results,.dropdown-menu,.ui-datepicker,.popover-content,.sl_aff_btn,.sl_bar_btn) {
     color: var(--ny-text);
     background-color: var(--ny-surface);
     border-color: var(--ny-line);
@@ -92,7 +92,7 @@ html:is([data-nymx=on],[data-ny-login]) {
   html[data-nymx=on] :is(a:not(.btn,.label),.text-primary,.text-info) {color:var(--ny-blue)}
   html[data-nymx=on] :is(.text-muted,.help-block) {color:var(--ny-sub)}
   html[data-nymx=on] :is(input,textarea)::placeholder {color:var(--ny-sub)!important}
-  html[data-nymx=on] :is(.text-danger,.red,.has-error .help-block) {color:var(--ny-danger)}
+  html[data-nymx=on] :is(.text-danger,.red,font[color=red],[style*="color:red"],[style*="color: red"],.has-error .help-block) {color:var(--ny-danger)!important}
   html[data-nymx=on] .text-success {color:var(--ny-success)}
   html[data-nymx=on] .text-warning {color:var(--ny-warning)}
   html[data-nymx=on] :is(.table tr,.table td,.table th,.alert).success,

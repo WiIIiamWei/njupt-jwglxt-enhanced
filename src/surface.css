@@ -21,6 +21,14 @@ html[data-ny-shell] body :is(.panel-heading,.panel-title,.sl_title,.modal-header
 html[data-ny-shell] body :is(.panel-heading,.modal-header,.ui-dialog-titlebar,.ui-jqgrid-titlebar){padding:16px 21px!important}
 html[data-ny-shell] body :is(.panel-body,.modal-body,.well,.question,.course-item,.list-group-item,fieldset){padding:18px 21px!important}
 html[data-ny-shell] body [data-ny-block=actions]{background:none!important;border:0!important;padding-block:5px;white-space:normal}
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn){
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
+ background:var(--ny-surface)!important;border:0!important;border-radius:18px!important;
+ padding:12px 20px!important;margin:0 0 16px!important;color:var(--ny-body)!important;box-sizing:border-box!important
+}
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn)::before,
+html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn)::after{content:none!important;display:none!important}
+html[data-ny-shell][data-nymx=on] body .sl_aff_btn>[class*=col-]{width:auto!important;flex:1 1 auto;float:none!important;padding:0!important}
 html[data-ny-shell] body :is(.form-group,.control-group){margin-inline:0!important}
 html[data-ny-shell] body :is(.control-label,.form-group>label,.input-group-addon){color:var(--ny-sub)!important;font-weight:500!important}
 html[data-ny-shell] body :is(button,.btn,.ui-button,input[type=button],input[type=submit],input[type=reset],.layui-layer-btn a):not(.close,.ui-datepicker-prev,.ui-datepicker-next,.ui-dialog-titlebar-close,.ui-pg-button,.navbar-toggle){
@@ -47,13 +55,13 @@ html[data-ny-shell] body [data-ny-block=plain]{width:100%;border-spacing:0;borde
 html[data-ny-shell] body [data-ny-block=plain]:not(.timetable,.timetable1,.table-xspj) :is(td,th){
  padding:13px 15px;border:0!important;border-bottom:1px solid var(--ny-line)!important;font-size:14px;color:inherit;vertical-align:middle
 }
-html[data-ny-shell] body :is(table thead th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid .ui-jqgrid-hdiv,.right_table_head td){
+html[data-ny-shell] body :is(table thead th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid .ui-jqgrid-hdiv,.ui-jqgrid .ui-jqgrid-labels,.ui-jqgrid .frozen-div,.right_table_head td){
  background:var(--ny-header)!important;color:var(--ny-body)!important;border:0!important;font-size:14px!important;font-weight:550!important;text-shadow:none!important
 }
 html[data-ny-shell] body :is(.ui-jqgrid tr.jqgrow,.ui-jqgrid .ui-jqgrid-btable tr.jqgrow td){border-width:0 0 1px!important;border-color:var(--ny-line)!important}
-html[data-ny-shell] body .ui-jqgrid tr.jqgrow td{height:42px;vertical-align:middle}
+html[data-ny-shell] body .ui-jqgrid tr.jqgrow td{height:38px;vertical-align:middle}
 html[data-ny-shell] body :is(.ui-jqgrid tr.ui-state-highlight,.table tr.selected,.table tr.active)>td{background:var(--ny-tint)!important;color:var(--ny-blue)!important}
-html[data-ny-shell] body :is(.ui-jqgrid,.ui-jqgrid-view,.ui-jqgrid-pager,.ui-jqgrid-bdiv,.ui-jqgrid-btable){border-color:transparent!important;background-color:var(--ny-surface)}
+html[data-ny-shell] body :is(.ui-jqgrid,.ui-jqgrid-view,.ui-jqgrid-pager,.ui-jqgrid-bdiv,.ui-jqgrid-btable,.ui-jqgrid .frozen-bdiv){border-color:transparent!important;background-color:var(--ny-surface)}
 html[data-ny-shell] body :is([data-ny-block=page],.ui-pg-table td,.ui-pg-div){background:var(--ny-surface)!important;color:var(--ny-sub)!important;border:0!important;border-radius:15px!important;font-size:13px!important}
 html[data-ny-shell] body :is(.ui-pg-button,.pagination a,.pagination span){border-radius:10px!important;color:var(--ny-blue)!important;background:var(--ny-tint)!important}
 html[data-ny-shell] body .ui-pg-button.ui-state-disabled{opacity:.4}
