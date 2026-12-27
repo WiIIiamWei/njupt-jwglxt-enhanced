@@ -1,10 +1,10 @@
 @media screen{
 html[data-nymx=on][data-ny-shell] body .ny-table-frame{
  max-width:100%;min-width:0;min-height:0;overflow:auto;max-height:72vh;overscroll-behavior-inline:contain;
- background:var(--ny-surface);border-radius:19px;margin:0 0 18px;scrollbar-width:thin;scrollbar-color:var(--ny-outline) transparent;
- box-shadow:0 2px 14px #223e7008;position:relative;isolation:isolate
+ background:var(--ny-surface);border-radius:20px;margin:0 0 18px;scrollbar-width:thin;scrollbar-color:var(--ny-outline) transparent;
+ box-shadow:none;position:relative;isolation:isolate
 }
-html[data-nymx=on][data-ny-shell] body .ny-table-frame:focus-visible{outline:2px solid #377df5;outline-offset:2px}
+html[data-nymx=on][data-ny-shell] body .ny-table-frame:focus-visible{outline:2px solid var(--ny-primary);outline-offset:2px}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-replaced]){
  border:0!important;background-color:var(--ny-surface)!important;color:var(--ny-text)!important;box-shadow:none!important;
  border-collapse:separate!important;border-spacing:0!important;margin:0!important;line-height:1.55!important

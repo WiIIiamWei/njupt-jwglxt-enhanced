@@ -63,7 +63,7 @@
  html[data-ny-shell] body table[data-ny-room-picker] [data-ny-room-label=section]{grid-column:span var(--ny-periods)}
  html[data-ny-shell][data-nymx=on] body [data-ny-room-query] table[data-ny-room-picker] tr>.selectTH:hover{background:var(--ny-tint)!important;color:var(--ny-blue)!important}
  html[data-ny-shell][data-nymx=on] body [data-ny-room-query] table[data-ny-room-picker] tr>.selectTH:is(.ui-selected,.selected,.active,.ui-selecting,.selectTH_selected,[aria-selected=true]){
-   background:var(--ny-primary)!important;color:#fff!important;box-shadow:0 3px 9px #2978f21f!important
+   background:var(--ny-primary)!important;color:#fff!important;box-shadow:none!important
  }
  @container room-query (max-width:1199px){
    html[data-ny-shell][data-nymx=on] body [data-ny-room-query]>.row{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -112,7 +112,7 @@
    background:var(--ny-surface)!important;border-radius:12px!important;box-sizing:border-box!important
  }
  html[data-ny-shell][data-nymx=on] body #searchForm[data-ny-room-query] :is(#qszws,#jszws,#cdmc):focus{
-   border-color:#88b8ff!important;box-shadow:0 0 0 3px #3177ee15!important
+   border-color:var(--ny-primary)!important;box-shadow:inset 0 0 0 1px var(--ny-primary)!important
  }
  html[data-ny-shell][data-nybiz=room] body #searchForm1:has(#alert_zxxqjc){
    height:auto!important;min-height:0!important;margin:0 0 16px!important;

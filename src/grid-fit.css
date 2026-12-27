@@ -69,7 +69,7 @@ html[data-ny-shell] body [data-ny-page-button=prev]::after{content:'‹'}
 html[data-ny-shell] body [data-ny-page-button=next]::after{content:'›'}
 html[data-ny-shell] body [data-ny-page-button=last]::after{content:'»'}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] .ui-pg-button[aria-disabled=true]{opacity:.46!important;cursor:default;pointer-events:none;background:var(--ny-control)!important;color:var(--ny-sub)!important}
-html[data-ny-shell] body [data-ny-pager] [data-ny-page-button]:focus-visible{outline:2px solid #2876f4}
+html[data-ny-shell] body [data-ny-pager] [data-ny-page-button]:focus-visible{outline:2px solid var(--ny-primary)}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-input{
  width:48px!important;height:34px!important;min-height:34px!important;padding:0 6px!important;box-sizing:border-box!important;
  font:550 14px system-ui!important;text-align:center!important;border:0!important;border-radius:11px!important;background:var(--ny-control)!important;color:var(--ny-text)!important

@@ -28,7 +28,7 @@ const source=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
   await p.locator('.ny-preview-host button.course').first().waitFor()
   const course=p.locator('.ny-preview-host button.course').first()
   const palette=node=>[getComputedStyle(node).backgroundColor,getComputedStyle(node).color]
-  assert.equal((await p.locator('.modal-body').evaluate(palette))[0],'rgb(18, 19, 22)')
+  assert.equal((await p.locator('.modal-body').evaluate(palette))[0],'rgb(0, 0, 0)')
   const darkCourse=await course.evaluate(palette)
   assert(darkCourse[0].match(/\d+/g).every(v=>Number(v)<100))
   assert(darkCourse[1].match(/\d+/g).every(v=>Number(v)>170))
@@ -102,7 +102,7 @@ const source=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
   assert.deepEqual(await popup.locator('li').evaluate(el=>{
     const s=getComputedStyle(el)
     return [s.backgroundImage,s.backgroundColor,s.borderRadius]
-  }),['none','rgb(237, 243, 252)','11px'])
+  }),['none','rgb(237, 237, 237)','11px'])
   await popup.evaluate(el=>{el.hidden=true})
   const select=p.locator('th.selectTH')
   for(const i of [2,5,12,23,27,28,32,33])await select.nth(i).click()

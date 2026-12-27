@@ -1,63 +1,76 @@
-/* Shared by the school DOM and the script's shadow roots. */
+/* Shared by the school DOM, Teleported Miuix overlays and the script's shadow roots.
+   Aligned 1:1 with compose-miuix-ui/miuix Colors.kt (LightColorScheme & DarkColorScheme). */
 html:is([data-nymx=on],[data-ny-login]) {
-  --ny-bg: #f5f6f9;
+  color-scheme: light;
+  --ny-bg: #f7f7f7;
   --ny-emblem: #0b3190;
-  --ny-rail: #edf0f6;
+  --ny-rail: #f0f0f0;
   --ny-surface: #fff;
-  --ny-subtle: #f7f9fd;
-  --ny-control: #f0f3f8;
-  --ny-header: #edf3fc;
-  --ny-line: #e8edf5;
-  --ny-outline: #aab7cb;
-  --ny-text: #172237;
-  --ny-body: #455770;
-  --ny-sub: #62728a;
-  --ny-blue: #1666d5;
-  --ny-primary: #2168d8;
-  --ny-tint: #e7f0ff;
-  --ny-hover: #eff5ff;
-  --ny-success: #067456;
-  --ny-success-bg: #ddf7ed;
-  --ny-danger: #b63043;
-  --ny-danger-bg: #ffecee;
-  --ny-warning: #89500b;
-  --ny-warning-bg: #fff1da;
-  --ny-purple: #6747bd;
-  --ny-purple-bg: #ece5ff;
-  --ny-glass: #ffffffbd;
-  --ny-backdrop: #111e33;
-  --ny-overlay: #16294355;
+  --ny-subtle: #f7f7f7;
+  --ny-control: #f0f0f0;
+  --ny-header: #ededed;
+  --ny-line: #e0e0e0;
+  --ny-outline: #d9d9d9;
+  --ny-text: #000000;
+  --ny-body: #303030;
+  --ny-sub: #757575;
+  --ny-blue: #3482ff;
+  --ny-primary: #3482ff;
+  --ny-tint: #eaf2ff;
+  --ny-hover: #f0f4fa;
+  --ny-success: #0d8a5f;
+  --ny-success-bg: #e3f7ef;
+  --ny-danger: #e94634;
+  --ny-danger-bg: #fdf6f4;
+  --ny-warning: #d47800;
+  --ny-warning-bg: #fff3e0;
+  --ny-purple: #6e48d6;
+  --ny-purple-bg: #efeaff;
+  --ny-glass: #ffffffd1;
+  --ny-backdrop: #000000;
+  --ny-overlay: #0000004d;
+  --ny-radius-card: 16px;
+  --ny-radius-lg: 24px;
+  --ny-radius-dialog: 32px;
 }
+
+html[data-nymx=on] :is(.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host) {
+  font-family: "MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+}
+html[data-nymx=on] :is(.m-dialog__backdrop,.m-bottom-sheet__backdrop) { z-index: 1150; }
+html[data-nymx=on] .m-dropdown-preference__layer { z-index: 1180; }
+html[data-nymx=on] .m-snackbar-host { z-index: 1250; }
 
 @media screen and (prefers-color-scheme: dark) {
   html:is([data-nymx=on],[data-ny-login]) {
     color-scheme: dark;
-    --ny-bg: #121316;
+    --ny-bg: #000000;
     --ny-emblem: #fff;
-    --ny-rail: #1b1d23;
-    --ny-surface: #22242a;
-    --ny-subtle: #1c1e24;
-    --ny-control: #30343e;
-    --ny-header: #2b303b;
-    --ny-line: #3a414e;
-    --ny-outline: #8795aa;
-    --ny-text: #f4f6fb;
-    --ny-body: #ced7e6;
-    --ny-sub: #b0bbce;
-    --ny-blue: #91c1ff;
-    --ny-tint: #21395c;
-    --ny-hover: #2b374b;
-    --ny-success: #73e3bf;
-    --ny-success-bg: #163e35;
-    --ny-danger: #ff9ba8;
-    --ny-danger-bg: #482730;
-    --ny-warning: #ffcb80;
-    --ny-warning-bg: #45321e;
-    --ny-purple: #c7b0ff;
-    --ny-purple-bg: #382d53;
-    --ny-glass: #171d29bd;
-    --ny-backdrop: #02050a;
-    --ny-overlay: #02050a99;
+    --ny-rail: #141414;
+    --ny-surface: #242424;
+    --ny-subtle: #1b1b1b;
+    --ny-control: #434343;
+    --ny-header: #2d2d2d;
+    --ny-line: #393939;
+    --ny-outline: #505050;
+    --ny-text: #f2f2f2;
+    --ny-body: #d9d9d9;
+    --ny-sub: #959595;
+    --ny-blue: #4788ff;
+    --ny-primary: #277af7;
+    --ny-tint: #2b3b54;
+    --ny-hover: #2d2d2d;
+    --ny-success: #5ce0b5;
+    --ny-success-bg: #12382e;
+    --ny-danger: #ff6b66;
+    --ny-danger-bg: #2e0603;
+    --ny-warning: #ffbe5c;
+    --ny-warning-bg: #3b2810;
+    --ny-purple: #c2abff;
+    --ny-purple-bg: #2e2447;
+    --ny-glass: #242424d1;
+    --ny-backdrop: #000000;
+    --ny-overlay: #00000099;
     background-color: var(--ny-bg);
   }
 

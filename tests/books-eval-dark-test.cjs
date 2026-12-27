@@ -197,17 +197,17 @@ async function runForBrowser(label,browserType,launchOptions){
     assert.equal(evalDark.labelsBg,'rgba(0, 0, 0, 0)',label)
     assert.equal(evalDark.emptyBorder,'0px',label)
     assert.equal(evalDark.commentBorder,'0px',label)
-    assert.equal(evalDark.commentBg,'rgb(48, 52, 62)',label)
-    assert.equal(evalDark.commentColor,'rgb(206, 215, 230)',label)
-    assert.equal(evalDark.starColor,'rgb(255, 155, 168)',label)
+    assert.equal(evalDark.commentBg,'rgb(67, 67, 67)',label)
+    assert.equal(evalDark.commentColor,'rgb(217, 217, 217)',label)
+    assert.equal(evalDark.starColor,'rgb(255, 107, 102)',label)
 
     await page.emulateMedia({colorScheme:'light'})
     const evalLight=await page.evaluate(()=>{
       const comment=getComputedStyle(document.getElementById('readonlyComment'))
       return {bg:comment.backgroundColor,color:comment.color}
     })
-    assert.equal(evalLight.bg,'rgb(240, 243, 248)',label)
-    assert.equal(evalLight.color,'rgb(69, 87, 112)',label)
+    assert.equal(evalLight.bg,'rgb(240, 240, 240)',label)
+    assert.equal(evalLight.color,'rgb(48, 48, 48)',label)
     await page.emulateMedia({colorScheme:'dark'})
 
     // 2. Verify Textbook Ordering (CSS sticky mode) in dark & light modes, narrow scroll & drag-resize
@@ -246,10 +246,10 @@ async function runForBrowser(label,browserType,launchOptions){
         expectedStickyLeft:firstWidth+'px'
       }
     })
-    assert.equal(booksState.barBg,'rgb(34, 36, 42)',label)
-    assert.equal(booksState.noticeColor,'rgb(255, 155, 168)',label)
-    assert.equal(booksState.oddCb,'rgb(34, 36, 42)',label)
-    assert.equal(booksState.evenCb,'rgb(28, 30, 36)',label)
+    assert.equal(booksState.barBg,'rgb(36, 36, 36)',label)
+    assert.equal(booksState.noticeColor,'rgb(255, 107, 102)',label)
+    assert.equal(booksState.oddCb,'rgb(36, 36, 36)',label)
+    assert.equal(booksState.evenCb,'rgb(27, 27, 27)',label)
     assert.equal(booksState.pagerBorder,'0px',label)
     assert.equal(booksState.mcsDisplay,'none',label)
     assert.equal(booksState.noVerticalScroll,true,label)
@@ -340,7 +340,7 @@ async function runForBrowser(label,browserType,launchOptions){
       }
     })
     assert.equal(frozenCheck.fits,true,label)
-    assert.equal(frozenCheck.fCbBg,'rgb(34, 36, 42)',label)
+    assert.equal(frozenCheck.fCbBg,'rgb(36, 36, 36)',label)
     assert.equal(frozenCheck.noOverflowScroll,true,label)
 
     const fHandle=page.locator('#frozen_cz .ui-jqgrid-resize')

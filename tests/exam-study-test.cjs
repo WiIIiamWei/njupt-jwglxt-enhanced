@@ -119,7 +119,7 @@ async function fits(page){
     await load.waitFor({state:'visible'})
     const pos=await load.boundingBox()
     assert(pos&&Math.abs(pos.x+pos.width/2-720)<2&&Math.abs(pos.y+pos.height/2-450)<2,JSON.stringify(pos))
-    assert.equal(await load.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 36, 42)')
+    assert.equal(await load.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(36, 36, 36)')
     await e.getByText('补考',{exact:true}).waitFor()
     assert.equal(await p.evaluate(()=>window.searches),1)
     await p.locator('#cx_xnm').selectOption('2024')

@@ -1,7 +1,7 @@
 @media print {#njupt-miuix{display:none!important}}
 @media screen{
 html[data-nymx=on][data-nyhome=desk],html[data-nymx=on][data-nyhome=desk] body{height:auto!important;min-height:100%;overflow:auto!important;margin:0!important;padding:0!important;background:var(--ny-bg)!important}
-html[data-nymx=on][data-nyhome=desk] body>:not(#njupt-miuix,.modal,.modal-backdrop,.bootstrap-dialog,.ui-dialog,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.alert,.toast,[role=dialog],[role=alert],dialog,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[data-ny-live]){display:none!important}
+html[data-nymx=on][data-nyhome=desk] body>:not(#njupt-miuix,.modal,.modal-backdrop,.bootstrap-dialog,.ui-dialog,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.alert,.toast,[role=dialog],[role=alert],dialog,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[data-ny-live],.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host){display:none!important}
 html[data-nymx=on][data-nyhome=desk] body.modal-open{overflow:hidden!important}
 html[data-nymx=on][data-nybiz] body{background:var(--ny-bg)!important;color:var(--ny-text)}
 html[data-nymx=on][data-nytop] body{padding:0 clamp(12px,3.2vw,64px) 34px!important;margin:0!important;height:auto!important;overflow:auto!important;min-height:100vh}
@@ -25,17 +25,17 @@ html[data-nymx=on][data-nybiz=week] :is(.timetable1,.timetable,#kbtable,.kbtable
 html[data-nymx=on][data-nybiz=week] :is(.kbcontent,.kbcontent1){padding:10px;background:var(--ny-tint);color:var(--ny-body);line-height:1.65;border-radius:12px;text-align:left}
 html[data-nymx=on][data-nybiz=week] td:nth-child(3n) .kbcontent{background:var(--ny-success-bg);color:var(--ny-success)}
 html[data-nymx=on][data-nybiz=week] td:nth-child(3n+1) .kbcontent{background:var(--ny-purple-bg);color:var(--ny-purple)}
-html[data-nymx=on][data-nybiz=week] [data-ny-day]{box-shadow:inset 0 0 0 2px #3084ff}
-html[data-nymx=on][data-nybiz=evaluate] :is(.question,.pjzb,.pj-item,.pjzb-item,.panel){background:var(--ny-surface);border-radius:17px;box-shadow:0 3px 12px #24497607;margin-bottom:12px}
+html[data-nymx=on][data-nybiz=week] [data-ny-day]{box-shadow:inset 0 0 0 2px var(--ny-primary)}
+html[data-nymx=on][data-nybiz=evaluate] :is(.question,.pjzb,.pj-item,.pjzb-item,.panel){background:var(--ny-surface);border-radius:16px;box-shadow:none;margin-bottom:12px}
 html[data-nymx=on][data-nybiz=evaluate] label:has(input[type=radio]){padding:9px 13px 9px 26px;border-radius:13px;background:var(--ny-control);cursor:pointer;margin:4px}
 html[data-nymx=on][data-nybiz=evaluate] label:has(input:checked){background:var(--ny-tint);color:var(--ny-blue)}
 html[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group{padding-block:5px}
 html[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group:focus-within{background:var(--ny-hover);border-radius:12px}
 html[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.course-item,.list-group-item,.outer_xkxx,.tjxk_list,.panel-heading,.xk-list,.kcmc){border-radius:15px;border-color:var(--ny-line)}
-html[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.list-group-item,.course-item,.table tr,.jqgrow):hover{box-shadow:inset 4px 0 0 #377ff8}
+html[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.list-group-item,.course-item,.table tr,.jqgrow):hover{box-shadow:inset 4px 0 0 var(--ny-primary)}
 html[data-nymx=on] [data-ny-replaced]{display:none!important}
 html[data-nymx=on][data-nybiz] :is([data-ny-hit],[data-ny-hit]>td){background:var(--ny-warning-bg)!important}
-html[data-nymx=on][data-nybiz] .ny-jump{outline:3px solid #3981f7!important;outline-offset:-3px}
+html[data-nymx=on][data-nybiz] .ny-jump{outline:3px solid var(--ny-primary)!important;outline-offset:-3px}
 @media(max-width:700px){html[data-nymx=on][data-nybiz] :is(.sl_mod,.searchbox,.query,form.form-horizontal){padding:10px!important}html[data-nymx=on][data-nybiz] .form-group{margin-inline:0}html[data-nymx=on][data-nybiz=week] .kbcontent{min-width:105px}}
 }
 @media screen {
@@ -52,7 +52,7 @@ html[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_t
 @media screen{
 html[data-nymx=on] #njupt-miuix{display:block!important;visibility:visible!important;width:100%;height:auto;float:none;position:relative}
 html[data-nymx=on][data-nyhome=desk] body>div:has(.modal.in,.modal.show,.ui-dialog,[role=dialog][aria-modal=true]){display:block!important}
-html[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room],[data-nybiz=query]) :is(.table-striped,.table-bordered,.table-hover) tr:hover>td{box-shadow:inset 0 -2px #3384fc44}
+html[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room],[data-nybiz=query]) :is(.table-striped,.table-bordered,.table-hover) tr:hover>td{box-shadow:inset 0 -2px var(--ny-tint)}
 html[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room]) :is(.panel-group,.treeview,.ztree){border-radius:17px;padding:14px;background:var(--ny-surface)}
 }
 @media screen {
@@ -93,7 +93,7 @@ html[data-nybiz=week] body .btn-group:has(>[data-ny-mode-switch]):not(:has(>:not
  html[data-ny-shell][data-nymx=on][data-nybiz=week] body #dx-block:has(#zs){position:relative;z-index:4;margin:0 0 12px!important;padding:10px 16px!important;background:var(--ny-surface)!important;border-radius:18px!important}
  html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zcview #zsli{align-items:center;gap:12px;box-sizing:border-box;max-width:100%}
  html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli :is(.zs,.chosen-container){min-width:0!important;max-width:100%!important}
- html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli .chosen-drop{border:1px solid var(--ny-line)!important;border-radius:15px!important;overflow:hidden;padding:6px;box-shadow:0 10px 30px #192d5015}
+ html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli .chosen-drop{border:0!important;border-radius:16px!important;overflow:hidden;padding:6px;box-shadow:0 10px 40px #0000002e}
  html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li{line-height:1.5;padding:7px 12px;border-radius:10px}
  html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li.highlighted{background:var(--ny-tint);color:var(--ny-blue)}
 }

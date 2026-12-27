@@ -54,7 +54,7 @@ const teacher=head('教师课表查询')+'<div id="searchBot"><div class="extra"
  await snap('dated-home')
  await p.emulateMedia({colorScheme:'dark'})
  await snap('dated-home-dark')
- assert.equal(await p.locator('.weekly .m-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(34, 36, 42)')
+ assert.equal(await p.locator('.weekly .m-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(36, 36, 36)')
  const searchColor=await p.locator('.m-search-bar__input').first().evaluate(n=>getComputedStyle(n).color)
  assert(searchColor.match(/\d+/g).slice(0,3).every(channel=>Number(channel)>180),searchColor)
  await p.emulateMedia({colorScheme:'light'})

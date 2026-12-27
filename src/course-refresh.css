@@ -106,7 +106,7 @@ html[data-ny-shell] body [data-ny-offering-title] :is(span,b,font,i,em,strong,a)
  line-height:1.55!important;color:var(--ny-body)!important;float:none!important;margin-inline:3px!important
 }
 html[data-ny-shell] body [data-ny-offering-title] :is(b,strong,.kcmc){font-size:17px!important;color:var(--ny-text)!important;font-weight:600!important}
-html[data-ny-shell] body [data-ny-offering-item]{height:auto!important;min-height:0!important;border-radius:18px!important;margin:0 0 12px!important;padding:0!important;box-shadow:0 3px 13px #18375e06!important;background:var(--ny-surface)!important}
+html[data-ny-shell] body [data-ny-offering-item]{height:auto!important;min-height:0!important;border-radius:18px!important;margin:0 0 12px!important;padding:0!important;box-shadow:none!important;background:var(--ny-surface)!important}
 html[data-ny-shell][data-nybiz=course] body table[data-ny-offering]{width:100%!important;table-layout:auto!important}
 html[data-ny-shell][data-nybiz=course] body table[data-ny-offering] :is(th,td){font:14px/1.5 MiSans,"Microsoft YaHei",system-ui!important;vertical-align:middle!important}
 html[data-ny-shell][data-nybiz=course] body table[data-ny-offering] td[data-ny-capacity]{color:var(--ny-blue);font-weight:600!important;font-variant-numeric:tabular-nums}

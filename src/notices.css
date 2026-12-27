@@ -1,7 +1,7 @@
 @media screen{
 html[data-nymx=on] body [data-ny-notice]{
  --ny-msg-ink:var(--ny-text);--ny-msg-body:var(--ny-body);--ny-msg-card:var(--ny-surface);--ny-msg-soft:var(--ny-control);
- --ny-msg-blue:var(--ny-primary);--ny-msg-red:#dc3c46;--ny-msg-tone:var(--ny-warning);--ny-msg-bg:var(--ny-warning-bg);
+ --ny-msg-blue:var(--ny-primary);--ny-msg-red:#e94634;--ny-msg-tone:var(--ny-warning);--ny-msg-bg:var(--ny-warning-bg);
  font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif!important
 }
 html[data-nymx=on] body [data-ny-notice=danger]{--ny-msg-tone:var(--ny-danger);--ny-msg-bg:var(--ny-danger-bg)}
@@ -22,8 +22,8 @@ html[data-nymx=on] body [data-ny-notice][data-ny-notice-box]:not(.swal2-popup,.s
 }
 html[data-nymx=on] body [data-ny-notice] :is(.modal-content,.modal-dialog[data-ny-notice-box]),
 html[data-nymx=on] body [data-ny-notice][data-ny-notice-box]{
- border-radius:28px!important;border:0!important;background:var(--ny-msg-card)!important;color:var(--ny-msg-ink)!important;
- box-shadow:0 16px 65px #142d5424!important;max-height:calc(100dvh - 32px)!important;overflow:auto!important;
+ border-radius:32px!important;border:0!important;background:var(--ny-msg-card)!important;color:var(--ny-msg-ink)!important;
+ box-shadow:0 20px 70px #00000038!important;max-height:calc(100dvh - 32px)!important;overflow:auto!important;
  box-sizing:border-box!important;scrollbar-width:thin;overscroll-behavior:contain
 }
 html[data-nymx=on] body [data-ny-notice] .modal-content[data-ny-notice-box]{
@@ -91,7 +91,7 @@ html[data-nymx=on] body [data-ny-notice][data-ny-dialog] [data-ny-notice-action=
  color:white!important;background:var(--ny-msg-red)!important
 }
 html[data-nymx=on] body [data-ny-notice] [data-ny-notice-action]:active{transform:scale(.975)}
-html[data-nymx=on] body [data-ny-notice] [data-ny-notice-action]:focus-visible{outline:3px solid #6ba4ff;outline-offset:2px}
+html[data-nymx=on] body [data-ny-notice] [data-ny-notice-action]:focus-visible{outline:3px solid var(--ny-primary);outline-offset:2px}
 html[data-nymx=on] body [data-ny-notice][data-ny-dialog] button.ny-dismiss{
  top:15px!important;right:15px!important;width:30px!important;height:30px!important;min-height:30px!important;
  font-size:19px!important;color:var(--ny-msg-body)!important;background:var(--ny-msg-soft)!important

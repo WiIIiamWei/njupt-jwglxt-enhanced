@@ -1,8 +1,8 @@
 @media screen{
 /* Keep the project summary and its footer on one surface. */
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]{
- background:var(--ny-surface)!important;border-radius:21px!important;border:0!important;overflow:hidden!important;
- box-shadow:0 3px 15px #18365606!important;height:auto!important;min-width:0;
+ background:var(--ny-surface)!important;border-radius:20px!important;border:0!important;overflow:hidden!important;
+ box-shadow:none!important;height:auto!important;min-width:0;
  margin-block:0!important;padding:0!important;box-sizing:border-box;display:flow-root
 }
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] [data-ny-project-part]{
@@ -62,7 +62,7 @@ html[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]{
  border-radius:50%!important;border:2px solid var(--ny-outline)!important;background:var(--ny-surface)!important;box-shadow:none!important;vertical-align:middle!important
 }
 html[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]:checked{
- background:radial-gradient(circle at center,white 0 3.5px,#2778f5 4px)!important;border-color:#2778f5!important;box-shadow:none!important
+ background:radial-gradient(circle at center,white 0 3.5px,var(--ny-primary) 4px)!important;border-color:var(--ny-primary)!important;box-shadow:none!important
 }
 html[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] input[data-ny-app-radio]{margin-inline:8px 6px!important}
 html[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] label[data-ny-app-choice=linked]{display:inline-flex;align-items:center;min-height:32px}

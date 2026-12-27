@@ -35,7 +35,7 @@ async function test(){
  const dims=await geometry()
  console.log('registration geometry',dims)
  assert.equal(dims.length,3)
- for(const c of dims)assert(c.r==='21px'&&c.edge==='0px'&&Math.abs(c.seam)<1&&c.gap>=18)
+ for(const c of dims)assert(c.r==='20px'&&c.edge==='0px'&&Math.abs(c.seam)<1&&c.gap>=18)
  assert(await page.locator('.panel-footer button').last().isDisabled())
  await page.screenshot({path:'registration-cards.png',clip:{x:0,y:0,width:1780,height:560}})
  await page.setViewportSize({width:390,height:844})

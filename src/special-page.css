@@ -28,8 +28,8 @@ html[data-ny-exam-page=on] #innerContainer :is(.form-control,select){box-sizing:
 
 html[data-ny-exam-page=on] #yhgnPage #innerContainer{
   box-sizing:border-box;max-width:1224px!important;width:calc(100% - 48px)!important;margin:16px auto 22px!important;padding:18px 22px!important;
-  background:var(--ny-surface)!important;border-radius:22px;border:0!important;color:var(--ny-text);
-  box-shadow:0 3px 16px #1b376006;position:relative;
+  background:var(--ny-surface)!important;border-radius:20px;border:0!important;color:var(--ny-text);
+  box-shadow:none;position:relative;
 }
 html[data-ny-exam-page="on"] > body > #ny-exam-view-host,
 html[data-ny-study-page="on"] > body > #ny-study-view-host{display:block!important;position:relative;z-index:2}
