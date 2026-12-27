@@ -1,4 +1,4 @@
-﻿:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .exam-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;min-width:0;max-width:100%}
 .exam-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .exam-sub{margin:0;color:var(--ny-sub);font-size:14px}

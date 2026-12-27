@@ -258,7 +258,8 @@ export function mountBusiness({root,topLevel}){
     if(r&&r.rows?.length&&/^(books|roster|request|profile|query|plan)$/.test(kind)){
       const copyCols=r.cols.filter(col=>/ISBN|课程号|课程代码|教材编号|教学班/i.test(col.name))
       if(copyCols.length)tools.push(action('复制本页'+copyCols.map(col=>col.name).join('/'),()=>{
-        const lines=r.rows.map(row=>copyCols.map(col=>text(row.cells[col.index])).filter(Boolean).join('  ')).filter(Boolean)
+        const sourceRows=records?records.map(item=>item.node):r.rows
+        const lines=sourceRows.map(row=>copyCols.map(col=>text(row.cells[col.index])).filter(Boolean).join('  ')).filter(Boolean)
         copyText(lines.join('\n'),copyCols.map(col=>col.name).join('/'))
       }))
     }

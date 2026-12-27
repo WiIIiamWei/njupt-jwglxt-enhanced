@@ -1,4 +1,4 @@
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {spawn}=require('node:child_process')
 const firefox=require('./firefox-bin.cjs')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
@@ -19,9 +19,9 @@ const server=http.createServer((req,res)=>{
  else {res.statusCode=404;res.end()}
 })
 const timer=setTimeout(()=>{process.exitCode=1;console.error('Firefox timeout');done()},17000)
-function done(){clearTimeout(timer);server.closeAllConnections();server.close();if(browser)browser.kill();if(profile)try{fs.rmSync(profile,{recursive:true,force:true})}catch{}}
+function done(){clearTimeout(timer);server.closeAllConnections();server.close();if(browser)browser.kill()}
 server.listen(0,'127.0.0.1',()=>{
- profile=fs.mkdtempSync(path.resolve('fx-test-'))
+ profile=fs.mkdtempSync(path.join(os.tmpdir(),'fx-test-'))
  browser=spawn(firefox,['--headless','--width','1100','--height','620','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/xtgl/index_initMenu.html'],{stdio:'inherit'})
- browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}})
+ browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:15,retryDelay:80})}catch{}})
 })

@@ -1,4 +1,4 @@
-﻿.study-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.study-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .study-info-card{background:var(--ny-surface);border-radius:20px;padding:16px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;box-shadow:none}
 .info-item{display:flex;flex-direction:column;gap:2px}
 .info-item small{font-size:12px;color:var(--ny-sub)}

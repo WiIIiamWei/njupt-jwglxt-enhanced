@@ -1,4 +1,4 @@
-﻿.calendar-body{padding:20px 22px 22px}
+.calendar-body{padding:20px 22px 22px}
 .cal-controls,.day-filter,.seg{display:flex;align-items:center;gap:6px}
 .cal-controls{gap:14px;flex-wrap:wrap}
 .cal-stat{margin-left:auto;color:var(--ny-sub);font-size:14px}

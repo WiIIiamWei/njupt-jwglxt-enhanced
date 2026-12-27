@@ -51,7 +51,7 @@ html[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_t
 }
 @media screen{
 html[data-nymx=on] #njupt-miuix{display:block!important;visibility:visible!important;width:100%;height:auto;float:none;position:relative}
-html[data-nymx=on][data-nyhome=desk] body>div:has(.modal.in,.modal.show,.ui-dialog,[role=dialog][aria-modal=true]){display:block!important}
+html[data-nymx=on][data-nyhome=desk] body>div:not(.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host):has(.modal.in,.modal.show,.ui-dialog,[role=dialog][aria-modal=true]){display:block!important}
 html[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room],[data-nybiz=query]) :is(.table-striped,.table-bordered,.table-hover) tr:hover>td{box-shadow:inset 0 -2px var(--ny-tint)}
 html[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room]) :is(.panel-group,.treeview,.ztree){border-radius:17px;padding:14px;background:var(--ny-surface)}
 }

@@ -8,6 +8,23 @@
   .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}
 }
 .ny-search-wrap{display:contents}
+@media(max-width:700px){
+  html[data-nymx=on][data-nyhome=desk]{--m-snackbar-inset-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:1040px){
+  html[data-nymx=on]:is([data-nybiz=course],[data-ny-retake]){--ny-fab-bottom:84px}
+}
+
+/* Mobile category picker MiuixBottomSheet */
+.nav-cats{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(20px + env(safe-area-inset-bottom,0px));font:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.nav-cats button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text);font:inherit;font-weight:550;text-align:left;cursor:pointer;transition:background .15s,color .15s}
+.nav-cats button svg{flex:none;color:var(--ny-blue)}
+.nav-cats button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-cats button small{flex:none;font-size:13px;font-weight:500;color:var(--ny-sub);font-variant-numeric:tabular-nums}
+.nav-cats button:hover{background:var(--ny-hover)}
+.nav-cats button.active{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}
+.nav-cats button.active small{color:inherit}
+.nav-cats button:focus-visible{outline:2px solid var(--ny-primary);outline-offset:-2px}
 
 /* Usage notice & menu compatibility MiuixDialog bodies */
 .usage-notice{font:15px/1.65 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body);text-align:left}

@@ -107,9 +107,9 @@ export function installChoices(){
   }
   function schedule(){if(!pending)pending=requestAnimationFrame(scan)}
   const observer=new MutationObserver(rs=>{
-    if(rs.some(r=>r.target.closest?.('select')||r.target.matches?.('fieldset,.tab-pane,.modal,.collapse')||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('select,option,.chosen-container,.select2,.ny-choice-host')||n.querySelector('select')))))schedule()
+    if(rs.some(r=>r.attributeName==='data-ny-extra-shown'||r.target.closest?.('select')||r.target.matches?.('fieldset,.tab-pane,.modal,.collapse')||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('select,option,.chosen-container,.select2,.ny-choice-host')||n.querySelector('select')))))schedule()
   })
-  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['selected','disabled','hidden','class','multiple','style']})
+  observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['selected','disabled','hidden','class','multiple','style','data-ny-extra-shown']})
   for(const type of ['change','reset','input'])document.addEventListener(type,schedule,true)
   scan()
 }

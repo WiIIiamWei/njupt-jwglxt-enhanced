@@ -78,7 +78,7 @@ html[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .moda
  }
 }
 /* Let controls determine row height, including Chosen, Select2 and Miuix. */
-html[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){
+html[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"],[data-ny-extra-field]:not([data-ny-extra-shown])){
  display:grid!important;grid-template-columns:minmax(72px,5.5em) minmax(0,1fr);align-items:center!important;
  column-gap:13px;min-height:40px!important;height:auto!important;max-height:none!important;
  width:100%!important;min-width:0;box-sizing:border-box;margin:0 0 9px!important;padding:0!important;float:none!important

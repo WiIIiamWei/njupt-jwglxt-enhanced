@@ -119,7 +119,7 @@
   var overlays_default;
   var init_overlays = __esm({
     "src/overlays.css"() {
-      overlays_default = '/* Styles for official miuix-vue overlays Teleported to document.body and shared Miuix helpers. */\n.ny-tab-row{display:inline-flex;flex:0 1 auto;min-width:0;max-width:100%;padding:0!important;background:transparent!important;border-radius:14px}\n.ny-tab-row .m-tab-row{height:40px!important;--m-tab-radius:10px!important}\n.ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:var(--ny-control)!important;border-radius:14px!important}\n.ny-tab-row .m-tab-row__indicator{background:var(--ny-surface)!important;box-shadow:0 2px 8px #00000012}\n@media screen and (prefers-color-scheme: dark){\n  .ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:#1b1b1b!important}\n  .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}\n}\n.ny-search-wrap{display:contents}\n\n/* Usage notice & menu compatibility MiuixDialog bodies */\n.usage-notice{font:15px/1.65 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body);text-align:left}\n.usage-symbol{display:grid;place-items:center;border-radius:16px;width:46px;height:46px;background:var(--ny-warning-bg);color:var(--ny-warning);font:700 24px/1 system-ui;margin:0 auto 12px}\n.usage-notice p{color:var(--ny-body);line-height:1.65;margin:10px 0;font-size:14px}\n.usage-check{border-radius:16px;background:var(--ny-tint);padding:13px 16px;margin:14px 0 12px;color:var(--ny-blue)}\n.usage-check strong{display:block;font-size:14px;font-weight:650}\n.usage-check p{color:var(--ny-body);margin:4px 0 0}\n.usage-notice .usage-liability{font-size:13px;color:var(--ny-sub);margin-bottom:18px}\n.usage-notice .m-button{width:100%;min-height:46px;border-radius:16px;font-size:16px;font-weight:600}\n\n.menu-gap{font:14px/1.6 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body)}\n.menu-gap ul{max-height:36dvh;overflow:auto;margin:6px 0 18px;padding:12px 16px 12px 32px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.menu-gap li+li{margin-top:4px}\n.menu-gap .actions{display:flex;gap:12px;flex-wrap:wrap}\n.menu-gap .actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Semester start MiuixDialog */\n.semester-dialog{display:flex;flex-direction:column;gap:14px;font:14px/1.55 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.semester-dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.semester-dialog label b{font-size:15px;font-weight:600}\n.semester-dialog input[type=date]{padding:9px 14px;border:0;border-radius:12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:15px;outline:none}\n.semester-dialog input[type=date]:focus-visible{box-shadow:inset 0 0 0 2px var(--ny-primary)}\n.semester-dialog .semester-preview{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-tint);color:var(--ny-blue);font-size:13px;font-weight:550}\n.semester-dialog [role=alert]{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px;font-weight:550}\n.semester-dialog .semester-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}\n.semester-dialog .semester-actions .m-button{flex:1 1 110px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Campus schedule periods MiuixBottomSheet */\n.time-sheet{display:flex;flex-direction:column;gap:10px;padding-bottom:20px;font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.time-sheet-tip{margin:0 0 4px;color:var(--ny-sub);font-size:13px}\n.time-sheet-list{display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}\n.time-row{display:grid;grid-template-columns:68px auto 1fr;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--ny-subtle)}\n.time-row b{font-size:14px;font-weight:600;color:var(--ny-text);font-variant-numeric:tabular-nums}\n.time-part-pills{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--ny-control)}\n.time-part-pills button{border:0;border-radius:8px;padding:5px 10px;background:transparent;color:var(--ny-sub);font:inherit;font-size:12px;font-weight:550;cursor:pointer}\n.time-part-pills button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue)}\n.time-inputs{display:flex;align-items:center;justify-content:flex-end;gap:6px}\n.time-inputs input[type=time]{padding:6px 10px;border:0;border-radius:10px;background:var(--ny-surface);color:var(--ny-text);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}\n.time-inputs input[type=time]:focus-visible{outline:2px solid var(--ny-primary)}\n.time-sheet [role=alert]{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px}\n.time-sheet-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}\n.time-sheet-actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n@media(max-width:560px){\n  .time-row{grid-template-columns:1fr auto;gap:8px}\n  .time-inputs{grid-column:1/-1;justify-content:space-between}\n  .time-inputs input[type=time]{flex:1}\n}\n';
+      overlays_default = '/* Styles for official miuix-vue overlays Teleported to document.body and shared Miuix helpers. */\n.ny-tab-row{display:inline-flex;flex:0 1 auto;min-width:0;max-width:100%;padding:0!important;background:transparent!important;border-radius:14px}\n.ny-tab-row .m-tab-row{height:40px!important;--m-tab-radius:10px!important}\n.ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:var(--ny-control)!important;border-radius:14px!important}\n.ny-tab-row .m-tab-row__indicator{background:var(--ny-surface)!important;box-shadow:0 2px 8px #00000012}\n@media screen and (prefers-color-scheme: dark){\n  .ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:#1b1b1b!important}\n  .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}\n}\n.ny-search-wrap{display:contents}\n@media(max-width:700px){\n  html[data-nymx=on][data-nyhome=desk]{--m-snackbar-inset-bottom:calc(68px + env(safe-area-inset-bottom,0px))}\n}\n@media(max-width:1040px){\n  html[data-nymx=on]:is([data-nybiz=course],[data-ny-retake]){--ny-fab-bottom:84px}\n}\n\n/* Mobile category picker MiuixBottomSheet */\n.nav-cats{display:flex;flex-direction:column;gap:8px;padding:4px 0 calc(20px + env(safe-area-inset-bottom,0px));font:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.nav-cats button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;border:0;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text);font:inherit;font-weight:550;text-align:left;cursor:pointer;transition:background .15s,color .15s}\n.nav-cats button svg{flex:none;color:var(--ny-blue)}\n.nav-cats button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.nav-cats button small{flex:none;font-size:13px;font-weight:500;color:var(--ny-sub);font-variant-numeric:tabular-nums}\n.nav-cats button:hover{background:var(--ny-hover)}\n.nav-cats button.active{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.nav-cats button.active small{color:inherit}\n.nav-cats button:focus-visible{outline:2px solid var(--ny-primary);outline-offset:-2px}\n\n/* Usage notice & menu compatibility MiuixDialog bodies */\n.usage-notice{font:15px/1.65 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body);text-align:left}\n.usage-symbol{display:grid;place-items:center;border-radius:16px;width:46px;height:46px;background:var(--ny-warning-bg);color:var(--ny-warning);font:700 24px/1 system-ui;margin:0 auto 12px}\n.usage-notice p{color:var(--ny-body);line-height:1.65;margin:10px 0;font-size:14px}\n.usage-check{border-radius:16px;background:var(--ny-tint);padding:13px 16px;margin:14px 0 12px;color:var(--ny-blue)}\n.usage-check strong{display:block;font-size:14px;font-weight:650}\n.usage-check p{color:var(--ny-body);margin:4px 0 0}\n.usage-notice .usage-liability{font-size:13px;color:var(--ny-sub);margin-bottom:18px}\n.usage-notice .m-button{width:100%;min-height:46px;border-radius:16px;font-size:16px;font-weight:600}\n\n.menu-gap{font:14px/1.6 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body)}\n.menu-gap ul{max-height:36dvh;overflow:auto;margin:6px 0 18px;padding:12px 16px 12px 32px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.menu-gap li+li{margin-top:4px}\n.menu-gap .actions{display:flex;gap:12px;flex-wrap:wrap}\n.menu-gap .actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Semester start MiuixDialog */\n.semester-dialog{display:flex;flex-direction:column;gap:14px;font:14px/1.55 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.semester-dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.semester-dialog label b{font-size:15px;font-weight:600}\n.semester-dialog input[type=date]{padding:9px 14px;border:0;border-radius:12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:15px;outline:none}\n.semester-dialog input[type=date]:focus-visible{box-shadow:inset 0 0 0 2px var(--ny-primary)}\n.semester-dialog .semester-preview{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-tint);color:var(--ny-blue);font-size:13px;font-weight:550}\n.semester-dialog [role=alert]{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px;font-weight:550}\n.semester-dialog .semester-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}\n.semester-dialog .semester-actions .m-button{flex:1 1 110px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Campus schedule periods MiuixBottomSheet */\n.time-sheet{display:flex;flex-direction:column;gap:10px;padding-bottom:20px;font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.time-sheet-tip{margin:0 0 4px;color:var(--ny-sub);font-size:13px}\n.time-sheet-list{display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}\n.time-row{display:grid;grid-template-columns:68px auto 1fr;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--ny-subtle)}\n.time-row b{font-size:14px;font-weight:600;color:var(--ny-text);font-variant-numeric:tabular-nums}\n.time-part-pills{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--ny-control)}\n.time-part-pills button{border:0;border-radius:8px;padding:5px 10px;background:transparent;color:var(--ny-sub);font:inherit;font-size:12px;font-weight:550;cursor:pointer}\n.time-part-pills button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue)}\n.time-inputs{display:flex;align-items:center;justify-content:flex-end;gap:6px}\n.time-inputs input[type=time]{padding:6px 10px;border:0;border-radius:10px;background:var(--ny-surface);color:var(--ny-text);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}\n.time-inputs input[type=time]:focus-visible{outline:2px solid var(--ny-primary)}\n.time-sheet [role=alert]{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px}\n.time-sheet-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}\n.time-sheet-actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n@media(max-width:560px){\n  .time-row{grid-template-columns:1fr auto;gap:8px}\n  .time-inputs{grid-column:1/-1;justify-content:space-between}\n  .time-inputs input[type=time]{flex:1}\n}\n';
     }
   });
 
@@ -25333,7 +25333,7 @@ Component that was made reactive: `,
   var panel_default;
   var init_panel = __esm({
     "src/panel.css"() {
-      panel_default = '*{box-sizing:border-box}\n.desktop{--m-color-surface:var(--ny-bg);--m-color-surface-container:var(--ny-surface);--m-color-on-surface-container:var(--ny-text);--m-color-primary:var(--ny-primary);\nfont:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-text);background:var(--ny-bg);margin:auto}\n@media screen and (prefers-color-scheme: dark){\n  .desktop{--m-color-surface-container-high:#292929}\n}\n.week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n  --base:hsl(var(--course-hue) 80% 94%);\n  --accent:hsl(var(--course-hue) 69% 44%);\n  --deep:hsl(var(--course-hue) 70% 25%);\n}\n@media screen and (prefers-color-scheme: dark){\n  .week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n    --base:hsl(var(--course-hue) 34% 22%);\n    --accent:hsl(var(--course-hue) 78% 72%);\n    --deep:hsl(var(--course-hue) 80% 88%);\n  }\n}\nsection,aside,article,header,.brand,.navitem,.item,.link,h1{display:flex}\naside,article{flex-direction:column;min-height:0;min-width:0}\naside{background:var(--ny-rail);flex:0 0 234px;padding:32px 15px 18px;position:sticky;top:0;height:100dvh}\narticle{flex:1}\nbutton,input{font:inherit;color:inherit}\nbutton{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .14s}\nbutton:focus-visible,.m-search-bar__field:focus-within{outline:2px solid var(--ny-blue);outline-offset:-2px}\nbutton:hover{background:#8e9bb019}\nbutton:active{opacity:.78}\nsvg{flex:none}\nsmall,h2,p{color:var(--ny-sub);font-weight:400;font-size:14px}\nsmall{display:block;font-size:13px}\n.brand,.navitem,.link,header,h1{align-items:center}\n.brand{font-size:20px;line-height:1.4;font-weight:650;gap:12px;margin:0 12px 30px}\n.brand small{font-size:12px;margin-top:2px;letter-spacing:1px}\ni{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:color-mix(in srgb,currentColor 11%,transparent);color:var(--ny-blue)}\n.brand .ny-emblem{width:46px;flex:none;color:var(--ny-emblem)}\n.brand .ny-emblem svg{display:block;width:100%;height:auto}\nnav{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}\nnav{flex:1}\n.navitem{gap:13px;width:100%;border-radius:16px;justify-content:flex-start;padding:13px 14px;white-space:nowrap;margin:2px 0}\n.navitem small{margin-left:auto;font-variant-numeric:tabular-nums}\n.navitem[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.navitem[aria-pressed=true] small{color:inherit}\nhr{margin:16px 14px;border:0;border-top:1px solid #8794aa36}\n.foot{text-align:center;padding-top:12px}\n.m-button{font-size:14px;min-height:38px;padding:10px 16px}\n.foot .m-button{background:var(--m-color-surface-container);color:var(--ny-text);width:100%}\n.foot small{margin-top:12px;font-size:12px}\nheader{gap:10px;padding:26px 30px 16px}\nheader button:not([class^=m-search],.m-button){background:var(--m-color-surface-container);height:40px;width:40px;flex:none;border-radius:50%}\nheader button:hover{color:var(--ny-blue)}\n.m-search-bar__row{padding:0}\n.m-search-bar__label,.m-search-bar__input{font-size:15px}\nmain{flex:1;padding:0 30px 28px}\nh1{font-size:30px;letter-spacing:-.6px;margin:4px 0 17px;font-weight:600;gap:12px;align-items:baseline}\nh1 small{letter-spacing:0}\nh2{margin:0 0 9px 5px;font-size:14px;font-weight:500}\n.block{margin-bottom:21px}\n.m-card{border-radius:21px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 8px;column-gap:14px}\n.item{position:relative;min-height:74px;align-items:center;border-radius:16px}\n.item:nth-child(n+3)::before{content:"";position:absolute;height:1px;inset:0 13px auto 63px;background:var(--ny-line)}\n.link{flex:1;text-align:left;justify-content:flex-start;align-self:stretch;gap:13px;padding:12px 5px 12px 10px;font-weight:500;border-radius:16px;overflow-wrap:anywhere}\n.link:hover{color:var(--ny-blue)}\n.fav{color:#adb5c3;width:38px;height:40px;border-radius:13px}\n.fav[aria-pressed=true],.fav:hover{color:#ffac15}\n.form,.list{color:#0ca887}.user,.score{color:#9062ed}.book,.cal{color:#277ff7}.chat,.plus{color:#f38a28}.query{color:#0fa3c1}\n.empty{text-align:center;padding:40px 0;color:var(--ny-sub)}\n.warn{font-size:13px;background:var(--ny-tint);border-radius:15px;padding:12px 16px;color:var(--ny-text)}\n.mobile{display:none}\n@media(max-width:920px){aside{flex-basis:205px}.grid{grid-template-columns:1fr}.item:nth-child(2){border-top:1px solid var(--ny-line)}}\n@media(max-width:700px){\nsection{flex-direction:column}aside{padding:12px 12px 0;flex:none;height:auto;position:static;background:none}\nnav{display:flex;gap:5px;scrollbar-width:none}\n.navitem{width:auto;gap:6px;padding:10px 12px;font-size:14px;flex:none}\n.navitem svg,hr,.brand,.foot{display:none}.mobile{display:block;text-align:center}\nmain{padding:0 14px 24px}header{padding:14px;gap:7px}.m-search-bar{min-width:0}\nh1{font-size:25px;margin:0 0 14px}.link{font-size:15px}\n.item{min-height:66px}\n}\n:host{all:initial;color-scheme:inherit;display:block}\n.desktop section{max-width:1510px;margin:auto;min-height:100dvh}\n.desktop header{padding-top:32px}\n.desktop header button.m-button{width:auto;white-space:nowrap;flex:none;background:var(--m-color-surface-container);color:var(--ny-text)}\n.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-bottom:25px}\n.quick>.m-card-wrapper{display:flex;min-width:0}\n.quick .m-card{flex:1;border-radius:20px;background:transparent}\n.quick button{flex:1;width:100%;border-radius:20px;padding:21px 10px;gap:12px;font-weight:550;background:var(--ny-tint);color:var(--ny-blue)}\n.quick>.m-card-wrapper:nth-child(2) button{color:var(--ny-success);background:var(--ny-success-bg)}\n.quick>.m-card-wrapper:nth-child(3) button{color:var(--ny-purple);background:var(--ny-purple-bg)}\n.quick>.m-card-wrapper:nth-child(4) button{color:var(--ny-warning);background:var(--ny-warning-bg)}\n.quick button:hover{filter:brightness(.96)}\n.block-title{padding:0 5px;margin:0 0 9px}\n.mobile-navbar{display:none}\n.ribbon{display:flex;gap:16px;padding:15px;align-items:center;flex-wrap:wrap}\n@media(min-width:1230px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item:nth-child(3)::before{display:none}main,header{padding-inline:44px}}\n@media(max-width:700px){.desktop header{padding-top:12px}.quick{gap:8px}.quick button{padding:14px 6px;font-size:14px}.desktop header .m-button{padding:9px;font-size:13px}.desktop section{min-height:100dvh}}\n.foot .m-button:last-child{background:transparent;color:var(--ny-sub);margin-top:10px}\n.desktop header button.m-button{width:auto!important;white-space:nowrap;border-radius:18px}\n.desktop:not(.app) section{height:100vh;height:100dvh;min-height:0;overflow:hidden}\n.desktop:not(.app) aside{position:static;height:100%;min-height:0;overflow:hidden}\n.desktop:not(.app) nav{min-height:0}\n.desktop:not(.app) article{height:100%;overflow:hidden}\n.desktop:not(.app) header{flex:none}\n.desktop:not(.app) main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}\n.desktop:not(.app) main:focus-visible{outline:0}\n.desktop:not(.app) .link span{min-width:0}\n.desktop:not(.app) .quick button{flex-wrap:wrap}\n.news{padding:17px;display:grid;gap:11px}\n.news button{color:var(--ny-blue);background:var(--ny-tint);padding:12px 17px;border-radius:14px;justify-content:start;text-align:left}\n.news p{margin:0;white-space:pre-line;color:var(--ny-text)}\n@media(max-width:700px){.desktop:not(.app) aside{height:auto;min-height:56px;flex-shrink:0}.desktop:not(.app) article{height:auto;flex:1}.desktop:not(.app) nav{overflow-x:auto;min-height:46px}.desktop:not(.app) main{scrollbar-gutter:auto;padding-bottom:86px}.quick{grid-template-columns:1fr 1fr}.desktop:not(.app) section{max-width:100vw}.mobile-navbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);background:var(--ny-surface);border-top:1px solid var(--ny-line)}.mobile-navbar nav{flex:none;overflow:visible;min-height:0}.mobile-navbar .m-navigation-bar{background:var(--ny-surface)}}\n';
+      panel_default = '*{box-sizing:border-box}\n.desktop{--m-color-surface:var(--ny-bg);--m-color-surface-container:var(--ny-surface);--m-color-on-surface-container:var(--ny-text);--m-color-primary:var(--ny-primary);\nfont:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-text);background:var(--ny-bg);margin:auto}\n@media screen and (prefers-color-scheme: dark){\n  .desktop{--m-color-surface-container-high:#292929}\n}\n.week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n  --base:hsl(var(--course-hue) 80% 94%);\n  --accent:hsl(var(--course-hue) 69% 44%);\n  --deep:hsl(var(--course-hue) 70% 25%);\n}\n@media screen and (prefers-color-scheme: dark){\n  .week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n    --base:hsl(var(--course-hue) 34% 22%);\n    --accent:hsl(var(--course-hue) 78% 72%);\n    --deep:hsl(var(--course-hue) 80% 88%);\n  }\n}\nsection,aside,article,header,.brand,.navitem,.item,.link,h1{display:flex}\naside,article{flex-direction:column;min-height:0;min-width:0}\naside{background:var(--ny-rail);flex:0 0 234px;padding:32px 15px 18px;position:sticky;top:0;height:100dvh}\narticle{flex:1}\nbutton,input{font:inherit;color:inherit}\nbutton{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .14s}\nbutton:focus-visible,.m-search-bar__field:focus-within{outline:2px solid var(--ny-blue);outline-offset:-2px}\nbutton:hover{background:#8e9bb019}\nbutton:active{opacity:.78}\nsvg{flex:none}\nsmall,h2,p{color:var(--ny-sub);font-weight:400;font-size:14px}\nsmall{display:block;font-size:13px}\n.brand,.navitem,.link,header,h1{align-items:center}\n.brand{font-size:20px;line-height:1.4;font-weight:650;gap:12px;margin:0 12px 30px}\n.brand small{font-size:12px;margin-top:2px;letter-spacing:1px}\ni{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:color-mix(in srgb,currentColor 11%,transparent);color:var(--ny-blue)}\n.brand .ny-emblem{width:46px;flex:none;color:var(--ny-emblem)}\n.brand .ny-emblem svg{display:block;width:100%;height:auto}\nnav{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}\nnav{flex:1}\n.navitem{gap:13px;width:100%;border-radius:16px;justify-content:flex-start;padding:13px 14px;white-space:nowrap;margin:2px 0}\n.navitem small{margin-left:auto;font-variant-numeric:tabular-nums}\n.navitem[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.navitem[aria-pressed=true] small{color:inherit}\nhr{margin:16px 14px;border:0;border-top:1px solid #8794aa36}\n.foot{text-align:center;padding-top:12px}\n.m-button{font-size:14px;min-height:38px;padding:10px 16px}\n.foot .m-button{background:var(--m-color-surface-container);color:var(--ny-text);width:100%}\n.foot small{margin-top:12px;font-size:12px}\nheader{gap:10px;padding:26px 30px 16px}\nheader button:not([class^=m-search],.m-button){background:var(--m-color-surface-container);height:40px;width:40px;flex:none;border-radius:50%}\nheader button:hover{color:var(--ny-blue)}\n.m-search-bar__row{padding:0}\n.m-search-bar__label,.m-search-bar__input{font-size:15px}\nmain{flex:1;padding:0 30px 28px}\nh1{font-size:30px;letter-spacing:-.6px;margin:4px 0 17px;font-weight:600;gap:12px;align-items:baseline}\nh1 small{letter-spacing:0}\nh2{margin:0 0 9px 5px;font-size:14px;font-weight:500}\n.block{margin-bottom:21px}\n.m-card{border-radius:21px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 8px;column-gap:14px}\n.item{position:relative;min-height:74px;align-items:center;border-radius:16px}\n.item:nth-child(n+3)::before{content:"";position:absolute;height:1px;inset:0 13px auto 63px;background:var(--ny-line)}\n.link{flex:1;text-align:left;justify-content:flex-start;align-self:stretch;gap:13px;padding:12px 5px 12px 10px;font-weight:500;border-radius:16px;overflow-wrap:anywhere}\n.link:hover{color:var(--ny-blue)}\n.fav{color:#adb5c3;width:38px;height:40px;border-radius:13px}\n.fav[aria-pressed=true],.fav:hover{color:#ffac15}\n.form,.list{color:#0ca887}.user,.score{color:#9062ed}.book,.cal{color:#277ff7}.chat,.plus{color:#f38a28}.query{color:#0fa3c1}\n.empty{text-align:center;padding:40px 0;color:var(--ny-sub)}\n.warn{font-size:13px;background:var(--ny-tint);border-radius:15px;padding:12px 16px;color:var(--ny-text)}\n.mobile{display:none}\n@media(max-width:920px){aside{flex-basis:205px}.grid{grid-template-columns:1fr}.item:nth-child(2){border-top:1px solid var(--ny-line)}}\n@media(max-width:700px){\nsection{flex-direction:column}aside{padding:12px 12px 0;flex:none;height:auto;position:static;background:none}\nnav{display:flex;gap:5px;scrollbar-width:none}\n.navitem{width:auto;gap:6px;padding:10px 12px;font-size:14px;flex:none}\n.navitem svg,hr,.brand,.foot{display:none}.mobile{display:block;text-align:center}\nmain{padding:0 14px 24px}header{padding:14px;gap:7px}.m-search-bar{min-width:0}\nh1{font-size:25px;margin:0 0 14px}.link{font-size:15px}\n.item{min-height:66px}\n}\n:host{all:initial;color-scheme:inherit;display:block}\n.desktop section{max-width:1510px;margin:auto;min-height:100dvh}\n.desktop header{padding-top:32px}\n.desktop header button.m-button{width:auto;white-space:nowrap;flex:none;background:var(--m-color-surface-container);color:var(--ny-text)}\n.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-bottom:25px}\n.quick>.m-card-wrapper{display:flex;min-width:0}\n.quick .m-card{flex:1;border-radius:20px;background:transparent}\n.quick button{flex:1;width:100%;border-radius:20px;padding:21px 10px;gap:12px;font-weight:550;background:var(--ny-tint);color:var(--ny-blue)}\n.quick>.m-card-wrapper:nth-child(2) button{color:var(--ny-success);background:var(--ny-success-bg)}\n.quick>.m-card-wrapper:nth-child(3) button{color:var(--ny-purple);background:var(--ny-purple-bg)}\n.quick>.m-card-wrapper:nth-child(4) button{color:var(--ny-warning);background:var(--ny-warning-bg)}\n.quick button:hover{filter:brightness(.96)}\n.block-title{padding:0 5px;margin:0 0 9px}\n.mobile-navbar{display:none}\n.ribbon{display:flex;gap:16px;padding:15px;align-items:center;flex-wrap:wrap}\n@media(min-width:1230px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item:nth-child(3)::before{display:none}main,header{padding-inline:44px}}\n@media(max-width:700px){.desktop header{padding-top:12px}.quick{gap:8px}.quick button{padding:14px 6px;font-size:14px}.desktop header .m-button{padding:9px;font-size:13px}.desktop section{min-height:100dvh}}\n.foot .m-button:last-child{background:transparent;color:var(--ny-sub);margin-top:10px}\n.desktop header button.m-button{width:auto!important;white-space:nowrap;border-radius:18px}\n.desktop:not(.app) section{height:100vh;height:100dvh;min-height:0;overflow:hidden}\n.desktop:not(.app) aside{position:static;height:100%;min-height:0;overflow:hidden}\n.desktop:not(.app) nav{min-height:0}\n.desktop:not(.app) article{height:100%;overflow:hidden}\n.desktop:not(.app) header{flex:none}\n.desktop:not(.app) main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}\n.desktop:not(.app) main:focus-visible{outline:0}\n.desktop:not(.app) .link span{min-width:0}\n.desktop:not(.app) .quick button{flex-wrap:wrap}\n.news{padding:17px;display:grid;gap:11px}\n.news button{color:var(--ny-blue);background:var(--ny-tint);padding:12px 17px;border-radius:14px;justify-content:start;text-align:left}\n.news p{margin:0;white-space:pre-line;color:var(--ny-text)}\n@media(max-width:700px){.desktop:not(.app) aside{height:auto;min-height:56px;flex-shrink:0}.desktop:not(.app) article{height:auto;flex:1}.desktop:not(.app) nav{overflow-x:auto;min-height:46px}.desktop:not(.app) main{scrollbar-gutter:auto;padding-bottom:86px}.quick{grid-template-columns:1fr 1fr}.desktop:not(.app) section{max-width:100vw}.mobile-navbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);background:var(--ny-surface)}.mobile-navbar nav{flex:none;overflow:visible;min-height:0}.mobile-navbar .m-navigation-bar{background:var(--ny-surface)}}\n';
     }
   });
 
@@ -25495,6 +25495,7 @@ button.course{padding:10px 11px;gap:2px}
     copyText: () => copyText,
     installBackToTop: () => installBackToTop,
     installSnackbarHost: () => installSnackbarHost,
+    isPrimaryFrame: () => isPrimaryFrame,
     showSnackbar: () => Jt
   });
   function installSnackbarHost() {
@@ -25547,11 +25548,11 @@ button.course{padding:10px 11px;gap:2px}
     return ok;
   }
   function installBackToTop() {
-    if (window !== window.top || document.querySelector("#ny-fab-host")) return;
+    if (!isPrimaryFrame() || document.querySelector("#ny-fab-host")) return;
     const host = document.createElement("div");
     host.id = "ny-fab-host";
     host.style.display = "contents";
-    document.documentElement.appendChild(host);
+    (document.body || document.documentElement).appendChild(host);
     const root = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
     style.textContent = miuix_vue_default + "\n" + fabCSS;
@@ -25565,14 +25566,25 @@ button.course{padding:10px 11px;gap:2px}
       return window.scrollY || document.documentElement.scrollTop || document.body?.scrollTop || 0;
     }
     __name(scrollTop, "scrollTop");
+    let timer = 0;
+    function cleanup() {
+      clearInterval(timer);
+      window.removeEventListener("scroll", position);
+      document.removeEventListener("scroll", position, true);
+    }
+    __name(cleanup, "cleanup");
     function position() {
+      if (!host.isConnected) {
+        cleanup();
+        return;
+      }
       const next = scrollTop() > 480;
       if (shown2.value !== next) shown2.value = next;
     }
     __name(position, "position");
     window.addEventListener("scroll", position, { passive: true });
     document.addEventListener("scroll", position, { capture: true, passive: true });
-    const timer = setInterval(position, 400);
+    timer = setInterval(position, 400);
     createApp({ render() {
       return h("div", { class: ["ny-fab", { shown: shown2.value }] }, [
         h(vn, {
@@ -25588,29 +25600,30 @@ button.course{padding:10px 11px;gap:2px}
         }, () => h("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor", "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": true }, h("path", { d: "M12 19V5M6 11l6-6 6 6" })))
       ]);
     } }).mount(mount2);
-    return () => clearInterval(timer);
+    return cleanup;
   }
   function measureLabel(text4) {
     let width2 = 0;
     for (const ch of String(text4 || "")) width2 += ch.codePointAt(0) > 255 ? 14.5 : 8.5;
     return width2;
   }
-  var fabCSS, SegmentedTabRow, AccessibleSearchBar, DialogBody;
+  var isPrimaryFrame, fabCSS, SegmentedTabRow, AccessibleSearchBar, DialogBody;
   var init_miuix_helpers = __esm({
     "src/miuix-helpers.js"() {
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
       init_miuix_vue();
+      isPrimaryFrame = /* @__PURE__ */ __name(() => window === window.top || /^nyTab\d+$/.test(window.name || ""), "isPrimaryFrame");
       __name(installSnackbarHost, "installSnackbarHost");
       __name(writeClipboard, "writeClipboard");
       __name(copyText, "copyText");
       fabCSS = `
 :host{display:contents}
-.ny-fab{position:fixed;right:22px;bottom:24px;z-index:1100;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.ny-fab{position:fixed;right:22px;bottom:var(--ny-fab-bottom,24px);z-index:1100;opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 .ny-fab.shown{opacity:1;transform:none;pointer-events:auto}
 .ny-fab .m-fab{--m-fab-min-width:52px;--m-fab-min-height:52px;--m-fab-color:var(--ny-primary,var(--m-color-primary));color:#fff;box-shadow:0 10px 30px #00000033}
 .ny-fab .m-fab svg{display:block}
-@media(max-width:700px){.ny-fab{right:16px;bottom:84px}}
+@media(max-width:700px){.ny-fab{right:16px;bottom:var(--ny-fab-bottom,calc(84px + env(safe-area-inset-bottom,0px)))}}
 @media print{.ny-fab{display:none}}
 `;
       __name(installBackToTop, "installBackToTop");
@@ -25673,36 +25686,55 @@ button.course{padding:10px 11px;gap:2px}
         },
         emits: ["update:modelValue", "search"],
         setup(props, { emit: emit2 }) {
-          const root = ref(null);
+          const bar = ref(null);
           const expanded = ref(false);
+          const el = /* @__PURE__ */ __name(() => bar.value?.$el || null, "el");
           function syncInput() {
-            const input = root.value?.querySelector(".m-search-bar__input");
+            const host = el();
+            if (!host) return;
+            const input = host.querySelector(".m-search-bar__input");
             const name2 = props.ariaLabel || props.label;
             if (input && name2 && input.getAttribute("aria-label") !== name2) input.setAttribute("aria-label", name2);
+            const clear = host.querySelector(".m-search-bar__clear");
+            if (clear && clear.getAttribute("aria-label") === "Clear") clear.setAttribute("aria-label", "清空搜索");
           }
           __name(syncInput, "syncInput");
           onMounted(syncInput);
           onUpdated(syncInput);
-          return () => h("div", { ref: root, class: "ny-search-wrap" }, [
-            h(cn, {
-              modelValue: props.modelValue,
-              expanded: expanded.value,
-              label: props.label,
-              cancelText: props.cancelText,
-              "onUpdate:modelValue": /* @__PURE__ */ __name((v) => emit2("update:modelValue", v), "onUpdate:modelValue"),
-              "onUpdate:expanded": /* @__PURE__ */ __name((v) => {
-                expanded.value = v;
-              }, "onUpdate:expanded"),
-              onSearch: /* @__PURE__ */ __name((v) => emit2("search", v), "onSearch")
-            })
-          ]);
+          return () => h(cn, {
+            ref: bar,
+            modelValue: props.modelValue,
+            expanded: expanded.value,
+            label: props.label,
+            cancelText: props.cancelText,
+            "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+              emit2("update:modelValue", v);
+              const host = el();
+              if (!v && host && !host.contains(host.getRootNode()?.activeElement)) expanded.value = false;
+            }, "onUpdate:modelValue"),
+            "onUpdate:expanded": /* @__PURE__ */ __name((v) => {
+              expanded.value = v;
+            }, "onUpdate:expanded"),
+            onSearch: /* @__PURE__ */ __name((v) => emit2("search", v), "onSearch"),
+            onFocusout: /* @__PURE__ */ __name((e) => {
+              const host = el();
+              if (!props.modelValue && host && (!e.relatedTarget || !host.contains(e.relatedTarget))) expanded.value = false;
+            }, "onFocusout"),
+            onKeydown: /* @__PURE__ */ __name((e) => {
+              if (e.key === "Escape" && !e.isComposing && expanded.value) {
+                expanded.value = false;
+                if (!props.modelValue) el()?.querySelector(".m-search-bar__input")?.blur();
+              }
+            }, "onKeydown")
+          });
         }
       };
       DialogBody = {
         name: "DialogBody",
         props: {
           dialogLabel: { type: String, default: "" },
-          className: { type: String, default: "" }
+          className: { type: String, default: "" },
+          onDismiss: { type: Function, default: null }
         },
         setup(props, { slots }) {
           const box = ref(null);
@@ -25713,8 +25745,23 @@ button.course{padding:10px 11px;gap:2px}
             }
           }
           __name(syncDialog, "syncDialog");
-          onMounted(syncDialog);
+          function onKey(e) {
+            if (!props.onDismiss || e.key !== "Escape" || e.isComposing || e.defaultPrevented) return;
+            const dialog = box.value?.closest("[role=dialog]");
+            if (!dialog || e.composedPath().some((n) => n.matches?.("[aria-expanded=true],.mi-choice,.mi-options,.select2-search__field"))) return;
+            const openDialogs = [...document.querySelectorAll(".m-dialog__content[role=dialog],.m-bottom-sheet__sheet[role=dialog]")];
+            if (openDialogs.at(-1) !== dialog) return;
+            e.preventDefault();
+            e.stopPropagation();
+            props.onDismiss();
+          }
+          __name(onKey, "onKey");
+          onMounted(() => {
+            syncDialog();
+            if (props.onDismiss) document.addEventListener("keydown", onKey, true);
+          });
           onUpdated(syncDialog);
+          onBeforeUnmount(() => document.removeEventListener("keydown", onKey, true));
           return () => h("div", { ref: box, class: props.className || void 0 }, slots.default?.());
         }
       };
@@ -25935,7 +25982,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       return "";
     }, "slotFor");
     function assign(n) {
-      if (n.nodeType !== 1 || n.matches(ignore)) return;
+      if (n.nodeType !== 1 || n.matches("script,style,link,meta,noscript,template,input[type=hidden]")) return;
       const slot = slotFor(n);
       if (slot && n.slot !== slot) n.slot = slot;
       else if (!slot && n.hasAttribute("slot")) n.removeAttribute("slot");
@@ -25990,8 +26037,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_surface();
       page = document.documentElement;
       datePickers = ".ui-datepicker,.ui-datepicker-calendar,.datepicker,.layui-laydate,.ui-timepicker-table,.daterangepicker";
-      modal = ".modal,.ui-dialog,.modal-backdrop,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.popover,.dropdown-menu,.datepicker,.select2-container--open,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[role=dialog],dialog,.toast,.alert,.tooltip,.layui-laydate,.ui-datepicker,.dropdown-backdrop,.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host";
-      ignore = "script,style,link,meta,noscript,template,input[type=hidden]";
+      modal = ".modal,.ui-dialog,.modal-backdrop,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.popover,.dropdown-menu,.datepicker,.select2-container--open,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[role=dialog],dialog,.toast,.alert,.tooltip,.layui-laydate,.ui-datepicker,.dropdown-backdrop,.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host,#ny-snackbar-host,#ny-fab-host";
+      ignore = "script,style,link,meta,noscript,template,input[type=hidden],#ny-snackbar-host,#ny-fab-host";
       ignoredBar = ".navbar-brand,.navbar-header,.footer,.footer_jw,.footer_index,.navbar-default:not(:has(.btn,.nav-tabs,input,select,.dropdown-menu,.navbar-right)),.copyright,.page-header>h1:only-child";
       selectors = {
         query: ".searchbox,.searchBox,.sl_mod,.query,.formbox,.filter,.search-form,.search-area,.form-inline,.form-horizontal,.query-form,form:has(select,input:not([type=hidden]),textarea)",
@@ -26073,9 +26120,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     }
     __name(schedule, "schedule");
     const observer2 = new MutationObserver((rs) => {
-      if (rs.some((r) => r.target.closest?.("select") || r.target.matches?.("fieldset,.tab-pane,.modal,.collapse") || [...r.addedNodes, ...r.removedNodes].some((n) => n.nodeType === 1 && (n.matches("select,option,.chosen-container,.select2,.ny-choice-host") || n.querySelector("select"))))) schedule();
+      if (rs.some((r) => r.attributeName === "data-ny-extra-shown" || r.target.closest?.("select") || r.target.matches?.("fieldset,.tab-pane,.modal,.collapse") || [...r.addedNodes, ...r.removedNodes].some((n) => n.nodeType === 1 && (n.matches("select,option,.chosen-container,.select2,.ny-choice-host") || n.querySelector("select"))))) schedule();
     });
-    observer2.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["selected", "disabled", "hidden", "class", "multiple", "style"] });
+    observer2.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["selected", "disabled", "hidden", "class", "multiple", "style", "data-ny-extra-shown"] });
     for (const type of ["change", "reset", "input"]) document.addEventListener(type, schedule, true);
     scan2();
   }
@@ -26273,7 +26320,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
           if (!v) editing.value = false;
         }, "onUpdate:modelValue")
       }, {
-        default: /* @__PURE__ */ __name(() => h("div", { class: "time-sheet" }, [
+        default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "time-sheet", dialogLabel: "校区作息时间校正", onDismiss: /* @__PURE__ */ __name(() => {
+          editing.value = false;
+        }, "onDismiss") }, () => [
           h("p", { class: "time-sheet-tip" }, "按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。"),
           h("div", { class: "time-sheet-list" }, draft.value.map((t, i) => h("div", { class: "time-row", key: i }, [
             h("b", "第 " + (i + 1) + " 节"),
@@ -26307,6 +26356,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_choices2();
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       sample = [
         ["08:00-08:45", "08:50-09:35", "09:50-10:35", "10:40-11:25", "11:30-12:15"],
         ["13:45-14:30", "14:35-15:20", "15:35-16:20", "16:25-17:10"],
@@ -27192,7 +27242,10 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
           }
         }, "onUpdate:modelValue")
       }, {
-        default: /* @__PURE__ */ __name(() => h("div", { class: "semester-dialog" }, [
+        default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "semester-dialog", dialogLabel: "设置开学第一天", onDismiss: /* @__PURE__ */ __name(() => {
+          editing.value = false;
+          error.value = "";
+        }, "onDismiss") }, () => [
           h("label", [
             h("b", "本学期第一天"),
             h("input", {
@@ -27223,6 +27276,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     "src/semester.js"() {
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       day = 864e5;
       __name(parseMonday, "parseMonday");
       __name(read2, "read");
@@ -28563,7 +28617,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         h("div", { class: "global-search", onFocusin: fetchMenu, onKeydown: /* @__PURE__ */ __name((e) => {
           if (e.key === "Escape") term2.value = "";
         }, "onKeydown") }, [
-          h(cn, { label: "搜索全部教务功能", cancelText: "取消", modelValue: term2.value, "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+          h(AccessibleSearchBar, { label: "搜索全部教务功能", cancelText: "取消", modelValue: term2.value, "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
             term2.value = v;
             fetchMenu();
           }, "onUpdate:modelValue"), onSearch: /* @__PURE__ */ __name(() => {
@@ -28615,6 +28669,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_njupt();
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       catalogKey = "njupt:menu:8";
       requestKey = "njupt:destination:7";
       __name(read3, "read");
@@ -28644,7 +28699,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   __export(panel_exports, {
     Button: () => Y,
     Card: () => ae,
-    Search: () => cn,
+    Search: () => AccessibleSearchBar,
     action: () => action,
     css: () => panel_default,
     icon: () => icon,
@@ -28730,6 +28785,23 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       scrollHome();
     }
     __name(choose2, "choose");
+    function mobileNavIndex() {
+      const inTab = !!workspace.current.value && !term2.value.trim();
+      if (catOpen.value) return 3;
+      if (inTab) return /个人课表|学生课表|我的课表/.test(workspace.title()) ? 1 : -1;
+      return category.value === "全部功能" ? 0 : category.value === "我的收藏" ? 2 : 3;
+    }
+    __name(mobileNavIndex, "mobileNavIndex");
+    function onMobileBarClick(e) {
+      const btn2 = e.target.closest?.(".m-navigation-bar__item");
+      if (!btn2) return;
+      const idx = [...btn2.parentElement.children].indexOf(btn2);
+      if (idx >= 0 && idx === mobileNavIndex()) {
+        if (idx === 3) catOpen.value = true;
+        else if (idx === 0 || idx === 2) scrollHome();
+      }
+    }
+    __name(onMobileBarClick, "onMobileBarClick");
     function mobileGo(i) {
       if (i === 0) {
         catOpen.value = false;
@@ -28792,6 +28864,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         ]) : null;
       });
       const navItems = [{ label: "全部" }, { label: "课表" }, { label: "收藏" }, { label: "分类" }];
+      const activeNav = mobileNavIndex();
       return h("section", [
         rail({ icon, rows, favorites, groups, active: inTab ? "" : title, onPick: choose2, opened: workspace.list() }),
         h(de, {
@@ -28802,7 +28875,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             if (!v) missed.value = [];
           }, "onUpdate:modelValue")
         }, {
-          default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "menu-gap", dialogLabel: "脚本可能已过时" }, () => [
+          default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "menu-gap", dialogLabel: "脚本可能已过时", onDismiss: /* @__PURE__ */ __name(() => {
+            missed.value = [];
+          }, "onDismiss") }, () => [
             h("ul", missed.value.map((x) => h("li", x))),
             h("div", { class: "actions" }, [
               action("7 天内不再提醒", () => {
@@ -28822,7 +28897,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             if (!v) catOpen.value = false;
           }, "onUpdate:modelValue")
         }, {
-          default: /* @__PURE__ */ __name(() => h("div", { class: "nav-cats" }, groups.map((g) => h("button", { type: "button", key: g, class: { active: category.value === g }, onClick: /* @__PURE__ */ __name(() => choose2(g), "onClick") }, [
+          default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "nav-cats", dialogLabel: "选择功能分类", onDismiss: /* @__PURE__ */ __name(() => {
+            catOpen.value = false;
+          }, "onDismiss") }, () => groups.map((g) => h("button", { type: "button", key: g, class: { active: category.value === g }, onClick: /* @__PURE__ */ __name(() => choose2(g), "onClick") }, [
             icon(groupIcon(g), 20),
             h("span", g),
             h("small", String(rows.filter((r) => r.group === g).length))
@@ -28831,7 +28908,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         h("article", [
           h("header", { class: "page-heading" }, [
             h("h1", [heading3, inTab ? null : h("small", shown2.length + " 项")]),
-            h(cn, { label: "搜索全部教务功能", onSearch: /* @__PURE__ */ __name(() => {
+            h(AccessibleSearchBar, { label: "搜索全部教务功能", onSearch: /* @__PURE__ */ __name(() => {
               if (q && shown2.length === 1) go(shown2[0]);
             }, "onSearch"), cancelText: "取消", modelValue: term2.value, "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
               term2.value = v;
@@ -28865,9 +28942,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               action("查看全部功能", () => choose2("全部功能"), "primary")
             ]) : null
           ]),
-          h("div", { class: "mobile-navbar" }, [
+          h("div", { class: "mobile-navbar", onClick: onMobileBarClick }, [
             h(kn, {
-              modelValue: mobileTab.value === 3 ? -1 : mobileTab.value,
+              modelValue: activeNav,
               items: navItems,
               "onUpdate:modelValue": mobileGo
             }, {
@@ -32283,7 +32360,8 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       if (r && r.rows?.length && /^(books|roster|request|profile|query|plan)$/.test(kind)) {
         const copyCols = r.cols.filter((col) => /ISBN|课程号|课程代码|教材编号|教学班/i.test(col.name));
         if (copyCols.length) tools.push(action("复制本页" + copyCols.map((col) => col.name).join("/"), () => {
-          const lines = r.rows.map((row) => copyCols.map((col) => text3(row.cells[col.index])).filter(Boolean).join("  ")).filter(Boolean);
+          const sourceRows = records ? records.map((item) => item.node) : r.rows;
+          const lines = sourceRows.map((row) => copyCols.map((col) => text3(row.cells[col.index])).filter(Boolean).join("  ")).filter(Boolean);
           copyText(lines.join("\n"), copyCols.map((col) => col.name).join("/"));
         }));
       }
@@ -32606,6 +32684,13 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   __export(query_collapse_exports, {
     installQueryCollapse: () => installQueryCollapse
   });
+  function isFilterGroup(group) {
+    if (group.matches(".sl_aff_btn,.sl_bar_btn") || group.querySelector(actionSelector)) return false;
+    if (!group.querySelector(controlSelector)) return false;
+    const buttons = [...group.querySelectorAll("button,a.btn,input[type=button]")];
+    if (buttons.some((b) => /^(?:查\s*询|检\s*索|搜\s*索|重\s*置|清\s*空)$/.test(clean10(b.value || b.textContent)))) return false;
+    return true;
+  }
   function blocked2() {
     const root = document.documentElement;
     const kind = root.dataset.nybiz || "";
@@ -32653,8 +32738,13 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
         if (!option) continue;
         const text4 = clean10(option.text);
         if (!text4 || !option.value || ignoredOption.test(text4)) continue;
+        const options = [...el.options];
+        const resetIndex = options.findIndex((o) => !o.disabled && (!o.value || ignoredOption.test(clean10(o.text))));
+        const fallbackIndex = resetIndex >= 0 ? resetIndex : options.findIndex((o) => o.defaultSelected && !o.disabled);
+        if (fallbackIndex < 0 || el.selectedIndex === fallbackIndex) continue;
         add(text4, () => {
-          el.selectedIndex = 0;
+          el.selectedIndex = fallbackIndex;
+          fire2(el, "input");
           fire2(el, "change");
         });
       }
@@ -32690,6 +32780,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     root.append(style, pane);
     if (form.matches("table,tbody,thead,tr,ul,ol")) form.before(host);
     else form.prepend(host);
+    const hasHeading = /查询条件|筛选/.test(clean10(form.previousElementSibling?.matches?.(".panel-heading") ? form.previousElementSibling.textContent : ""));
     const expanded = ref(false);
     const chips = ref([]);
     const extra = ref(0);
@@ -32698,7 +32789,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       const list = chips.value;
       return h("div", { class: "collapse-card" }, [
         h("div", { class: "collapse-head" }, [
-          h("strong", "查询条件"),
+          hasHeading ? null : h("strong", "查询条件"),
           h("small", list.length ? "已填 " + list.length + " 项" : "未填写条件"),
           extra.value ? h(Y, { type: "default", "aria-expanded": expanded.value, onClick: /* @__PURE__ */ __name(() => {
             expanded.value = !expanded.value;
@@ -32753,21 +32844,23 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     state.chips.value = extractChips(groups);
   }
   function installQueryCollapse() {
-    if (window !== window.top) return;
+    if (!isPrimaryFrame()) return;
+    stopPreviousCollapse?.();
     const style = document.createElement("style");
     style.textContent = globalCSS;
     (document.head || document.documentElement).appendChild(style);
     const mounted = /* @__PURE__ */ new Map();
-    let pending = 0;
+    let pending = 0, disposed = false;
+    const timers2 = [];
     function scan2() {
       pending = 0;
-      if (!document.body) return;
+      if (disposed || !document.body) return;
       if (blocked2()) {
         for (const state of mounted.values()) destroy(state);
         mounted.clear();
         return;
       }
-      const groups = [...document.querySelectorAll(".form-group")].filter((group) => !group.parentElement?.closest(".form-group") && !group.closest(excludedRoot) && (group.hasAttribute("data-ny-extra-field") || visible3(group)));
+      const groups = [...document.querySelectorAll(".form-group")].filter((group) => !group.parentElement?.closest(".form-group") && !group.closest(excludedRoot) && (group.hasAttribute("data-ny-extra-field") || visible3(group)) && isFilterGroup(group));
       const byForm = /* @__PURE__ */ new Map();
       for (const group of groups) {
         const form = group.closest(containerSelector) || group.parentElement;
@@ -32776,7 +32869,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
         byForm.get(form).push(group);
       }
       for (const [form, state] of mounted) {
-        if (!form.isConnected || (byForm.get(form)?.length || 0) < 6) {
+        if (!form.isConnected || !state.host.isConnected || (byForm.get(form)?.length || 0) < 6) {
           destroy(state);
           mounted.delete(form);
         }
@@ -32793,7 +32886,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     }
     __name(scan2, "scan");
     function schedule() {
-      if (!pending) pending = requestAnimationFrame(scan2);
+      if (!disposed && !pending) pending = requestAnimationFrame(scan2);
     }
     __name(schedule, "schedule");
     const observer2 = new MutationObserver((records) => {
@@ -32801,30 +32894,50 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     });
     observer2.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["class", "style", "hidden", "disabled", "data-nybiz"] });
     for (const type of ["input", "change", "reset"]) document.addEventListener(type, schedule, true);
+    const onLoad = /* @__PURE__ */ __name(() => scan2(), "onLoad");
+    window.addEventListener("load", onLoad, { once: true });
+    stopPreviousCollapse = /* @__PURE__ */ __name(() => {
+      disposed = true;
+      if (pending) {
+        cancelAnimationFrame(pending);
+        pending = 0;
+      }
+      for (const t of timers2) clearTimeout(t);
+      observer2.disconnect();
+      for (const type of ["input", "change", "reset"]) document.removeEventListener(type, schedule, true);
+      window.removeEventListener("load", onLoad);
+      for (const state of mounted.values()) destroy(state);
+      mounted.clear();
+      style.remove();
+    }, "stopPreviousCollapse");
     scan2();
-    for (const ms of [300, 1200, 3e3]) setTimeout(scan2, ms);
-    window.addEventListener("load", scan2, { once: true });
+    for (const ms of [300, 1200, 3e3]) timers2.push(setTimeout(scan2, ms));
   }
-  var globalCSS, excludedRoot, containerSelector, wrapSelector, visible3, clean10, ignoredOption;
+  var globalCSS, excludedRoot, containerSelector, wrapSelector, controlSelector, actionSelector, visible3, clean10, ignoredOption, stopPreviousCollapse;
   var init_query_collapse2 = __esm({
     "src/query-collapse.js"() {
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
       init_miuix_vue();
       init_query_collapse();
-      globalCSS = "[data-ny-extra-field]:not([data-ny-extra-shown]){display:none!important}";
+      init_miuix_helpers();
+      globalCSS = "html[data-nymx=on] body [data-ny-extra-field][data-ny-extra-field][data-ny-extra-field]:not([data-ny-extra-shown]){display:none!important}";
       excludedRoot = ".modal,.ui-dialog,.layui-layer,[role=dialog],dialog,.ny-preview-host,#njupt-miuix,.ny-filter-title,.ny-sheet-bar,.ny-sheet-mask,.ny-collapse-bar";
       containerSelector = "form,.searchbox,.searchBox,.form-horizontal,.form-inline,.query-form";
       wrapSelector = ".col-md-4,.col-md-3,.col-md-6,.col-sm-4,.col-sm-6,.col-sm-3,.col-sm-8,.col-sm-9,.col-lg-4,.col-lg-3";
+      controlSelector = "select,textarea,input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]),.chosen-container,.select2-container";
+      actionSelector = "#search_go,#btn_search,.btn-query,[type=submit],[type=reset],.sl_aff_btn,.sl_bar_btn";
       visible3 = /* @__PURE__ */ __name((el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== "hidden", "visible");
       clean10 = /* @__PURE__ */ __name((value2) => String(value2 ?? "").replace(/\s+/g, " ").replace(/[:：]$/, "").trim(), "clean");
       ignoredOption = /^(?:全部|不限|请选择|--|—|-)$/;
+      __name(isFilterGroup, "isFilterGroup");
       __name(blocked2, "blocked");
       __name(fire2, "fire");
       __name(extractChips, "extractChips");
       __name(mountToolbar, "mountToolbar");
       __name(destroy, "destroy");
       __name(update, "update");
+      stopPreviousCollapse = null;
       __name(installQueryCollapse, "installQueryCollapse");
     }
   });
@@ -34275,7 +34388,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
       for (const e of entries2) schedule(e.target);
     });
     function discover(root) {
-      if (root.nodeType !== 1) return;
+      if (!root || root.nodeType !== 1) return;
       const targets = root.matches(grids) ? [root] : root.querySelectorAll(grids);
       for (const grid2 of targets) {
         if (!observed.has(grid2)) {
@@ -34337,7 +34450,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   var application_layout_default;
   var init_application_layout = __esm({
     "src/application-layout.css"() {
-      application_layout_default = '@media screen{\n/* Keep the project summary and its footer on one surface. */\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]{\n background:var(--ny-surface)!important;border-radius:20px!important;border:0!important;overflow:hidden!important;\n box-shadow:none!important;height:auto!important;min-width:0;\n margin-block:0!important;padding:0!important;box-sizing:border-box;display:flow-root\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] [data-ny-project-part]{\n border-radius:0!important;box-shadow:none!important;margin-block:0!important;box-sizing:border-box!important;\n background:var(--ny-surface)!important;border:0!important;height:auto!important;min-height:0!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > :is([data-ny-project-part=first],[data-ny-project-part=last]){\n display:flow-root;margin-inline:0!important;padding:16px 21px!important;width:100%!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > [data-ny-project-part=last]{\n border-top:1px solid var(--ny-line)!important;background:var(--ny-subtle)!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] :is(h3,h4,.panel-title){\n font-size:18px!important;line-height:1.45!important;font-weight:600!important;margin-block:0 8px!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]{\n height:auto!important;min-height:0!important;display:flow-root;clear:both\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body :is([data-ny-result-start],[data-ny-project-results]){\n clear:both!important;position:relative!important;top:auto!important;margin-top:22px!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-result-start] [data-ny-project-results]{margin-top:0!important}\nhtml[data-ny-shell][data-ny-registration] body [data-ny-projects] :is(.col-sm-4,.col-md-4,.col-lg-4,.col-xs-4){box-sizing:border-box!important}\n@media(max-width:780px){\n html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}\n html[data-ny-shell][data-ny-registration] body [data-ny-projects]::before,html[data-ny-shell][data-ny-registration] body [data-ny-projects]::after{display:none!important}\n html[data-ny-shell][data-ny-registration] body [data-ny-projects]>:not(script,style,input){width:100%!important;max-width:none!important;float:none!important}\n}\n/* Keep the actual radio and label in the same flex item. */\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row]{\n display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0 14px!important;\n height:auto!important;min-height:42px!important;box-sizing:border-box\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row]::before,html[data-ny-shell][data-nymx=on] body [data-ny-radio-row]::after{display:none!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row] > :not(input,button,.btn,a){float:none!important;min-width:0;width:auto!important;padding:0!important;margin:0!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row] > [data-ny-radio-set]{flex:1 1 auto}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){\n align-items:center!important;gap:7px 12px;flex-wrap:wrap!important;padding-block:2px!important;\n height:auto!important;min-height:38px!important;line-height:1.5!important;overflow:visible!important\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=labels]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){display:flex!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-app-choice]{\n padding:0!important;margin:0!important;line-height:1.45!important;vertical-align:middle!important;\n font-size:14px!important;font-weight:500!important;white-space:nowrap!important;\n color:var(--ny-body)!important;min-height:0!important;text-indent:0!important;cursor:pointer\n}\nhtml[data-ny-shell][data-nymx=on] body label[data-ny-app-choice=wrap]{\n display:inline-flex!important;align-items:center!important;gap:7px!important;float:none!important;\n min-height:34px!important;padding:5px 10px!important;border-radius:12px!important;background:var(--ny-control);\n box-sizing:border-box!important\n}\nhtml[data-ny-shell][data-nymx=on] body label[data-ny-app-choice=wrap]:has(input:checked){color:var(--ny-blue)!important;background:var(--ny-tint)!important}\nhtml[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]{\n appearance:none!important;-webkit-appearance:none!important;position:static!important;inset:auto!important;float:none!important;\n transform:none!important;margin:0!important;padding:0!important;width:18px!important;height:18px!important;\n min-width:18px!important;min-height:18px!important;box-sizing:border-box!important;flex:none!important;\n border-radius:50%!important;border:2px solid var(--ny-outline)!important;background:var(--ny-surface)!important;box-shadow:none!important;vertical-align:middle!important\n}\nhtml[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]:checked{\n background:radial-gradient(circle at center,white 0 3.5px,var(--ny-primary) 4px)!important;border-color:var(--ny-primary)!important;box-shadow:none!important\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] input[data-ny-app-radio]{margin-inline:8px 6px!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] label[data-ny-app-choice=linked]{display:inline-flex;align-items:center;min-height:32px}\nhtml[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-dialog{\n width:min(1680px,95vw)!important;max-width:calc(100vw - 32px)!important\n}\nhtml[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-body :is(.col-xs-6,.col-sm-6,.col-md-6,.col-lg-6){\n min-width:0;box-sizing:border-box\n}\n@media(max-width:1120px){\n html[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-body :is(.col-xs-6,.col-sm-6,.col-md-6,.col-lg-6):has(.ui-jqgrid){\n  width:100%!important;max-width:100%!important;float:none!important\n }\n}\n/* Let controls determine row height, including Chosen, Select2 and Miuix. */\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){\n display:grid!important;grid-template-columns:minmax(72px,5.5em) minmax(0,1fr);align-items:center!important;\n column-gap:13px;min-height:40px!important;height:auto!important;max-height:none!important;\n width:100%!important;min-width:0;box-sizing:border-box;margin:0 0 9px!important;padding:0!important;float:none!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line=row]::before,\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line=row]::after{content:none!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] :is([data-ny-query-label],[data-ny-query-field]){\n float:none!important;align-self:center!important;vertical-align:middle!important;\n width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;\n margin:0!important;padding-block:0!important;padding-inline:0!important;height:auto!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-label]{\n grid-column:1;grid-row:1;text-align:right!important;line-height:1.45!important;font-weight:500!important;color:var(--ny-body)!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-label] label{margin:0!important;line-height:1.45!important;padding:0!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-field]{grid-column:2;grid-row:1}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-container,.select2-container,.ny-choice-host,.form-control,select){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;vertical-align:middle!important}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-single,.select2-selection,.form-control){\n min-height:40px!important;line-height:38px!important;box-sizing:border-box!important;padding-block:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change][data-nymx=on] body :is([data-ny-result-heading],.ui-jqgrid-titlebar,.panel-heading:has(+.ui-jqgrid)){\n display:flow-root!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;\n height:auto!important;max-height:none!important;min-height:56px!important;line-height:1.45!important;\n padding:16px 20px!important;box-sizing:border-box!important;margin:0!important;overflow:visible!important;\n border-radius:20px 20px 0 0!important;background:var(--ny-surface)!important;color:var(--ny-text)!important;font-weight:600!important\n}\nhtml[data-ny-shell][data-ny-grade-change][data-nymx=on] body :is([data-ny-result-heading],.ui-jqgrid-titlebar) :is(.ui-jqgrid-title,.panel-title,h3,h4){\n float:none!important;display:inline-block!important;position:static!important;\n line-height:1.45!important;height:auto!important;padding:0!important;margin:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body :is([data-ny-after-heading],.ui-jqgrid-titlebar + .ui-jqgrid-hdiv){\n position:relative!important;top:auto!important;clear:both!important;margin-top:0!important;transform:none!important;border-radius:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body .ui-jqgrid-view:has(.ui-jqgrid-titlebar){height:auto!important}\n}\n@media screen {\nhtml[data-ny-shell][data-nymx=on][data-ny-substitution] body [data-ny-radio-row] :is(button,.btn,input[type=button]){\n padding:9px 18px!important;min-width:70px!important;flex:0 0 auto;white-space:nowrap!important;margin:0!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-single,.select2-selection,input.form-control){\n padding-inline:13px!important;background-color:var(--ny-control)!important;border-radius:12px!important;\n width:100%!important;border:1px solid transparent!important;display:block;\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] .chosen-single>div{display:flex;align-items:center;justify-content:center}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] .chosen-single>div>b{height:24px!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body .ui-jqgrid-view:has(.ui-jqgrid-titlebar),\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body .ui-jqgrid-view{border-radius:20px 20px 0 0!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=labels] .radio-inline+.radio-inline{margin-inline-start:0!important}\n}\n';
+      application_layout_default = '@media screen{\n/* Keep the project summary and its footer on one surface. */\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]{\n background:var(--ny-surface)!important;border-radius:20px!important;border:0!important;overflow:hidden!important;\n box-shadow:none!important;height:auto!important;min-width:0;\n margin-block:0!important;padding:0!important;box-sizing:border-box;display:flow-root\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] [data-ny-project-part]{\n border-radius:0!important;box-shadow:none!important;margin-block:0!important;box-sizing:border-box!important;\n background:var(--ny-surface)!important;border:0!important;height:auto!important;min-height:0!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > :is([data-ny-project-part=first],[data-ny-project-part=last]){\n display:flow-root;margin-inline:0!important;padding:16px 21px!important;width:100%!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > [data-ny-project-part=last]{\n border-top:1px solid var(--ny-line)!important;background:var(--ny-subtle)!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] :is(h3,h4,.panel-title){\n font-size:18px!important;line-height:1.45!important;font-weight:600!important;margin-block:0 8px!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]{\n height:auto!important;min-height:0!important;display:flow-root;clear:both\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body :is([data-ny-result-start],[data-ny-project-results]){\n clear:both!important;position:relative!important;top:auto!important;margin-top:22px!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-result-start] [data-ny-project-results]{margin-top:0!important}\nhtml[data-ny-shell][data-ny-registration] body [data-ny-projects] :is(.col-sm-4,.col-md-4,.col-lg-4,.col-xs-4){box-sizing:border-box!important}\n@media(max-width:780px){\n html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:14px!important}\n html[data-ny-shell][data-ny-registration] body [data-ny-projects]::before,html[data-ny-shell][data-ny-registration] body [data-ny-projects]::after{display:none!important}\n html[data-ny-shell][data-ny-registration] body [data-ny-projects]>:not(script,style,input){width:100%!important;max-width:none!important;float:none!important}\n}\n/* Keep the actual radio and label in the same flex item. */\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row]{\n display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:10px 0 14px!important;\n height:auto!important;min-height:42px!important;box-sizing:border-box\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row]::before,html[data-ny-shell][data-nymx=on] body [data-ny-radio-row]::after{display:none!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row] > :not(input,button,.btn,a){float:none!important;min-width:0;width:auto!important;padding:0!important;margin:0!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-row] > [data-ny-radio-set]{flex:1 1 auto}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){\n align-items:center!important;gap:7px 12px;flex-wrap:wrap!important;padding-block:2px!important;\n height:auto!important;min-height:38px!important;line-height:1.5!important;overflow:visible!important\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=labels]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){display:flex!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-app-choice]{\n padding:0!important;margin:0!important;line-height:1.45!important;vertical-align:middle!important;\n font-size:14px!important;font-weight:500!important;white-space:nowrap!important;\n color:var(--ny-body)!important;min-height:0!important;text-indent:0!important;cursor:pointer\n}\nhtml[data-ny-shell][data-nymx=on] body label[data-ny-app-choice=wrap]{\n display:inline-flex!important;align-items:center!important;gap:7px!important;float:none!important;\n min-height:34px!important;padding:5px 10px!important;border-radius:12px!important;background:var(--ny-control);\n box-sizing:border-box!important\n}\nhtml[data-ny-shell][data-nymx=on] body label[data-ny-app-choice=wrap]:has(input:checked){color:var(--ny-blue)!important;background:var(--ny-tint)!important}\nhtml[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]{\n appearance:none!important;-webkit-appearance:none!important;position:static!important;inset:auto!important;float:none!important;\n transform:none!important;margin:0!important;padding:0!important;width:18px!important;height:18px!important;\n min-width:18px!important;min-height:18px!important;box-sizing:border-box!important;flex:none!important;\n border-radius:50%!important;border:2px solid var(--ny-outline)!important;background:var(--ny-surface)!important;box-shadow:none!important;vertical-align:middle!important\n}\nhtml[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]:checked{\n background:radial-gradient(circle at center,white 0 3.5px,var(--ny-primary) 4px)!important;border-color:var(--ny-primary)!important;box-shadow:none!important\n}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] input[data-ny-app-radio]{margin-inline:8px 6px!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] label[data-ny-app-choice=linked]{display:inline-flex;align-items:center;min-height:32px}\nhtml[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-dialog{\n width:min(1680px,95vw)!important;max-width:calc(100vw - 32px)!important\n}\nhtml[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-body :is(.col-xs-6,.col-sm-6,.col-md-6,.col-lg-6){\n min-width:0;box-sizing:border-box\n}\n@media(max-width:1120px){\n html[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .modal-body :is(.col-xs-6,.col-sm-6,.col-md-6,.col-lg-6):has(.ui-jqgrid){\n  width:100%!important;max-width:100%!important;float:none!important\n }\n}\n/* Let controls determine row height, including Chosen, Select2 and Miuix. */\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"],[data-ny-extra-field]:not([data-ny-extra-shown])){\n display:grid!important;grid-template-columns:minmax(72px,5.5em) minmax(0,1fr);align-items:center!important;\n column-gap:13px;min-height:40px!important;height:auto!important;max-height:none!important;\n width:100%!important;min-width:0;box-sizing:border-box;margin:0 0 9px!important;padding:0!important;float:none!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line=row]::before,\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line=row]::after{content:none!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] :is([data-ny-query-label],[data-ny-query-field]){\n float:none!important;align-self:center!important;vertical-align:middle!important;\n width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box!important;\n margin:0!important;padding-block:0!important;padding-inline:0!important;height:auto!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-label]{\n grid-column:1;grid-row:1;text-align:right!important;line-height:1.45!important;font-weight:500!important;color:var(--ny-body)!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-label] label{margin:0!important;line-height:1.45!important;padding:0!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] [data-ny-query-field]{grid-column:2;grid-row:1}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-container,.select2-container,.ny-choice-host,.form-control,select){width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;vertical-align:middle!important}\nhtml[data-ny-shell][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-single,.select2-selection,.form-control){\n min-height:40px!important;line-height:38px!important;box-sizing:border-box!important;padding-block:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change][data-nymx=on] body :is([data-ny-result-heading],.ui-jqgrid-titlebar,.panel-heading:has(+.ui-jqgrid)){\n display:flow-root!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;\n height:auto!important;max-height:none!important;min-height:56px!important;line-height:1.45!important;\n padding:16px 20px!important;box-sizing:border-box!important;margin:0!important;overflow:visible!important;\n border-radius:20px 20px 0 0!important;background:var(--ny-surface)!important;color:var(--ny-text)!important;font-weight:600!important\n}\nhtml[data-ny-shell][data-ny-grade-change][data-nymx=on] body :is([data-ny-result-heading],.ui-jqgrid-titlebar) :is(.ui-jqgrid-title,.panel-title,h3,h4){\n float:none!important;display:inline-block!important;position:static!important;\n line-height:1.45!important;height:auto!important;padding:0!important;margin:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body :is([data-ny-after-heading],.ui-jqgrid-titlebar + .ui-jqgrid-hdiv){\n position:relative!important;top:auto!important;clear:both!important;margin-top:0!important;transform:none!important;border-radius:0!important\n}\nhtml[data-ny-shell][data-ny-grade-change] body .ui-jqgrid-view:has(.ui-jqgrid-titlebar){height:auto!important}\n}\n@media screen {\nhtml[data-ny-shell][data-nymx=on][data-ny-substitution] body [data-ny-radio-row] :is(button,.btn,input[type=button]){\n padding:9px 18px!important;min-width:70px!important;flex:0 0 auto;white-space:nowrap!important;margin:0!important\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] :is(.chosen-single,.select2-selection,input.form-control){\n padding-inline:13px!important;background-color:var(--ny-control)!important;border-radius:12px!important;\n width:100%!important;border:1px solid transparent!important;display:block;\n}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] .chosen-single>div{display:flex;align-items:center;justify-content:center}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line] .chosen-single>div>b{height:24px!important}\nhtml[data-ny-shell][data-nymx=on][data-ny-grade-change] body .ui-jqgrid-view:has(.ui-jqgrid-titlebar),\nhtml[data-ny-shell][data-nymx=on][data-ny-registration] body .ui-jqgrid-view{border-radius:20px 20px 0 0!important}\nhtml[data-ny-shell][data-nymx=on] body [data-ny-radio-set=labels] .radio-inline+.radio-inline{margin-inline-start:0!important}\n}\n';
     }
   });
 
@@ -34995,7 +35108,7 @@ html[data-nymx=on] .m-snackbar-host { z-index: 1250; }
   var school_default = '@media screen {\nhtml[data-nymx=on] [data-nyapps]{background:var(--ny-surface);border-radius:20px!important;box-shadow:none!important}\nhtml[data-nymx=on] [data-nyapps] :is(h2,h3,h4,h5,.title,.panel-title){font-weight:600;color:var(--ny-text)}\nhtml[data-nymx=on] [data-nyapps] li a{border-radius:16px!important}\nhtml[data-nymx=on] [data-nyapps] li a:is(:hover,:focus-visible){background-color:var(--ny-tint)!important;color:var(--ny-blue)!important;text-decoration:none}\nhtml[data-nymx=on] [data-nyapps] li a img{border-radius:30%}\nhtml[data-nymx=on] body:is(.body-container,.body_main,.body_main_content,.body-content,.body_box,.body_jw,.body-main,.body_container),\nhtml[data-nymx=on][data-nyhome] body {background:var(--ny-bg)!important;color:var(--ny-text)}\nhtml[data-nymx=on] :is(body,.btn,.form-control,.ui-jqgrid,.ui-widget,.modal-content,.navbar,.panel,.dropdown-menu,.form-group,.table){\n font-family:"MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif!important\n}\nhtml[data-nymx=on] :is(.panel,.modal-content,.ui-dialog,.popover,.bootstrap-dialog .modal-content,.sl_mod,.searchbox,.tab-content.panel-body){\n background-color:var(--ny-surface);border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none!important\n}\nhtml[data-nymx=on] :is(.panel-default,.panel-info,.panel-primary)>.panel-heading,\nhtml[data-nymx=on] :is(.modal-header,.ui-dialog-titlebar,.sl_mod .sl_title){\n background:var(--ny-surface)!important;border-color:var(--ny-line)!important;color:var(--ny-text)!important;border-radius:18px 18px 0 0!important\n}\nhtml[data-nymx=on] :is(.panel-title,.modal-title,.panel-heading h3,.ui-dialog-title){font-weight:600;color:var(--ny-text)!important}\nhtml[data-nymx=on] :is(.panel-footer,.modal-footer){border-radius:0 0 18px 18px;background:var(--ny-surface);border-color:var(--ny-line)}\nhtml[data-nymx=on] :is(.navbar-default,.navbar_index,.navbar-nav,.navbar-header,.navbar-collapse,.navbar-static-top,.top2){\n border-color:transparent!important;box-shadow:none!important\n}\nhtml[data-nymx=on][data-nyhome] body>.navbar.navbar-default:first-of-type{\n background:linear-gradient(108deg,#165ded,#3482ff 62%,#55a1ff)!important;color:#fff!important\n}\nhtml[data-nymx=on][data-nyhome] body>.navbar.navbar-default:first-of-type :is(.navbar-brand,.navbar-brand span,.navbar-brand a){color:white!important;font-weight:600}\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li:is(.dropdown,:has(.dropdown-menu))>a{\n color:var(--ny-text)!important;background:var(--ny-surface)!important;font-weight:500;border-radius:14px!important\n}\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li:is(.open,:hover)>a.dropdown-toggle,\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li.dropdown>a:focus{\n color:var(--ny-blue)!important;background:var(--ny-tint)!important\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav,.btn-group) .dropdown-menu{\n background:var(--ny-surface)!important;padding:7px;border:1px solid var(--ny-line)!important;border-radius:16px!important;box-shadow:0 10px 40px #0000002e!important\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.disabled,.active)>a{\n border-radius:11px;color:var(--ny-text);padding:9px 14px;background-color:transparent\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.disabled)>a:is(:hover,:focus){\n background:var(--ny-tint)!important;color:var(--ny-blue)!important\n}\nhtml[data-nymx=on][data-nyhome] :is(.index_grxx,.index_wdyy,.index_rctx,.index_xl,.index_gg,.index_kbcx,.index_news,.index_card,.index-box,.index_box,.index_panel,.index-panel,.content-box,.con-box,.index_zx,.index_xx,.index_kb,.index_tzgg,.index_ks,.index_xxts,.index_wdyy ul li a:hover,.index_wdyy .title,.index_content .panel){\n border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none\n}\nhtml[data-nymx=on][data-nyhome] :is(.index_wdyy,.index_grxx,.index-box,.index_box,.index_card,.index_panel,.index-panel,.index_content,.panel) a:hover{color:var(--ny-blue)}\nhtml[data-nymx=on][data-nyhome] :is(.footer,.footer_jw,.footer_index){background:var(--ny-rail)!important;color:var(--ny-sub)!important}\nhtml[data-nymx=on][data-nyhome] :is(.footer,.footer_jw,.footer_index) :is(p,a,span){color:var(--ny-sub)!important}\nhtml[data-nymx=on] :is(.btn,.ui-button,.pagination>li>a,.pagination>li>span){border-radius:11px!important;box-shadow:none!important;text-shadow:none!important}\nhtml[data-nymx=on] :is(.btn-primary,.pagination>.active>a,.pagination>.active>span){\n background:var(--ny-primary)!important;color:white!important;border-color:var(--ny-primary)!important\n}\nhtml[data-nymx=on] .btn-primary:not(:disabled):hover{filter:brightness(.95)}\nhtml[data-nymx=on] .btn-default:not(.active,.disabled,:disabled){\n color:var(--ny-body)!important;border-color:var(--ny-line)!important;background:var(--ny-control)!important\n}\nhtml[data-nymx=on] .btn-default:not(.disabled,:disabled):hover{color:var(--ny-blue)!important;background:var(--ny-tint)!important}\nhtml[data-nymx=on] :is(.form-control,.chosen-container-single .chosen-single,.select2-selection,.input-group-addon,.chosen-container-multi .chosen-choices){\n border-radius:10px!important;box-shadow:none!important\n}\nhtml[data-nymx=on] :is(.form-control,.select2-selection,.chosen-single):not(:disabled,[readonly],.error,.is-invalid,.has-error *){\n border-color:var(--ny-line);background-color:var(--ny-subtle)\n}\nhtml[data-nymx=on] .form-control:not(.has-error *):focus{border-color:var(--ny-primary);box-shadow:inset 0 0 0 1px var(--ny-primary)!important}\nhtml[data-nymx=on] input:is([type=checkbox],[type=radio]){accent-color:var(--ny-blue)}\nhtml[data-nymx=on] :is(.ui-jqgrid,.ui-jqgrid .ui-jqgrid-pager,.ui-jqgrid .ui-jqgrid-hdiv,.table-bordered,.table-bordered>tbody>tr>td,.table-bordered>thead>tr>th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid tr.jqgrow td){border-color:var(--ny-line)!important}\nhtml[data-nymx=on] :is(.table,.ui-jqgrid-htable)>thead>tr>th:not([style*="background"],.danger,.warning,.success),\nhtml[data-nymx=on] :is(.ui-jqgrid .ui-jqgrid-hdiv,.ui-jqgrid .ui-jqgrid-pager){\n background:var(--ny-header)!important;color:var(--ny-body)!important;font-weight:500\n}\nhtml[data-nymx=on] :is(.ui-jqgrid tr.ui-state-highlight,.ui-jqgrid tr.ui-state-hover){background:var(--ny-tint)!important;color:var(--ny-blue)!important}\nhtml[data-nymx=on] :is(#table1,#kbtable,.timetable,.kbtable) .kbcontent{border-radius:10px;line-height:1.55}\nhtml[data-nymx=on] .nav-tabs>li>a{border-radius:11px 11px 0 0}\nhtml[data-nymx=on] .nav-tabs>li.active>a{color:var(--ny-blue);font-weight:600}\n}\n';
 
   // src/pages.css
-  var pages_default = '@media print {#njupt-miuix{display:none!important}}\n@media screen{\nhtml[data-nymx=on][data-nyhome=desk],html[data-nymx=on][data-nyhome=desk] body{height:auto!important;min-height:100%;overflow:auto!important;margin:0!important;padding:0!important;background:var(--ny-bg)!important}\nhtml[data-nymx=on][data-nyhome=desk] body>:not(#njupt-miuix,.modal,.modal-backdrop,.bootstrap-dialog,.ui-dialog,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.alert,.toast,[role=dialog],[role=alert],dialog,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[data-ny-live],.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host){display:none!important}\nhtml[data-nymx=on][data-nyhome=desk] body.modal-open{overflow:hidden!important}\nhtml[data-nymx=on][data-nybiz] body{background:var(--ny-bg)!important;color:var(--ny-text)}\nhtml[data-nymx=on][data-nytop] body{padding:0 clamp(12px,3.2vw,64px) 34px!important;margin:0!important;height:auto!important;overflow:auto!important;min-height:100vh}\nhtml[data-nymx=on][data-nytop] body.modal-open{overflow:hidden!important}\nhtml[data-nymx=on][data-nybiz] body>:is(.container,.container-fluid,.body_main,.main-content,.body_main_content,form:not(.modal)){max-width:none;margin-inline:0}\nhtml[data-nymx=on][data-nybiz] :is(.searchbox,.searchBox,.sl_mod,.query,.form-horizontal,.tab-content,.table-responsive,.ui-jqgrid,.panel,.toolbox,.bootbox-body,.formbox,.panel-body,.well,.table:not(.ui-jqgrid-btable)){background-color:var(--ny-surface);border-color:var(--ny-line);border-radius:17px;box-shadow:none}\nhtml[data-nymx=on][data-nybiz] :is(.searchbox,.searchBox,.sl_mod,.query,.well,form.form-horizontal:not(.modal *,.ui-jqgrid *)){padding:16px 20px;margin-bottom:16px}\nhtml[data-nymx=on][data-nybiz] :is(.form-group,.form-inline) :is(select,input:not([type=checkbox],[type=radio],[type=submit],[type=button]),textarea):not(.has-error *,.error,[readonly],[disabled]){background-color:var(--ny-control);border-radius:11px;border:1px solid var(--ny-line);color:var(--ny-text)}\nhtml[data-nymx=on][data-nybiz] :is(.form-control,.btn,.input-group-addon,.chosen-single){font-size:14px}\nhtml[data-nymx=on][data-nybiz] .control-label{font-weight:500;color:var(--ny-body)}\nhtml[data-nymx=on][data-nybiz] .btn-primary{font-weight:500}\nhtml[data-nymx=on][data-nybiz] .nav-tabs{border:0;margin:10px 0;background:var(--ny-control);padding:4px;border-radius:15px}\nhtml[data-nymx=on][data-nybiz] .nav-tabs>li>a{border:0!important;border-radius:12px!important;color:var(--ny-body)}\nhtml[data-nymx=on][data-nybiz] .nav-tabs>li.active>a{background:var(--ny-surface)!important;color:var(--ny-blue)!important}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid .ui-jqgrid-hdiv{border-radius:15px 15px 0 0}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid .ui-jqgrid-pager{border-radius:0 0 15px 15px}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid-btable tr.jqgrow:not(.ui-state-highlight,.ui-state-hover):nth-child(even){background-color:var(--ny-subtle)}\nhtml[data-nymx=on][data-nybiz] :is(.ui-jqgrid tr.jqgrow,.table>tbody>tr)>td{font-size:14px}\nhtml[data-nymx=on][data-nybiz=week] :is(.timetable1,.timetable,#kbtable,.kbtable){border-collapse:separate;border-spacing:3px;background:transparent;border:0!important}\nhtml[data-nymx=on][data-nybiz=week] :is(.timetable1,.timetable,#kbtable,.kbtable) :is(td,th){border:0!important;background-color:var(--ny-surface);border-radius:12px;vertical-align:middle;padding:7px}\nhtml[data-nymx=on][data-nybiz=week] :is(.kbcontent,.kbcontent1){padding:10px;background:var(--ny-tint);color:var(--ny-body);line-height:1.65;border-radius:12px;text-align:left}\nhtml[data-nymx=on][data-nybiz=week] td:nth-child(3n) .kbcontent{background:var(--ny-success-bg);color:var(--ny-success)}\nhtml[data-nymx=on][data-nybiz=week] td:nth-child(3n+1) .kbcontent{background:var(--ny-purple-bg);color:var(--ny-purple)}\nhtml[data-nymx=on][data-nybiz=week] [data-ny-day]{box-shadow:inset 0 0 0 2px var(--ny-primary)}\nhtml[data-nymx=on][data-nybiz=evaluate] :is(.question,.pjzb,.pj-item,.pjzb-item,.panel){background:var(--ny-surface);border-radius:16px;box-shadow:none;margin-bottom:12px}\nhtml[data-nymx=on][data-nybiz=evaluate] label:has(input[type=radio]){padding:9px 13px 9px 26px;border-radius:13px;background:var(--ny-control);cursor:pointer;margin:4px}\nhtml[data-nymx=on][data-nybiz=evaluate] label:has(input:checked){background:var(--ny-tint);color:var(--ny-blue)}\nhtml[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group{padding-block:5px}\nhtml[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group:focus-within{background:var(--ny-hover);border-radius:12px}\nhtml[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.course-item,.list-group-item,.outer_xkxx,.tjxk_list,.panel-heading,.xk-list,.kcmc){border-radius:15px;border-color:var(--ny-line)}\nhtml[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.list-group-item,.course-item,.table tr,.jqgrow):hover{box-shadow:inset 4px 0 0 var(--ny-primary)}\nhtml[data-nymx=on] [data-ny-replaced]{display:none!important}\nhtml[data-nymx=on][data-nybiz] :is([data-ny-hit],[data-ny-hit]>td){background:var(--ny-warning-bg)!important}\nhtml[data-nymx=on][data-nybiz] .ny-jump{outline:3px solid var(--ny-primary)!important;outline-offset:-3px}\n@media(max-width:700px){html[data-nymx=on][data-nybiz] :is(.sl_mod,.searchbox,.query,form.form-horizontal){padding:10px!important}html[data-nymx=on][data-nybiz] .form-group{margin-inline:0}html[data-nymx=on][data-nybiz=week] .kbcontent{min-width:105px}}\n}\n@media screen {\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid:has([data-ny-replaced]){height:auto!important}\nhtml[data-nymx=on][data-nybiz] :is(.ui-jqgrid tr.jqgrow,.table>tbody>tr)>td[style*="height: 0"]{font-size:0}\nhtml[data-nymx=on][data-nyhome=desk] body>.modal-backdrop{z-index:1040}\n}\n@media screen {\nhtml[data-nymx=on][data-nybiz=course] .right_table_head{background:var(--ny-tint)!important;color:var(--ny-body);border-radius:14px 14px 0 0;border-color:var(--ny-line)!important}\nhtml[data-nymx=on][data-nybiz=course] .right_table_head :is(th,td){background-color:transparent!important;border-color:var(--ny-line)!important;color:var(--ny-body)!important;font-weight:550}\nhtml[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_table,.right_table_head+div){border-color:var(--ny-line)!important;background:var(--ny-surface);border-radius:0 0 14px 14px}\nhtml[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_table,.right_table_head+div) tr:hover{background-color:var(--ny-hover)}\n}\n@media screen{\nhtml[data-nymx=on] #njupt-miuix{display:block!important;visibility:visible!important;width:100%;height:auto;float:none;position:relative}\nhtml[data-nymx=on][data-nyhome=desk] body>div:has(.modal.in,.modal.show,.ui-dialog,[role=dialog][aria-modal=true]){display:block!important}\nhtml[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room],[data-nybiz=query]) :is(.table-striped,.table-bordered,.table-hover) tr:hover>td{box-shadow:inset 0 -2px var(--ny-tint)}\nhtml[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room]) :is(.panel-group,.treeview,.ztree){border-radius:17px;padding:14px;background:var(--ny-surface)}\n}\n@media screen {\nhtml[data-nymx=on][data-nyhome=desk],html[data-nymx=on][data-nyhome=desk] body{height:100%!important;overflow:hidden!important;min-width:0!important}\nhtml[data-nymx=on][data-nyhome=desk] #njupt-miuix{position:fixed!important;inset:0!important;z-index:5!important;overflow:hidden!important}\nhtml[data-nymx=on][data-nyhome=desk] body>div:has(iframe.tab_iframe, .tab-pane.active iframe){display:block!important;position:fixed!important;inset:0!important;z-index:30!important;background:var(--ny-bg)!important}\nhtml[data-nymx=on][data-nyhome=desk] body>iframe.tab_iframe{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:30!important}\n}\n@media screen {\nhtml[data-nybiz=week][data-nymx=on]:not(.modal-open),html[data-nybiz=week][data-nymx=on] body:not(.modal-open){\n height:auto!important;max-height:none!important;overscroll-behavior-y:auto!important;overflow-y:visible!important\n}\nhtml[data-nybiz=week][data-nymx=on] :is(.table-responsive,.tab-pane,.tab-content,.panel,.panel-body,.container-fluid,.ny-table-frame,.sl_mod:not(.modal),.body_main,.main-content):has(.ny-output:not([hidden])){\n height:auto!important;max-height:none!important;overflow-y:visible!important;overscroll-behavior-y:auto!important\n}\n}\n@media screen{html[data-nybiz=week] body [data-ny-print-old]{display:none!important}}\n@media screen{\nhtml[data-nybiz=week] body [data-ny-mode-switch]{display:none!important}\nhtml[data-nybiz=week] body .btn-group:has(>[data-ny-mode-switch]):not(:has(>:not([data-ny-mode-switch]))){display:none!important}\n}\n/* The personal profile uses a fixed 600px PDF frame. Leave the viewer,\n   zoom, print and download actions intact and give it a viewport of its own. */\n@media screen{\n html[data-ny-shell][data-nymx=on] body #content_xsxxgl_pyfaxx,\n html[data-ny-shell][data-nymx=on] body .tab-content:has(>#content_xsxxgl_pyfaxx.active){\n   height:auto!important;max-height:none!important;min-width:0!important;overflow:visible!important\n }\n html[data-ny-shell][data-nymx=on] body :is(#pyfaFrame,#content_xsxxgl_pyfaxx>iframe,#content_xsxxgl_pyfaxx>embed,#content_xsxxgl_pyfaxx>object){\n   display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;\n   height:calc(100vh - 48px)!important;height:calc(100dvh - 48px - env(safe-area-inset-bottom, 0px))!important;\n   max-height:none!important;box-sizing:border-box!important;border:0!important;border-radius:15px\n }\n}\n@media screen {\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #fzymnrxx{height:auto!important;min-height:0!important;max-width:100%!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body .sccon[data-ny-replaced]{display:none!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #dx-block:has(#zs){position:relative;z-index:4;margin:0 0 12px!important;padding:10px 16px!important;background:var(--ny-surface)!important;border-radius:18px!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zcview #zsli{align-items:center;gap:12px;box-sizing:border-box;max-width:100%}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli :is(.zs,.chosen-container){min-width:0!important;max-width:100%!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli .chosen-drop{border:0!important;border-radius:16px!important;overflow:hidden;padding:6px;box-shadow:0 10px 40px #0000002e}\n html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li{line-height:1.5;padding:7px 12px;border-radius:10px}\n html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li.highlighted{background:var(--ny-tint);color:var(--ny-blue)}\n}\n';
+  var pages_default = '@media print {#njupt-miuix{display:none!important}}\n@media screen{\nhtml[data-nymx=on][data-nyhome=desk],html[data-nymx=on][data-nyhome=desk] body{height:auto!important;min-height:100%;overflow:auto!important;margin:0!important;padding:0!important;background:var(--ny-bg)!important}\nhtml[data-nymx=on][data-nyhome=desk] body>:not(#njupt-miuix,.modal,.modal-backdrop,.bootstrap-dialog,.ui-dialog,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.alert,.toast,[role=dialog],[role=alert],dialog,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[data-ny-live],.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host){display:none!important}\nhtml[data-nymx=on][data-nyhome=desk] body.modal-open{overflow:hidden!important}\nhtml[data-nymx=on][data-nybiz] body{background:var(--ny-bg)!important;color:var(--ny-text)}\nhtml[data-nymx=on][data-nytop] body{padding:0 clamp(12px,3.2vw,64px) 34px!important;margin:0!important;height:auto!important;overflow:auto!important;min-height:100vh}\nhtml[data-nymx=on][data-nytop] body.modal-open{overflow:hidden!important}\nhtml[data-nymx=on][data-nybiz] body>:is(.container,.container-fluid,.body_main,.main-content,.body_main_content,form:not(.modal)){max-width:none;margin-inline:0}\nhtml[data-nymx=on][data-nybiz] :is(.searchbox,.searchBox,.sl_mod,.query,.form-horizontal,.tab-content,.table-responsive,.ui-jqgrid,.panel,.toolbox,.bootbox-body,.formbox,.panel-body,.well,.table:not(.ui-jqgrid-btable)){background-color:var(--ny-surface);border-color:var(--ny-line);border-radius:17px;box-shadow:none}\nhtml[data-nymx=on][data-nybiz] :is(.searchbox,.searchBox,.sl_mod,.query,.well,form.form-horizontal:not(.modal *,.ui-jqgrid *)){padding:16px 20px;margin-bottom:16px}\nhtml[data-nymx=on][data-nybiz] :is(.form-group,.form-inline) :is(select,input:not([type=checkbox],[type=radio],[type=submit],[type=button]),textarea):not(.has-error *,.error,[readonly],[disabled]){background-color:var(--ny-control);border-radius:11px;border:1px solid var(--ny-line);color:var(--ny-text)}\nhtml[data-nymx=on][data-nybiz] :is(.form-control,.btn,.input-group-addon,.chosen-single){font-size:14px}\nhtml[data-nymx=on][data-nybiz] .control-label{font-weight:500;color:var(--ny-body)}\nhtml[data-nymx=on][data-nybiz] .btn-primary{font-weight:500}\nhtml[data-nymx=on][data-nybiz] .nav-tabs{border:0;margin:10px 0;background:var(--ny-control);padding:4px;border-radius:15px}\nhtml[data-nymx=on][data-nybiz] .nav-tabs>li>a{border:0!important;border-radius:12px!important;color:var(--ny-body)}\nhtml[data-nymx=on][data-nybiz] .nav-tabs>li.active>a{background:var(--ny-surface)!important;color:var(--ny-blue)!important}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid .ui-jqgrid-hdiv{border-radius:15px 15px 0 0}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid .ui-jqgrid-pager{border-radius:0 0 15px 15px}\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid-btable tr.jqgrow:not(.ui-state-highlight,.ui-state-hover):nth-child(even){background-color:var(--ny-subtle)}\nhtml[data-nymx=on][data-nybiz] :is(.ui-jqgrid tr.jqgrow,.table>tbody>tr)>td{font-size:14px}\nhtml[data-nymx=on][data-nybiz=week] :is(.timetable1,.timetable,#kbtable,.kbtable){border-collapse:separate;border-spacing:3px;background:transparent;border:0!important}\nhtml[data-nymx=on][data-nybiz=week] :is(.timetable1,.timetable,#kbtable,.kbtable) :is(td,th){border:0!important;background-color:var(--ny-surface);border-radius:12px;vertical-align:middle;padding:7px}\nhtml[data-nymx=on][data-nybiz=week] :is(.kbcontent,.kbcontent1){padding:10px;background:var(--ny-tint);color:var(--ny-body);line-height:1.65;border-radius:12px;text-align:left}\nhtml[data-nymx=on][data-nybiz=week] td:nth-child(3n) .kbcontent{background:var(--ny-success-bg);color:var(--ny-success)}\nhtml[data-nymx=on][data-nybiz=week] td:nth-child(3n+1) .kbcontent{background:var(--ny-purple-bg);color:var(--ny-purple)}\nhtml[data-nymx=on][data-nybiz=week] [data-ny-day]{box-shadow:inset 0 0 0 2px var(--ny-primary)}\nhtml[data-nymx=on][data-nybiz=evaluate] :is(.question,.pjzb,.pj-item,.pjzb-item,.panel){background:var(--ny-surface);border-radius:16px;box-shadow:none;margin-bottom:12px}\nhtml[data-nymx=on][data-nybiz=evaluate] label:has(input[type=radio]){padding:9px 13px 9px 26px;border-radius:13px;background:var(--ny-control);cursor:pointer;margin:4px}\nhtml[data-nymx=on][data-nybiz=evaluate] label:has(input:checked){background:var(--ny-tint);color:var(--ny-blue)}\nhtml[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group{padding-block:5px}\nhtml[data-nymx=on]:is([data-nybiz=profile],[data-nybiz=request]) .form-group:focus-within{background:var(--ny-hover);border-radius:12px}\nhtml[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.course-item,.list-group-item,.outer_xkxx,.tjxk_list,.panel-heading,.xk-list,.kcmc){border-radius:15px;border-color:var(--ny-line)}\nhtml[data-nymx=on]:is([data-nybiz=course],[data-nybiz=books],[data-nybiz=request]) :is(.list-group-item,.course-item,.table tr,.jqgrow):hover{box-shadow:inset 4px 0 0 var(--ny-primary)}\nhtml[data-nymx=on] [data-ny-replaced]{display:none!important}\nhtml[data-nymx=on][data-nybiz] :is([data-ny-hit],[data-ny-hit]>td){background:var(--ny-warning-bg)!important}\nhtml[data-nymx=on][data-nybiz] .ny-jump{outline:3px solid var(--ny-primary)!important;outline-offset:-3px}\n@media(max-width:700px){html[data-nymx=on][data-nybiz] :is(.sl_mod,.searchbox,.query,form.form-horizontal){padding:10px!important}html[data-nymx=on][data-nybiz] .form-group{margin-inline:0}html[data-nymx=on][data-nybiz=week] .kbcontent{min-width:105px}}\n}\n@media screen {\nhtml[data-nymx=on][data-nybiz] .ui-jqgrid:has([data-ny-replaced]){height:auto!important}\nhtml[data-nymx=on][data-nybiz] :is(.ui-jqgrid tr.jqgrow,.table>tbody>tr)>td[style*="height: 0"]{font-size:0}\nhtml[data-nymx=on][data-nyhome=desk] body>.modal-backdrop{z-index:1040}\n}\n@media screen {\nhtml[data-nymx=on][data-nybiz=course] .right_table_head{background:var(--ny-tint)!important;color:var(--ny-body);border-radius:14px 14px 0 0;border-color:var(--ny-line)!important}\nhtml[data-nymx=on][data-nybiz=course] .right_table_head :is(th,td){background-color:transparent!important;border-color:var(--ny-line)!important;color:var(--ny-body)!important;font-weight:550}\nhtml[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_table,.right_table_head+div){border-color:var(--ny-line)!important;background:var(--ny-surface);border-radius:0 0 14px 14px}\nhtml[data-nymx=on][data-nybiz=course] :is(.right_table_body,.right_table,.left_table,.right_table_head+div) tr:hover{background-color:var(--ny-hover)}\n}\n@media screen{\nhtml[data-nymx=on] #njupt-miuix{display:block!important;visibility:visible!important;width:100%;height:auto;float:none;position:relative}\nhtml[data-nymx=on][data-nyhome=desk] body>div:not(.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host):has(.modal.in,.modal.show,.ui-dialog,[role=dialog][aria-modal=true]){display:block!important}\nhtml[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room],[data-nybiz=query]) :is(.table-striped,.table-bordered,.table-hover) tr:hover>td{box-shadow:inset 0 -2px var(--ny-tint)}\nhtml[data-nymx=on]:is([data-nybiz=plan],[data-nybiz=room]) :is(.panel-group,.treeview,.ztree){border-radius:17px;padding:14px;background:var(--ny-surface)}\n}\n@media screen {\nhtml[data-nymx=on][data-nyhome=desk],html[data-nymx=on][data-nyhome=desk] body{height:100%!important;overflow:hidden!important;min-width:0!important}\nhtml[data-nymx=on][data-nyhome=desk] #njupt-miuix{position:fixed!important;inset:0!important;z-index:5!important;overflow:hidden!important}\nhtml[data-nymx=on][data-nyhome=desk] body>div:has(iframe.tab_iframe, .tab-pane.active iframe){display:block!important;position:fixed!important;inset:0!important;z-index:30!important;background:var(--ny-bg)!important}\nhtml[data-nymx=on][data-nyhome=desk] body>iframe.tab_iframe{display:block!important;position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:30!important}\n}\n@media screen {\nhtml[data-nybiz=week][data-nymx=on]:not(.modal-open),html[data-nybiz=week][data-nymx=on] body:not(.modal-open){\n height:auto!important;max-height:none!important;overscroll-behavior-y:auto!important;overflow-y:visible!important\n}\nhtml[data-nybiz=week][data-nymx=on] :is(.table-responsive,.tab-pane,.tab-content,.panel,.panel-body,.container-fluid,.ny-table-frame,.sl_mod:not(.modal),.body_main,.main-content):has(.ny-output:not([hidden])){\n height:auto!important;max-height:none!important;overflow-y:visible!important;overscroll-behavior-y:auto!important\n}\n}\n@media screen{html[data-nybiz=week] body [data-ny-print-old]{display:none!important}}\n@media screen{\nhtml[data-nybiz=week] body [data-ny-mode-switch]{display:none!important}\nhtml[data-nybiz=week] body .btn-group:has(>[data-ny-mode-switch]):not(:has(>:not([data-ny-mode-switch]))){display:none!important}\n}\n/* The personal profile uses a fixed 600px PDF frame. Leave the viewer,\n   zoom, print and download actions intact and give it a viewport of its own. */\n@media screen{\n html[data-ny-shell][data-nymx=on] body #content_xsxxgl_pyfaxx,\n html[data-ny-shell][data-nymx=on] body .tab-content:has(>#content_xsxxgl_pyfaxx.active){\n   height:auto!important;max-height:none!important;min-width:0!important;overflow:visible!important\n }\n html[data-ny-shell][data-nymx=on] body :is(#pyfaFrame,#content_xsxxgl_pyfaxx>iframe,#content_xsxxgl_pyfaxx>embed,#content_xsxxgl_pyfaxx>object){\n   display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;\n   height:calc(100vh - 48px)!important;height:calc(100dvh - 48px - env(safe-area-inset-bottom, 0px))!important;\n   max-height:none!important;box-sizing:border-box!important;border:0!important;border-radius:15px\n }\n}\n@media screen {\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #fzymnrxx{height:auto!important;min-height:0!important;max-width:100%!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body .sccon[data-ny-replaced]{display:none!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #dx-block:has(#zs){position:relative;z-index:4;margin:0 0 12px!important;padding:10px 16px!important;background:var(--ny-surface)!important;border-radius:18px!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zcview #zsli{align-items:center;gap:12px;box-sizing:border-box;max-width:100%}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli :is(.zs,.chosen-container){min-width:0!important;max-width:100%!important}\n html[data-ny-shell][data-nymx=on][data-nybiz=week] body #zsli .chosen-drop{border:0!important;border-radius:16px!important;overflow:hidden;padding:6px;box-shadow:0 10px 40px #0000002e}\n html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li{line-height:1.5;padding:7px 12px;border-radius:10px}\n html[data-ny-shell][data-nybiz=week] body #zsli .chosen-results li.highlighted{background:var(--ny-tint);color:var(--ny-blue)}\n}\n';
 
   // src/main.js
   init_menu();
@@ -35040,7 +35153,7 @@ html[data-nymx=on] .m-snackbar-host { z-index: 1250; }
   }
   __name(mountSpecial, "mountSpecial");
   function start() {
-    if (unrelatedVPN || !document.body || !/html/i.test(document.contentType)) return;
+    if (location.href === "about:blank" || unrelatedVPN || !document.body || !/html/i.test(document.contentType)) return;
     if (!topLevel && ["ny-week-source", "ny-gpa-source", "ny-menu-source"].includes(window.name)) return;
     const path = sitePath(location);
     if (schoolSite && (isLoginPath(path) || path === "/" && !!document.querySelector(".sl_log_rt form"))) return styleLogin();

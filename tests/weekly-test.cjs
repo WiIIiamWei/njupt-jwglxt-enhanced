@@ -1,4 +1,4 @@
-﻿const {chromium}=require(process.env.PW_PATH||'playwright')
+const {chromium}=require(process.env.PW_PATH||'playwright')
 const assert=require('node:assert/strict'),fs=require('node:fs')
 const src=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const domain='http://jwglxt.njupt.edu.cn'

@@ -110,6 +110,7 @@ const sample='<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="v
  assert(await p.getByText('开学日必须是星期一。').isVisible())
  assert(await p.getByText('保存开学日').isDisabled())
  await startField.fill(mondayOffset(-49))
+ await p.waitForTimeout(320)
  await p.screenshot({path:'semester.png'})
  await p.getByText('保存开学日').click()
  await agenda.getByText('第 8 教学周').waitFor()

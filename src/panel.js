@@ -4,10 +4,10 @@ import dashboardCSS from './dashboard.css'
 import {remember,resume,matches,useWorkspace,rail,groupIcon} from './workspace.js'
 import workspaceCSS from './workspace.css'
 import {createApp,h,ref,shallowRef} from 'vue'
-import {MiuixButton as Button,MiuixCard as Card,MiuixSearchBar as Search,MiuixDialog,MiuixSmallTitle,MiuixNavigationBar,MiuixBottomSheet} from 'miuix-vue'
+import {MiuixButton as Button,MiuixCard as Card,MiuixDialog,MiuixSmallTitle,MiuixNavigationBar,MiuixBottomSheet} from 'miuix-vue'
 import theme from 'miuix-vue/style.css'
 import overlays from './overlays.css'
-import {DialogBody} from './miuix-helpers.js'
+import {DialogBody,AccessibleSearchBar as Search} from './miuix-helpers.js'
 import css from './panel.css'
 
 const paths={
@@ -100,6 +100,21 @@ export function mount({root,read,save,scan,notice}){
     page.dataset.nyhome='desk'
     scrollHome()
   }
+  function mobileNavIndex(){
+    const inTab=!!workspace.current.value&&!term.value.trim()
+    if(catOpen.value)return 3
+    if(inTab)return /个人课表|学生课表|我的课表/.test(workspace.title())?1:-1
+    return category.value==='全部功能'?0:category.value==='我的收藏'?2:3
+  }
+  function onMobileBarClick(e){
+    const btn=e.target.closest?.('.m-navigation-bar__item')
+    if(!btn)return
+    const idx=[...btn.parentElement.children].indexOf(btn)
+    if(idx>=0&&idx===mobileNavIndex()){
+      if(idx===3)catOpen.value=true
+      else if(idx===0||idx===2)scrollHome()
+    }
+  }
   function mobileGo(i){
     if(i===0){catOpen.value=false;choose('全部功能')}
     else if(i===1){
@@ -154,6 +169,7 @@ export function mount({root,read,save,scan,notice}){
       ]):null
     })
     const navItems=[{label:'全部'},{label:'课表'},{label:'收藏'},{label:'分类'}]
+    const activeNav=mobileNavIndex()
     return h('section',[
       rail({icon,rows,favorites,groups,active:inTab?'':title,onPick:choose,opened:workspace.list()}),
       h(MiuixDialog,{
@@ -162,7 +178,7 @@ export function mount({root,read,save,scan,notice}){
         summary:'学校菜单中还有以下入口未能加入工作台。',
         'onUpdate:modelValue':v=>{if(!v)missed.value=[]}
       },{
-        default:()=>h(DialogBody,{className:'menu-gap',dialogLabel:'脚本可能已过时'},()=>[
+        default:()=>h(DialogBody,{className:'menu-gap',dialogLabel:'脚本可能已过时',onDismiss:()=>{missed.value=[]}},()=>[
           h('ul',missed.value.map(x=>h('li',x))),
           h('div',{class:'actions'},[
             action('7 天内不再提醒',()=>{save('menuQuietUntil',Date.now()+7*86400000);missed.value=[]}),
@@ -175,7 +191,7 @@ export function mount({root,read,save,scan,notice}){
         title:'选择功能分类',
         'onUpdate:modelValue':v=>{if(!v)catOpen.value=false}
       },{
-        default:()=>h('div',{class:'nav-cats'},groups.map(g=>h('button',{type:'button',key:g,class:{active:category.value===g},onClick:()=>choose(g)},[
+        default:()=>h(DialogBody,{className:'nav-cats',dialogLabel:'选择功能分类',onDismiss:()=>{catOpen.value=false}},()=>groups.map(g=>h('button',{type:'button',key:g,class:{active:category.value===g},onClick:()=>choose(g)},[
           icon(groupIcon(g),20),h('span',g),h('small',String(rows.filter(r=>r.group===g).length))
         ])))
       }),
@@ -205,9 +221,9 @@ export function mount({root,read,save,scan,notice}){
             action('查看全部功能',()=>choose('全部功能'),'primary')
           ]):null,
         ]),
-        h('div',{class:'mobile-navbar'},[
+        h('div',{class:'mobile-navbar',onClick:onMobileBarClick},[
           h(MiuixNavigationBar,{
-            modelValue:mobileTab.value===3?-1:mobileTab.value,
+            modelValue:activeNav,
             items:navItems,
             'onUpdate:modelValue':mobileGo
           },{

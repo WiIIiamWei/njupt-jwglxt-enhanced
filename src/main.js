@@ -40,7 +40,7 @@ function mountSpecial(kind,page,style){
 }
 
 function start(){
-  if(unrelatedVPN||!document.body||!/html/i.test(document.contentType))return
+  if(location.href==='about:blank'||unrelatedVPN||!document.body||!/html/i.test(document.contentType))return
   if(!topLevel&&['ny-week-source','ny-gpa-source','ny-menu-source'].includes(window.name))return
   const path=sitePath(location)
   if(schoolSite&&(isLoginPath(path)||path==='/'&&!!document.querySelector('.sl_log_rt form')))return styleLogin()

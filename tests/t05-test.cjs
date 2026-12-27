@@ -10,25 +10,26 @@ async function runSuite(label,browserType,launchOptions){
  const newPage=async(html,path,{clock,viewport={width:1440,height:900}}={})=>{
   const p=await browser.newPage({viewport})
   p.setDefaultTimeout(4500)
-  p.on('pageerror',e=>errors.push(e.message))
+  p.on('pageerror',e=>errors.push(path+': '+(e.stack||e.message)))
   await p.route('**/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}))
-  if(clock)await p.clock.setFixedTime(new Date(clock))
+  if(clock)await p.clock.install({time:new Date(clock)})
   await p.addInitScript({content:gm+'\n'+src})
   await p.goto('https://fixture.invalid'+path)
   return p
  }
  const field=(id,label,control,extra='')=>'<div class="col-md-4" id="c'+id+'"><div class="form-group" id="g'+id+'"><label class="control-label">'+label+'</label>'+control+extra+'</div></div>'
  try{
-  // A. Multi-field query form collapse, chips and native event preservation
+  // A. Multi-field query form collapse, chips, action-group preservation and native event preservation
   const formFields=[
    field(1,'学年','<select class="form-control" id="s1" aria-label="学年"><option value="">全部</option><option value="2026">2026-2027</option></select>'),
-   field(2,'学期','<select class="form-control" id="s2" aria-label="学期"><option value="">全部</option><option value="2">第二学期</option></select>'),
+   field(2,'培养层次','<select class="form-control" id="s2" aria-label="培养层次"><option value="1">本科</option><option value="2">研究生</option></select>'),
    field(3,'课程号','<input class="form-control" id="f3" aria-label="课程号">'),
    field(4,'课程名称','<input class="form-control" id="f4" aria-label="课程名称">'),
    field(5,'教材名称','<input class="form-control" id="f5" aria-label="教材名称">'),
    field(6,'学院','<input class="form-control" id="f6" aria-label="学院">'),
    field(7,'专业','<input class="form-control" id="f7" aria-label="专业">'),
-   field(8,'ISBN','<input class="form-control" id="f8" aria-label="ISBN">')
+   field(8,'ISBN','<input class="form-control" id="f8" aria-label="ISBN">'),
+   '<div class="col-md-4" id="cBtn"><div class="form-group" id="gBtn"><button type="button" class="btn btn-primary" id="search_go">查询</button></div></div>'
   ].join('')
   const collapseHTML='<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教材预订</title><style>body{margin:0;font:14px system-ui}.form-group{margin:8px 0}.row{display:flex;flex-wrap:wrap}.col-md-4{width:33.333%;padding:0 8px;box-sizing:border-box}</style></head><body><form class="form-horizontal sl_all_form" id="searchForm"><div class="row">'+formFields+'</div></form><script>window.inputs=0;window.changes=0;document.getElementById("searchForm").addEventListener("input",()=>inputs++);document.getElementById("searchForm").addEventListener("change",()=>changes++)</script></body></html>'
   const p=await newPage(collapseHTML,'/jczy/jczy_cxJczyIndex.html')
@@ -38,10 +39,13 @@ async function runSuite(label,browserType,launchOptions){
   const toggle=bar.getByRole('button',{name:/展开更多筛选/})
   await toggle.waitFor()
   assert.match(await toggle.innerText(),/展开更多筛选 \(3\)/)
+  assert.match(await bar.evaluate(el=>el.shadowRoot.textContent),/未填写条件/)
+  assert.equal(await p.locator('#search_go').isVisible(),true)
   assert.equal(await p.locator('#g5').isVisible(),true)
   assert.equal(await p.locator('#g6').isVisible(),false)
   assert.equal(await p.locator('#c6').isVisible(),false)
   assert(await p.evaluate(()=>document.getElementById('f3').closest('#g3')!==null&&document.getElementById('f3').parentElement.id==='g3'))
+  await p.evaluate(()=>{document.getElementById('f6').outerHTML='<select class="form-control" id="s6" aria-label="学院"><option value="">全部</option><option value="cs">计算机学院</option></select>'})
   await p.locator('#f3').fill('CS001')
   await bar.getByText('CS001').waitFor()
   assert(await p.evaluate(()=>inputs>=1))
@@ -56,10 +60,12 @@ async function runSuite(label,browserType,launchOptions){
   await toggle.click()
   assert.equal(await p.locator('#g6').isVisible(),true)
   assert.equal(await p.locator('#g8').isVisible(),true)
+  await p.locator('#g6 .ny-choice-host').waitFor()
   await bar.getByRole('button',{name:'收起筛选'}).click()
   assert.equal(await p.locator('#g6').isVisible(),false)
+  assert.equal(await p.locator('#search_go').isVisible(),true)
   await p.close()
-  console.log(`PASS [${label}] T05 query collapse, condition chips and native form events`)
+  console.log(`PASS [${label}] T05 query collapse, condition chips, action button protection and Choice sync`)
 
   // B. Home dashboard live/upcoming class badges and back-to-today
   const mk=(name,weeks='1-16周')=>'<div class="kbcontent"><span class="title">'+name+'</span><br>'+weeks+'<br><font title="上课地点">教二 307</font><br><font title="授课教师">陈老师</font></div>'
@@ -87,18 +93,54 @@ async function runSuite(label,browserType,launchOptions){
   assert.equal(await h.locator('.week-course').filter({hasText:'正在上的课'}).count(),0)
   await h.locator('.week-total').getByRole('button',{name:'回到今天'}).click()
   await live.locator('.class-badge.tone-live').waitFor()
+  const searchInput=h.locator('.m-search-bar__input')
+  assert.equal(await searchInput.getAttribute('aria-label'),'搜索全部教务功能')
+  await searchInput.focus()
+  const cancelBtn=h.locator('.m-search-bar__cancel')
+  await cancelBtn.waitFor()
+  await searchInput.fill('课表')
+  await cancelBtn.click()
+  assert.equal(await searchInput.inputValue(),'')
+  await cancelBtn.waitFor({state:'detached'})
   await h.evaluate(()=>{window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:d})
   await h.evaluate(()=>document.querySelector('.navbar-nav').insertAdjacentHTML('beforeend','<li><span role="link" data-route="unknown">新业务入口</span></li>'))
   const dialog=h.getByRole('dialog',{name:'脚本可能已过时'})
   await dialog.waitFor()
+  await h.waitForTimeout(350)
+  const dbox=await dialog.boundingBox()
+  assert(Math.abs(dbox.x+dbox.width/2-720)<24&&dbox.y>100,`dialog must be centered, got ${JSON.stringify(dbox)}`)
   assert.equal(await h.locator('.m-dialog__content').count(),1)
   assert.match(await dialog.innerText(),/新业务入口/)
-  await h.getByRole('button',{name:'知道了',exact:true}).click()
+  await h.keyboard.press('Escape')
   await dialog.waitFor({state:'detached'})
   await h.emulateMedia({colorScheme:'dark'})
   assert.equal(await h.locator('.weekly .m-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(36, 36, 36)')
+  await h.emulateMedia({colorScheme:'light'})
+  await h.setViewportSize({width:390,height:844})
+  await h.evaluate(()=>document.querySelector('.navbar-nav').insertAdjacentHTML('beforeend','<li><a>信息维护</a><ul class="dropdown-menu"><li><a href="/xtgl/profile.html">个人信息维护</a></li></ul></li>'))
+  await h.locator('.link').filter({hasText:'个人信息维护'}).waitFor()
+  const navTabs=h.locator('.mobile-navbar .m-navigation-bar__item')
+  await navTabs.nth(3).click()
+  const catSheet=h.getByRole('dialog',{name:'选择功能分类'})
+  await catSheet.waitFor()
+  await h.waitForTimeout(350)
+  const catBtn=catSheet.locator('.nav-cats button').filter({hasText:'信息维护'})
+  const cbox=await catBtn.boundingBox()
+  assert(cbox.width>240&&cbox.y>300,`mobile category sheet button layout invalid: ${JSON.stringify(cbox)}`)
+  assert.equal(await catBtn.evaluate(n=>getComputedStyle(n).borderTopLeftRadius),'16px')
+  await catBtn.click()
+  await catSheet.waitFor({state:'detached'})
+  assert.equal(await navTabs.nth(3).getAttribute('aria-selected'),'true')
+  await navTabs.nth(3).click()
+  await catSheet.waitFor()
+  await h.keyboard.press('Escape')
+  await catSheet.waitFor({state:'detached'})
+  await h.locator('.link').filter({hasText:'个人信息维护'}).click()
+  await h.locator('.work-frame').waitFor()
+  await navTabs.nth(0).click()
+  assert.equal(await h.locator('main').isVisible(),true)
   await h.close()
-  console.log(`PASS [${label}] T05 dashboard live/upcoming badges, back-to-today, MiuixDialog and dark rendering`)
+  console.log(`PASS [${label}] T05 dashboard badges, centered MiuixDialog Escape, mobile NavigationBar + BottomSheet and dark rendering`)
 
   // C. Evaluation sticky progress card and optional auto-scroll switch
   const e=await newPage(evalFixture,'/xspjgl/xspj_cxXspjIndex.html')
@@ -156,13 +198,30 @@ async function runSuite(label,browserType,launchOptions){
   await w.getByRole('button',{name:'列表',exact:true}).click()
   await w.locator('.course-list').waitFor()
   await w.locator('.clock-options').click()
-  const sheet=w.locator('.m-bottom-sheet__sheet')
+  const sheet=w.getByRole('dialog',{name:'校区作息时间校正'})
   await sheet.waitFor()
   assert.match(await sheet.innerText(),/校区作息时间校正/)
-  await w.locator('.m-bottom-sheet__backdrop').click({position:{x:8,y:8}})
+  await w.keyboard.press('Escape')
   await sheet.waitFor({state:'detached'})
   await w.close()
-  console.log(`PASS [${label}] T04 tab row and bottom sheet smoke`)
+
+  // F. Workspace nyTab iframe supports query collapse and back-to-top FAB
+  const tabHostHTML='<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>容器</title></head><body style="margin:0"><iframe name="nyTab1" src="/jczy/tab.html" style="width:1200px;height:800px;border:0"></iframe></body></html>'
+  const tf=await browser.newPage({viewport:{width:1280,height:860}})
+  tf.setDefaultTimeout(4500)
+  tf.on('pageerror',e=>errors.push('nyTab1: '+(e.stack||e.message)))
+  await tf.route('**/*',r=>r.request().url().endsWith('/tab.html')?
+   r.fulfill({contentType:'text/html; charset=utf-8',body:collapseHTML}):
+   r.fulfill({contentType:'text/html; charset=utf-8',body:tabHostHTML}))
+  await tf.addInitScript({content:`if(window.name==='nyTab1'){${gm}\n${src}}`})
+  await tf.goto('https://fixture.invalid/host.html')
+  const frame=tf.frame({name:'nyTab1'})
+  await frame.locator('.ny-collapse-bar').waitFor()
+  await frame.locator('#ny-fab-host').waitFor({state:'attached'})
+  assert.equal(await frame.locator('#g6').isVisible(),false)
+  assert.equal(await frame.locator('#search_go').isVisible(),true)
+  await tf.close()
+  console.log(`PASS [${label}] T04/T05 tab row, bottom sheet Escape and nyTab workspace iframe`)
 
   assert.deepEqual(errors,[])
   console.log(`PASS [${label}] T05 UX enhancements`)

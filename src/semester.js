@@ -1,5 +1,6 @@
 import {h,ref} from 'vue'
 import {MiuixButton as Button,MiuixDialog} from 'miuix-vue'
+import {DialogBody} from './miuix-helpers.js'
 const day=86400000
 function parseMonday(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null
@@ -62,7 +63,7 @@ export function semesterStart(refresh){
       summary:'选择第一教学周的星期一，按北京时间计算。',
       'onUpdate:modelValue':v=>{if(!v){editing.value=false;error.value=''}}
     },{
-      default:()=>h('div',{class:'semester-dialog'},[
+      default:()=>h(DialogBody,{className:'semester-dialog',dialogLabel:'设置开学第一天',onDismiss:()=>{editing.value=false;error.value=''}},()=>[
         h('label',[
           h('b','本学期第一天'),
           h('input',{type:'date',value:draft.value,'aria-label':'本学期第一天',required:true,

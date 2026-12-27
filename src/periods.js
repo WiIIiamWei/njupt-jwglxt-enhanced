@@ -1,6 +1,7 @@
 import {Choice} from './choices.js'
 import {h,ref} from 'vue'
 import {MiuixBottomSheet,MiuixButton} from 'miuix-vue'
+import {DialogBody} from './miuix-helpers.js'
 
 // A page-supplied range always takes precedence over the editable example.
 const sample=[
@@ -85,7 +86,7 @@ export function scheduleEditor(){
       title:'校区作息时间校正',
       'onUpdate:modelValue':v=>{if(!v)editing.value=false}
     },{
-      default:()=>h('div',{class:'time-sheet'},[
+      default:()=>h(DialogBody,{className:'time-sheet',dialogLabel:'校区作息时间校正',onDismiss:()=>{editing.value=false}},()=>[
         h('p',{class:'time-sheet-tip'},'按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。'),
         h('div',{class:'time-sheet-list'},draft.value.map((t,i)=>h('div',{class:'time-row',key:i},[
           h('b','第 '+(i+1)+' 节'),

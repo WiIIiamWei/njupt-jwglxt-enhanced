@@ -285,7 +285,7 @@ export function installGridFit(){
   window.addEventListener('pointercancel',endDrag,true)
   const resize=new ResizeObserver(entries=>{for(const e of entries)schedule(e.target)})
   function discover(root){
-    if(root.nodeType!==1)return
+    if(!root||root.nodeType!==1)return
     const targets=root.matches(grids)?[root]:root.querySelectorAll(grids)
     for(const grid of targets){
       if(!observed.has(grid)){

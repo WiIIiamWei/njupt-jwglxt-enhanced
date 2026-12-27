@@ -1,4 +1,4 @@
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
 const {spawn}=require('node:child_process')
 const firefox=require('./firefox-bin.cjs')
 const samples={...require('./query-fixture.cjs'),evaluation:require('./evaluation-fixture.cjs').markup}
@@ -73,7 +73,7 @@ function test(){
 }
 const runner='<!doctype html><html><body style="margin:0">'+['profile','room','empty','klass','evaluation'].map(id=>'<iframe id="'+id+'" width="390" height="880" src="/'+id+'"></iframe>').join('')+'<script>('+test.toString()+')()</script></body></html>'
 let browser,profile
-function done(){clearTimeout(timer);server.closeAllConnections();server.close();browser?.kill();if(profile)try{fs.rmSync(profile,{recursive:true,force:true})}catch{}}
+function done(){clearTimeout(timer);server.closeAllConnections();server.close();browser?.kill()}
 const server=http.createServer((req,res)=>{
  if(req.url.startsWith('/result?')){
   const data=JSON.parse(new URL(req.url,'http://localhost').searchParams.get('data'))
@@ -92,7 +92,7 @@ const server=http.createServer((req,res)=>{
 })
 const timer=setTimeout(()=>{process.exitCode=1;console.error('Firefox timeout');done()},17000)
 server.listen(0,'127.0.0.1',()=>{
- profile=fs.mkdtempSync(path.resolve('fx-test-'))
+ profile=fs.mkdtempSync(path.join(os.tmpdir(),'fx-test-'))
  browser=spawn(firefox,['--headless','--width','900','--height','1450','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/'],{stdio:'inherit'})
- browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}})
+ browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:15,retryDelay:80})}catch{}})
 })
