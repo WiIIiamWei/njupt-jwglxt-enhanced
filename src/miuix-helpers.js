@@ -57,7 +57,7 @@ const fabCSS=`
 .ny-fab.shown{opacity:1;transform:none;pointer-events:auto}
 .ny-fab .m-fab{--m-fab-min-width:52px;--m-fab-min-height:52px;--m-fab-color:var(--ny-primary,var(--m-color-primary));color:#fff;box-shadow:0 10px 30px #00000033}
 .ny-fab .m-fab svg{display:block}
-@media(max-width:700px){.ny-fab{right:16px;bottom:var(--ny-fab-bottom,calc(84px + env(safe-area-inset-bottom,0px)))}}
+@media(max-width:740px){.ny-fab{right:16px;bottom:var(--ny-fab-bottom,calc(80px + env(safe-area-inset-bottom,0px)))}}
 @media print{.ny-fab{display:none}}
 `
 

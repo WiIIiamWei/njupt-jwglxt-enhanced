@@ -21,6 +21,12 @@ html[data-ny-shell] body :is(.panel-heading,.panel-title,.sl_title,.modal-header
 html[data-ny-shell] body :is(.panel-heading,.modal-header,.ui-dialog-titlebar,.ui-jqgrid-titlebar){padding:16px 21px!important}
 html[data-ny-shell] body :is(.panel-body,.modal-body,.well,.question,.course-item,.list-group-item,fieldset){padding:18px 21px!important}
 html[data-ny-shell] body [data-ny-block=actions]{background:none!important;border:0!important;padding-block:5px;white-space:normal}
+html[data-ny-shell][data-nymx=on] body :is(.btn-toolbar,.btn-group,#but_ancd,[data-ny-block=actions]):not([hidden],.hidden,.hide,[style*="display: none"],[style*="display:none"],.input-group-btn):not(:has(>[data-ny-mode-switch]):not(:has(>:not([data-ny-mode-switch])))){
+ display:inline-flex!important;flex-wrap:wrap;align-items:center;gap:8px!important;max-width:100%
+}
+html[data-ny-shell][data-nymx=on] body :is(.btn-toolbar,.btn-group,#but_ancd,[data-ny-block=actions])>:is(.btn,button,a,input[type=button],input[type=submit],input[type=reset]){
+ float:none!important;margin:0!important
+}
 html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn){
  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
  background:var(--ny-surface)!important;border:0!important;border-radius:18px!important;

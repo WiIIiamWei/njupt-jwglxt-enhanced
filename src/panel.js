@@ -225,6 +225,7 @@ export function mount({root,read,save,scan,notice}){
           h(MiuixNavigationBar,{
             modelValue:activeNav,
             items:navItems,
+            showDivider:false,
             'onUpdate:modelValue':mobileGo
           },{
             icon:({index})=>icon(['all','cal','star','list'][index],22)

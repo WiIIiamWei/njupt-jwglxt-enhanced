@@ -8,8 +8,8 @@
   .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}
 }
 .ny-search-wrap{display:contents}
-@media(max-width:700px){
-  html[data-nymx=on][data-nyhome=desk]{--m-snackbar-inset-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+@media(max-width:740px){
+  html[data-nymx=on][data-nyhome=desk]{--m-snackbar-inset-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:1040px){
   html[data-nymx=on]:is([data-nybiz=course],[data-ny-retake]){--ny-fab-bottom:84px}

@@ -18,6 +18,7 @@ function stylePager(pager){
   const center=pager.querySelector('[id$="_center"]')||pager.querySelector('.ui-pg-input')?.closest('table')
   if(center)center.dataset.nyPageCenter=''
   for(const node of pager.querySelectorAll('.ui-pg-button')){
+    if(node.querySelector('.ui-separator')){node.dataset.nyPagerSep='';continue}
     const match=node.id.match(/^(first|prev|next|last)(?:_|$)/i)||node.querySelector('span')?.className?.match(/(?:seek-|step-)(first|prev|next|last)(?:\s|$)/)
     if(!match)continue
     const action=match[1].toLowerCase()

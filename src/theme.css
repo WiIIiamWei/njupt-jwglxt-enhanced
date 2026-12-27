@@ -34,6 +34,15 @@ html:is([data-nymx=on],[data-ny-login]) {
   --ny-radius-dialog: 32px;
 }
 
+html[data-nymx=on] a,
+html[data-nymx=on] :is(table,td,th,.ui-jqgrid) :is(a,span,font,b,strong,small,label,.clj){
+  text-shadow: none!important;
+}
+html[data-nymx=on] :is(table,td,th,.ui-jqgrid) a:not(.btn),
+html[data-nymx=on] :is(table,td,th,.ui-jqgrid) .clj{
+  box-shadow: none!important;
+  filter: none!important;
+}
 html[data-nymx=on] :is(.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host) {
   font-family: "MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
 }

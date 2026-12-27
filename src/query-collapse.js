@@ -6,7 +6,7 @@ import {isPrimaryFrame} from './miuix-helpers.js'
 
 const globalCSS='html[data-nymx=on] body [data-ny-extra-field][data-ny-extra-field][data-ny-extra-field]:not([data-ny-extra-shown]){display:none!important}'
 const excludedRoot='.modal,.ui-dialog,.layui-layer,[role=dialog],dialog,.ny-preview-host,#njupt-miuix,.ny-filter-title,.ny-sheet-bar,.ny-sheet-mask,.ny-collapse-bar'
-const containerSelector='form,.searchbox,.searchBox,.form-horizontal,.form-inline,.query-form'
+const containerSelector='.query-panel .panel-body,form,.searchbox,.searchBox,.form-horizontal,.form-inline,.query-form'
 const wrapSelector='.col-md-4,.col-md-3,.col-md-6,.col-sm-4,.col-sm-6,.col-sm-3,.col-sm-8,.col-sm-9,.col-lg-4,.col-lg-3'
 const controlSelector='select,textarea,input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]),.chosen-container,.select2-container'
 const actionSelector='#search_go,#btn_search,.btn-query,[type=submit],[type=reset],.sl_aff_btn,.sl_bar_btn'

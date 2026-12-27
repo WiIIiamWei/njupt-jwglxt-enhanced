@@ -119,7 +119,29 @@ async function runSuite(label,browserType,launchOptions){
   await h.setViewportSize({width:390,height:844})
   await h.evaluate(()=>document.querySelector('.navbar-nav').insertAdjacentHTML('beforeend','<li><a>信息维护</a><ul class="dropdown-menu"><li><a href="/xtgl/profile.html">个人信息维护</a></li></ul></li>'))
   await h.locator('.link').filter({hasText:'个人信息维护'}).waitFor()
+  assert.equal(await h.locator('.shared-rail').isVisible(),false)
   const navTabs=h.locator('.mobile-navbar .m-navigation-bar__item')
+  const checkNavGeometry=async(vw,vh)=>{
+   const boxes=await navTabs.evaluateAll(list=>list.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}}))
+   assert.equal(boxes.length,4)
+   for(let i=0;i<boxes.length;i++){
+    assert(boxes[i].x>=-1&&boxes[i].right<=vw+1,`nav item ${i} off-screen at ${vw}x${vh}: ${JSON.stringify(boxes[i])}`)
+    assert(boxes[i].y>=vh-80&&boxes[i].bottom<=vh+1,`nav item ${i} not at bottom at ${vw}x${vh}: ${JSON.stringify(boxes[i])}`)
+    assert(boxes[i].w>=60&&boxes[i].h>=48,`nav item ${i} too small at ${vw}x${vh}: ${JSON.stringify(boxes[i])}`)
+    if(i>0)assert(boxes[i].x>=boxes[i-1].right-1,`nav item ${i} overlaps previous: ${JSON.stringify(boxes)}`)
+   }
+  }
+  await checkNavGeometry(390,844)
+  await h.setViewportSize({width:676,height:900})
+  assert.equal(await h.locator('.shared-rail').isVisible(),false)
+  await checkNavGeometry(676,900)
+  if(label==='chrome'){
+   await h.emulateMedia({colorScheme:'dark'})
+   await h.waitForTimeout(200)
+   await h.screenshot({path:'preview-home-portrait-dark.png',animations:'disabled'})
+   await h.emulateMedia({colorScheme:'light'})
+  }
+  await h.setViewportSize({width:390,height:844})
   await navTabs.nth(3).click()
   const catSheet=h.getByRole('dialog',{name:'选择功能分类'})
   await catSheet.waitFor()
@@ -221,7 +243,60 @@ async function runSuite(label,browserType,launchOptions){
   assert.equal(await frame.locator('#g6').isVisible(),false)
   assert.equal(await frame.locator('#search_go').isVisible(),true)
   await tf.close()
-  console.log(`PASS [${label}] T04/T05 tab row, bottom sheet Escape and nyTab workspace iframe`)
+
+  // G. Real-site UI polish regressions (pager spacing/separators, project card gap, table link shadows, toolbar button gap)
+  const polishHTML=`<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>考级项目报名</title><style>
+   body{margin:0;font:14px system-ui}
+   .btn-group>.btn{float:left}.btn-group>.btn+.btn{margin-left:-1px}
+   .ui-jqgrid-btable a,.ui-jqgrid-btable a.clj{text-shadow:0 2px 4px #fff;box-shadow:0 2px 6px #fff;filter:drop-shadow(0 2px 4px #fff)}
+   .col-md-4{float:left;width:33.333%;padding:0}
+  </style></head><body>
+   <div style="text-align:right"><div class="btn-toolbar"><div class="btn-group" id="but_ancd">
+    <button type="button" class="btn btn-default">申请</button>
+    <button type="button" class="btn btn-default">修改</button>
+    <button type="button" class="btn btn-default">删除</button>
+    <button type="button" class="btn btn-default">撤销申请</button>
+   </div></div></div>
+   <div class="ui-jqgrid" id="gbox_tabGrid"><div class="ui-jqgrid-view">
+    <div class="ui-jqgrid-hdiv"><table class="ui-jqgrid-htable"><thead><tr class="ui-jqgrid-labels"><th>流程跟踪</th><th>项目名称</th><th>成绩明细</th></tr></thead></table></div>
+    <div class="ui-jqgrid-bdiv"><table class="ui-jqgrid-btable" id="tabGrid"><tbody>
+     <tr class="jqgrow"><td><a href="#" class="clj" id="traceLink">流程跟踪</a></td><td>全国大学英语四级</td><td><a href="#" id="viewLink">查看</a></td></tr>
+    </tbody></table></div>
+   </div>
+   <div class="ui-jqgrid-pager" id="pager"><div class="ui-pager-control"><table class="ui-pg-table"><tbody><tr>
+    <td id="pager_left"></td>
+    <td id="pager_center"><table class="ui-pg-table"><tbody><tr>
+     <td id="first_pager" class="ui-pg-button ui-state-disabled"><span class="ui-icon ui-icon-seek-first"></span></td>
+     <td id="prev_pager" class="ui-pg-button ui-state-disabled"><span class="ui-icon ui-icon-seek-prev"></span></td>
+     <td class="ui-pg-button ui-state-disabled" id="sep1" style="width:4px"><span class="ui-separator"></span></td>
+     <td dir="ltr"><input class="ui-pg-input" value="1"> 共 0 页</td>
+     <td class="ui-pg-button ui-state-disabled" id="sep2" style="width:4px"><span class="ui-separator"></span></td>
+     <td id="next_pager" class="ui-pg-button"><span class="ui-icon ui-icon-seek-next"></span></td>
+     <td id="last_pager" class="ui-pg-button"><span class="ui-icon ui-icon-seek-end"></span></td>
+     <td><select class="ui-pg-selbox"><option>15</option></select></td>
+    </tr></tbody></table></td>
+    <td id="pager_right"><div class="ui-paging-info">1-2 共 2 条</div></td>
+   </tr></tbody></table></div></div></div>
+  </body></html>`
+  const g=await newPage(polishHTML,'/djks/djks_cxDjksIndex.html')
+  await g.emulateMedia({colorScheme:'dark'})
+  await g.locator('#njupt-miuix h1').waitFor()
+  await g.locator('#pager[data-ny-pager]').waitFor()
+  assert.equal(await g.locator('#sep1').isVisible(),false)
+  assert.equal(await g.locator('#sep2').isVisible(),false)
+  const bFirst=await g.locator('#first_pager').boundingBox(),bPrev=await g.locator('#prev_pager').boundingBox()
+  const bNext=await g.locator('#next_pager').boundingBox(),bLast=await g.locator('#last_pager').boundingBox()
+  assert(bPrev.x-(bFirst.x+bFirst.width)>=5,`pager first/prev gap too small: ${bPrev.x-(bFirst.x+bFirst.width)}`)
+  assert(bLast.x-(bNext.x+bNext.width)>=5,`pager next/last gap too small: ${bLast.x-(bNext.x+bNext.width)}`)
+  for(const id of ['#traceLink','#viewLink']){
+   const shadow=await g.locator(id).evaluate(n=>{const s=getComputedStyle(n);return {t:s.textShadow,b:s.boxShadow,f:s.filter}})
+   assert.deepEqual(shadow,{t:'none',b:'none',f:'none'})
+  }
+  const tBtns=await g.locator('#but_ancd .btn').evaluateAll(list=>list.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,right:r.right}}))
+  for(let i=1;i<tBtns.length;i++)assert(tBtns[i].x-tBtns[i-1].right>=6,`toolbar button gap ${i} too small: ${tBtns[i].x-tBtns[i-1].right}`)
+  if(label==='chrome')await g.screenshot({path:'preview-polish-dark.png',animations:'disabled'})
+  await g.close()
+  console.log(`PASS [${label}] T04/T05 tab row, bottom sheet Escape, nyTab iframe and UI polish (pager/links/toolbar)`)
 
   assert.deepEqual(errors,[])
   console.log(`PASS [${label}] T05 UX enhancements`)

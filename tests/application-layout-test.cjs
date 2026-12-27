@@ -36,6 +36,11 @@ async function test(){
  console.log('registration geometry',dims)
  assert.equal(dims.length,3)
  for(const c of dims)assert(c.r==='20px'&&c.edge==='0px'&&Math.abs(c.seam)<1&&c.gap>=18)
+ const cardGaps=await page.evaluate(()=>{
+  const boxes=[...document.querySelectorAll('[data-ny-project]')].map(c=>c.getBoundingClientRect())
+  return [boxes[1].x-boxes[0].right,boxes[2].x-boxes[1].right]
+ })
+ assert(cardGaps.every(g=>g>=14),'registration card gaps: '+JSON.stringify(cardGaps))
  assert(await page.locator('.panel-footer button').last().isDisabled())
  await page.screenshot({path:'registration-cards.png',clip:{x:0,y:0,width:1780,height:560}})
  await page.setViewportSize({width:390,height:844})
