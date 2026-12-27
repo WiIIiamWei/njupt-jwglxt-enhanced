@@ -1,7 +1,7 @@
 import {h,ref} from 'vue'
 import {MiuixButton as Button} from 'miuix-vue'
 const day=86400000
-function parseMonday(value){
+export function parseMonday(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null
   const dt=new Date(value+'T00:00:00Z')
   if(!Number.isFinite(dt.valueOf())||dt.toISOString().slice(0,10)!==value||dt.getUTCDay()!==1)return null
@@ -16,6 +16,9 @@ function write(key,value){
     else localStorage.setItem(key,value)
     return read(key)===value
   }catch{return false}
+}
+export function savedMonday({year,half}){
+  return year&&half?parseMonday(read('semesterMonday:'+year+'-'+half)):null
 }
 export function semesterStart(refresh){
   const editing=ref(false),draft=ref(''),error=ref(''),value=ref('')

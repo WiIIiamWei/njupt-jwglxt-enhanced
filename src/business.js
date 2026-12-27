@@ -1,5 +1,7 @@
 import {schoolSite} from './site.js'
 import {datePickers} from './shell.js'
+import {calendarAction} from './ics-dialog.js'
+import {listExport} from './timetable-ics.js'
 import {pdfAction} from './timetable-pdf.js'
 import {liveLists} from './native-lists.js'
 import {enrichCalendar,hideSchoolSwitch} from './course-list.js'
@@ -122,7 +124,7 @@ export function mountBusiness({root,topLevel}){
   container.className='desktop app'
   cardRoot.append(recordStyle,container)
   const direct=topLevel?independentNav(icon):null
-  const print=pdfAction()
+  const print=pdfAction(),exportICS=calendarAction()
   const nativeLists=liveLists()
   const syncDialogs=queryDialogs(style,report)
   const syncEvaluation=evaluationPage()
@@ -252,7 +254,7 @@ export function mountBusiness({root,topLevel}){
     const calendar=view.value.calendar
     const records=r?.cards?r.records.filter(x=>x.content.toLowerCase().includes(term.value.trim().toLowerCase())):null
     const tools=[]
-    if(!calendar&&view.value.nativeCount)tools.push(print(null))
+    if(!calendar&&view.value.nativeCount)tools.push(print(null),exportICS(listExport))
     if(!records && view.value.sections?.length>1)tools.push(h('div',{class:'days'},view.value.sections.map(({label,table})=>h('button',{onClick:()=>jump(table)},label))))
     if(c.line)tools.push(h('span',{class:'progress'},c.line))
     if(c.first)tools.push(action(c.button,()=>{

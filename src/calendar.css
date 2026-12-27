@@ -131,3 +131,31 @@ button.course{padding:10px 11px;gap:2px}
   .no-lessons svg{width:42px;height:42px;padding:10px}
 }
 .data-week{font-size:14px;font-weight:550;color:var(--ny-blue);background:var(--ny-tint);border-radius:12px;padding:10px 14px}
+
+.ics-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:0;border-radius:24px;overflow:auto;overscroll-behavior:contain;background:var(--ny-surface);color:var(--ny-text);font:14px/1.55 MiSans,system-ui,sans-serif;text-align:left;white-space:normal;box-shadow:0 24px 84px #14243833}
+.ics-dialog::backdrop{background:var(--ny-overlay);backdrop-filter:blur(4px)}
+.ics-dialog h2{margin:0 0 12px;font-size:20px;font-weight:650}
+.ics-dialog p,.ics-dialog small{display:block;color:var(--ny-sub);font-size:13px;margin:4px 0}
+.ics-dialog label,.ics-checks,.ics-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ics-dialog .ics-row{justify-content:space-between;margin:12px 0 6px}
+.ics-dialog .ics-row input,.ics-dialog .ics-row select{box-sizing:border-box;width:56%;min-width:148px;max-width:100%;padding:10px;border:none;border-radius:12px;background:var(--ny-control);color:var(--ny-body);font:inherit}
+.ics-dialog input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--ny-primary)}
+.ics-checks{gap:12px;margin-block:16px}
+.ics-summary{margin:16px 0 8px;border-radius:15px;padding:12px 14px;color:var(--ny-blue);background:var(--ny-tint);font-weight:550}
+.ics-summary small{font-weight:400;margin-bottom:0}
+.ics-dialog .ics-warning,.ics-dialog details{color:var(--ny-warning);overflow-wrap:anywhere}
+.ics-dialog summary{cursor:pointer;padding-block:5px}
+.ics-dialog ul{margin:0;padding-left:20px}
+.ics-actions{margin-top:17px;gap:10px}
+.ics-actions .m-button{flex:1}
+.ics-dialog .ics-actions .m-button:last-child{background:var(--ny-primary)!important;color:white!important}
+.ics-actions .m-button:disabled{opacity:.5}
+.ics-course-summary{background:var(--ny-tint);border-radius:16px;padding:14px 16px;color:var(--ny-blue);font-size:13px}
+.ics-course-summary strong{display:block;font-size:19px;font-weight:650;line-height:1.45;margin-top:5px;color:var(--ny-text);font-variant-numeric:tabular-nums}
+.ics-course-summary small{margin:3px 0 0}
+.ics-dialog .ics-advanced{margin:12px 0 8px;border-top:1px solid var(--ny-line);color:var(--ny-body)}
+.ics-advanced summary{display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:36px;font-weight:550}
+.ics-advanced summary::-webkit-details-marker{display:none}
+.ics-advanced summary::after{content:"";width:7px;height:7px;border:solid var(--ny-sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:12px}
+.ics-advanced[open] summary::after{transform:rotate(225deg)}
+.ics-advanced .ics-row:first-of-type{margin-top:0}

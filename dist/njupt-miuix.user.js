@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         南邮教务 · Miuix
 // @namespace    local.njupt.miuix
-// @version      7.15.1
-// @description  整页教务工作台、课程周历与日程、图表与成绩、考试、选课、申请、信息维护和评价。
+// @version      7.16.1
+// @description  整页教务工作台、课程周历与日程、图表与成绩、考试、课表与考试日历导出、选课、申请、信息维护和评价。
 // @license      MIT
 // @homepageURL  https://github.com/WiIIiamWei/njupt-jwglxt-enhanced
 // @supportURL   https://github.com/WiIIiamWei/njupt-jwglxt-enhanced/issues
@@ -70,11 +70,11 @@
       return null;
     }
   }
-  function queryURL(node, path) {
+  function queryURL(node, path2) {
     const match = node.getAttribute("onclick")?.match(/clickMenu\(\s*['"](N\d+)['"]\s*,\s*['"]([^'"]+)['"]/i);
     for (const raw of [match?.[2], node.dataset.url, node.dataset.href, node.getAttribute("href")]) {
       const url = siteURL(raw, siteRoot);
-      if (!url || sitePath(url).toLowerCase() !== path.toLowerCase()) continue;
+      if (!url || sitePath(url).toLowerCase() !== path2.toLowerCase()) continue;
       if (match && raw === match[2]) url.searchParams.set("gnmkdm", match[1]);
       url.searchParams.set("layout", "default");
       return url.href;
@@ -125,16 +125,16 @@
     for (const box of doc2.querySelectorAll(".dropdown-menu," + bars.split(",").map((s) => s + " li > :is(" + sections + ")").join(","))) {
       if (box.parentElement.closest(".dropdown-menu,[role=menu],.navbar-right,.user-info,.user-menu,.navbar-user,.profile,.account")) continue;
       const owner = box.parentElement;
-      const toggle = owner.querySelector(":scope > .dropdown-toggle,:scope > a,:scope > button,:scope > span") || box.previousElementSibling;
-      if (!toggle || box.contains(toggle) || !owner.closest(bars) && !toggle.matches(".dropdown-toggle,[aria-controls]")) continue;
+      const toggle2 = owner.querySelector(":scope > .dropdown-toggle,:scope > a,:scope > button,:scope > span") || box.previousElementSibling;
+      if (!toggle2 || box.contains(toggle2) || !owner.closest(bars) && !toggle2.matches(".dropdown-toggle,[aria-controls]")) continue;
       if ([...groups.keys()].some((p2) => p2.contains(box))) continue;
-      add(name(toggle), box);
+      add(name(toggle2), box);
     }
-    for (const toggle of doc2.querySelectorAll("a,button,dt,span,[aria-controls],.dropdown-toggle")) {
-      const title = name(toggle).replace(/\s/g, "");
-      if (!title || !toggle.matches("[aria-controls],.dropdown-toggle,[aria-haspopup=true]") && !toggle.closest(bars)) continue;
-      let holder = toggle;
-      let box = doc2.getElementById(toggle.getAttribute("aria-controls") || "");
+    for (const toggle2 of doc2.querySelectorAll("a,button,dt,span,[aria-controls],.dropdown-toggle")) {
+      const title = name(toggle2).replace(/\s/g, "");
+      if (!title || !toggle2.matches("[aria-controls],.dropdown-toggle,[aria-haspopup=true]") && !toggle2.closest(bars)) continue;
+      let holder = toggle2;
+      let box = doc2.getElementById(toggle2.getAttribute("aria-controls") || "");
       for (let i = 0; !box && holder && i < 3; i++, holder = holder.parentElement) {
         const next = holder.nextElementSibling;
         if (next && (next.matches(sections) || next.matches("div,dd") && next.querySelector(triggers) && !next.querySelector(".dropdown-toggle"))) box = next;
@@ -163,10 +163,10 @@
         for (let p2 = node.parentElement; p2 && p2 !== box; p2 = p2.parentElement) {
           if (p2.matches(sections) && p2.previousElementSibling) trail.unshift(name(p2.previousElementSibling));
         }
-        const path = [group, ...trail.filter(Boolean)].join(" / ");
-        const id2 = JSON.stringify([path, title]);
+        const path2 = [group, ...trail.filter(Boolean)].join(" / ");
+        const id2 = JSON.stringify([path2, title]);
         const i = rows.filter((r) => r.id === id2).length;
-        rows.push({ title, node, group, path, id: id2, key: id2 + "#" + i });
+        rows.push({ title, node, group, path: path2, id: id2, key: id2 + "#" + i });
       }
       const signature = JSON.stringify([group, rows.map((r) => [r.key, r.node.getAttribute("href"), r.node.getAttribute("data-url"), r.node.getAttribute("data-gnmkdm"), r.node.getAttribute("onclick")])]);
       for (const row of rows) seen.add(row.node);
@@ -208,10 +208,10 @@
           }
         }
         const group = personal ? "我的应用" : chain[0] || "其他功能";
-        const path = chain.length ? chain.join(" / ") : group;
-        const id2 = JSON.stringify([path, title]);
+        const path2 = chain.length ? chain.join(" / ") : group;
+        const id2 = JSON.stringify([path2, title]);
         const key4 = id2 + "#" + items.filter((r) => r.id === id2).length;
-        items.push({ title, node, group, path, id: id2, key: key4 });
+        items.push({ title, node, group, path: path2, id: id2, key: key4 });
         seen.add(node);
       }
     }
@@ -1133,7 +1133,7 @@
             value2 = /* @__PURE__ */ toRaw(value2);
           }
           const target = /* @__PURE__ */ toRaw(this);
-          const { has, get: get2 } = getProto(target);
+          const { has, get: get3 } = getProto(target);
           let hadKey = has.call(target, key4);
           if (!hadKey) {
             key4 = /* @__PURE__ */ toRaw(key4);
@@ -1141,7 +1141,7 @@
           } else if (false) {
             checkIdentityKeys(target, has, key4);
           }
-          const oldValue = get2.call(target, key4);
+          const oldValue = get3.call(target, key4);
           target.set(key4, value2);
           if (!hadKey) {
             trigger(target, "add", key4, value2);
@@ -1152,7 +1152,7 @@
         },
         delete(key4) {
           const target = /* @__PURE__ */ toRaw(this);
-          const { has, get: get2 } = getProto(target);
+          const { has, get: get3 } = getProto(target);
           let hadKey = has.call(target, key4);
           if (!hadKey) {
             key4 = /* @__PURE__ */ toRaw(key4);
@@ -1160,7 +1160,7 @@
           } else if (false) {
             checkIdentityKeys(target, has, key4);
           }
-          const oldValue = get2 ? get2.call(target, key4) : void 0;
+          const oldValue = get3 ? get3.call(target, key4) : void 0;
           const result = target.delete(key4);
           if (hadKey) {
             trigger(target, "delete", key4, void 0, oldValue);
@@ -2895,8 +2895,8 @@
     reset();
     return res;
   }
-  function createPathGetter(ctx, path) {
-    const segments = path.split(".");
+  function createPathGetter(ctx, path2) {
+    const segments = path2.split(".");
     return () => {
       let cur = ctx;
       for (let i = 0; i < segments.length && cur; i++) {
@@ -3847,7 +3847,7 @@ If this is a native custom element, make sure to exclude it from component resol
     if (computedOptions) {
       for (const key4 in computedOptions) {
         const opt = computedOptions[key4];
-        const get2 = isFunction(opt) ? opt.bind(publicThis, publicThis) : isFunction(opt.get) ? opt.get.bind(publicThis, publicThis) : NOOP;
+        const get3 = isFunction(opt) ? opt.bind(publicThis, publicThis) : isFunction(opt.get) ? opt.get.bind(publicThis, publicThis) : NOOP;
         if (false) {
           warn$1(`Computed property "${key4}" has no getter.`);
         }
@@ -3857,7 +3857,7 @@ If this is a native custom element, make sure to exclude it from component resol
           );
         } : NOOP;
         const c = computed2({
-          get: get2,
+          get: get3,
           set: set2
         });
         Object.defineProperty(ctx, key4, {
@@ -6878,11 +6878,11 @@ Component that was made reactive: `,
     }
     return cloned;
   }
-  function createTextVNode(text4 = " ", flag = 0) {
-    return createVNode(Text, null, text4, flag);
+  function createTextVNode(text5 = " ", flag = 0) {
+    return createVNode(Text, null, text5, flag);
   }
-  function createCommentVNode(text4 = "", asBlock = false) {
-    return asBlock ? (openBlock(), createBlock(Comment, null, text4)) : createVNode(Comment, null, text4);
+  function createCommentVNode(text5 = "", asBlock = false) {
+    return asBlock ? (openBlock(), createBlock(Comment, null, text5)) : createVNode(Comment, null, text5);
   }
   function normalizeVNode(child) {
     if (child == null || typeof child === "boolean") {
@@ -9033,13 +9033,13 @@ Component that was made reactive: `,
           }
           return el;
         }, "createElement"),
-        createText: /* @__PURE__ */ __name((text4) => doc.createTextNode(text4), "createText"),
-        createComment: /* @__PURE__ */ __name((text4) => doc.createComment(text4), "createComment"),
-        setText: /* @__PURE__ */ __name((node, text4) => {
-          node.nodeValue = text4;
+        createText: /* @__PURE__ */ __name((text5) => doc.createTextNode(text5), "createText"),
+        createComment: /* @__PURE__ */ __name((text5) => doc.createComment(text5), "createComment"),
+        setText: /* @__PURE__ */ __name((node, text5) => {
+          node.nodeValue = text5;
         }, "setText"),
-        setElementText: /* @__PURE__ */ __name((el, text4) => {
-          el.textContent = text4;
+        setElementText: /* @__PURE__ */ __name((el, text5) => {
+          el.textContent = text5;
         }, "setElementText"),
         parentNode: /* @__PURE__ */ __name((node) => node.parentNode, "parentNode"),
         nextSibling: /* @__PURE__ */ __name((node) => node.nextSibling, "nextSibling"),
@@ -12540,11 +12540,11 @@ Component that was made reactive: `,
         // Dimensions
         width: /* @__PURE__ */ __name(({ width: width2, paddingLeft = "0", paddingRight = "0", boxSizing }, measureBox) => measureDimension(width2, measureBox, "x", paddingLeft, paddingRight, boxSizing), "width"),
         height: /* @__PURE__ */ __name(({ height, paddingTop = "0", paddingBottom = "0", boxSizing }, measureBox) => measureDimension(height, measureBox, "y", paddingTop, paddingBottom, boxSizing), "height"),
-        top: /* @__PURE__ */ __name(({ top }) => parseFloat(top), "top"),
+        top: /* @__PURE__ */ __name(({ top: top2 }) => parseFloat(top2), "top"),
         left: /* @__PURE__ */ __name(({ left }) => parseFloat(left), "left"),
-        bottom: /* @__PURE__ */ __name(({ top }, measureBox) => {
+        bottom: /* @__PURE__ */ __name(({ top: top2 }, measureBox) => {
           const { y } = measureBox();
-          return parseFloat(top) + (y.max - y.min);
+          return parseFloat(top2) + (y.max - y.min);
         }, "bottom"),
         right: /* @__PURE__ */ __name(({ left }, measureBox) => {
           const { x } = measureBox();
@@ -15099,9 +15099,9 @@ Component that was made reactive: `,
     const ref2 = {};
     const handoffRef = {};
     const animationTypeState = type && visualElement.animationState?.getState()[type];
-    const path = transition?.path;
-    if (path) {
-      path.animateValues ? path.animateValues((key4) => visualElement.getValue(key4, visualElement.latestValues[key4] ?? 0), target, transition, delay2, animations) : path.animateVisualElement?.(visualElement, target, transition, delay2, animations);
+    const path2 = transition?.path;
+    if (path2) {
+      path2.animateValues ? path2.animateValues((key4) => visualElement.getValue(key4, visualElement.latestValues[key4] ?? 0), target, transition, delay2, animations) : path2.animateVisualElement?.(visualElement, target, transition, delay2, animations);
     }
     for (const key4 in target) {
       const value2 = visualElement.getValue(key4, visualElement.latestValues[key4] ?? null);
@@ -15477,12 +15477,12 @@ Component that was made reactive: `,
   function animateValues(getValue, keyframes2, transition = {}, element, animationRef) {
     supportPlayback();
     const animations = [];
-    const { velocity, path } = transition;
+    const { velocity, path: path2 } = transition;
     const ref2 = animationRef || {};
     const reduceMotion = transition.reduceMotion ?? element?.shouldReduceMotion;
-    if (path?.animateValues && element) {
+    if (path2?.animateValues && element) {
       keyframes2 = { ...keyframes2 };
-      path.animateValues(getValue, keyframes2, transition, 0, animations);
+      path2.animateValues(getValue, keyframes2, transition, 0, animations);
     }
     let composes = false;
     const isHTML = element?.current instanceof HTMLElement;
@@ -16247,10 +16247,10 @@ Component that was made reactive: `,
   });
 
   // node_modules/motion-dom/dist/es/projection/geometry/conversion.mjs
-  function convertBoundingBoxToBox({ top, left, right, bottom }) {
+  function convertBoundingBoxToBox({ top: top2, left, right, bottom }) {
     return {
       x: { min: left, max: right },
-      y: { min: top, max: bottom }
+      y: { min: top2, max: bottom }
     };
   }
   function convertBoxToBoundingBox({ x, y }) {
@@ -18686,9 +18686,9 @@ Component that was made reactive: `,
           const { body: body2 } = document;
           const style = body2 && getComputedStyle(body2);
           if (style?.position === "fixed") {
-            const { left, top } = body2.getBoundingClientRect();
+            const { left, top: top2 } = body2.getBoundingClientRect();
             scroll.x || (scroll.x = Math.max(0, parseFloat(style.marginLeft) - left));
-            scroll.y || (scroll.y = Math.max(0, parseFloat(style.marginTop) - top));
+            scroll.y || (scroll.y = Math.max(0, parseFloat(style.marginTop) - top2));
           }
           return scroll;
         }, "measureScroll"),
@@ -21071,9 +21071,9 @@ Component that was made reactive: `,
           this.totalDuration = duration;
           this.clock = this.clockAnimation = void 0;
           if (this.markers.length || this.stopAt !== void 0 || onUpdate || onRepeat) {
-            const clock2 = this.clock = motionValue(0);
-            clock2.on("change", (t) => clock2 === this.clock && this.onClock(t));
-            animations.unshift(this.clockAnimation = animateSingleValue(clock2, [0, duration], {
+            const clock3 = this.clock = motionValue(0);
+            clock3.on("change", (t) => clock3 === this.clock && this.onClock(t));
+            animations.unshift(this.clockAnimation = animateSingleValue(clock3, [0, duration], {
               ...playback,
               duration,
               ease: "linear"
@@ -22761,10 +22761,10 @@ Component that was made reactive: `,
             const { projection } = this.visualElement;
             if (!this.constraints || !projection || this.scroll !== measureScroll(projection)) this.constraints = this.resolveRefConstraints();
           } else if (dragConstraints && typeof dragConstraints === "object") {
-            const { top, left, bottom, right } = dragConstraints;
+            const { top: top2, left, bottom, right } = dragConstraints;
             this.constraints = {
               x: calcRelativeAxisConstraints(left, right),
-              y: calcRelativeAxisConstraints(top, bottom)
+              y: calcRelativeAxisConstraints(top2, bottom)
             };
           } else this.constraints = false;
           this.elastic = resolveDragElastic(dragElastic);
@@ -24760,6 +24760,34 @@ button.course{padding:10px 11px;gap:2px}
   .no-lessons svg{width:42px;height:42px;padding:10px}
 }
 .data-week{font-size:14px;font-weight:550;color:var(--ny-blue);background:var(--ny-tint);border-radius:12px;padding:10px 14px}
+
+.ics-dialog{box-sizing:border-box;width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 32px);margin:auto;padding:22px;border:0;border-radius:24px;overflow:auto;overscroll-behavior:contain;background:var(--ny-surface);color:var(--ny-text);font:14px/1.55 MiSans,system-ui,sans-serif;text-align:left;white-space:normal;box-shadow:0 24px 84px #14243833}
+.ics-dialog::backdrop{background:var(--ny-overlay);backdrop-filter:blur(4px)}
+.ics-dialog h2{margin:0 0 12px;font-size:20px;font-weight:650}
+.ics-dialog p,.ics-dialog small{display:block;color:var(--ny-sub);font-size:13px;margin:4px 0}
+.ics-dialog label,.ics-checks,.ics-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ics-dialog .ics-row{justify-content:space-between;margin:12px 0 6px}
+.ics-dialog .ics-row input,.ics-dialog .ics-row select{box-sizing:border-box;width:56%;min-width:148px;max-width:100%;padding:10px;border:none;border-radius:12px;background:var(--ny-control);color:var(--ny-body);font:inherit}
+.ics-dialog input[type=checkbox]{margin:0;width:17px;height:17px;accent-color:var(--ny-primary)}
+.ics-checks{gap:12px;margin-block:16px}
+.ics-summary{margin:16px 0 8px;border-radius:15px;padding:12px 14px;color:var(--ny-blue);background:var(--ny-tint);font-weight:550}
+.ics-summary small{font-weight:400;margin-bottom:0}
+.ics-dialog .ics-warning,.ics-dialog details{color:var(--ny-warning);overflow-wrap:anywhere}
+.ics-dialog summary{cursor:pointer;padding-block:5px}
+.ics-dialog ul{margin:0;padding-left:20px}
+.ics-actions{margin-top:17px;gap:10px}
+.ics-actions .m-button{flex:1}
+.ics-dialog .ics-actions .m-button:last-child{background:var(--ny-primary)!important;color:white!important}
+.ics-actions .m-button:disabled{opacity:.5}
+.ics-course-summary{background:var(--ny-tint);border-radius:16px;padding:14px 16px;color:var(--ny-blue);font-size:13px}
+.ics-course-summary strong{display:block;font-size:19px;font-weight:650;line-height:1.45;margin-top:5px;color:var(--ny-text);font-variant-numeric:tabular-nums}
+.ics-course-summary small{margin:3px 0 0}
+.ics-dialog .ics-advanced{margin:12px 0 8px;border-top:1px solid var(--ny-line);color:var(--ny-body)}
+.ics-advanced summary{display:flex;align-items:center;justify-content:space-between;list-style:none;min-height:36px;font-weight:550}
+.ics-advanced summary::-webkit-details-marker{display:none}
+.ics-advanced summary::after{content:"";width:7px;height:7px;border:solid var(--ny-sub);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-right:12px}
+.ics-advanced[open] summary::after{transform:rotate(225deg)}
+.ics-advanced .ics-row:first-of-type{margin-top:0}
 `;
     }
   });
@@ -24769,6 +24797,206 @@ button.course{padding:10px 11px;gap:2px}
   var init_exam_view = __esm({
     "src/exam-view.css"() {
       exam_view_default = ':host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.exam-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;min-width:0;max-width:100%}\n.exam-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n.exam-sub{margin:0;color:var(--ny-sub);font-size:14px}\n.exam-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.exam-top-actions .m-button{background:var(--ny-surface)!important;color:var(--ny-text)!important;border-radius:14px!important;min-height:38px;padding:9px 16px;font-weight:500}\n.exam-main-card{background:var(--ny-surface);border-radius:22px;padding:20px 22px 22px;box-shadow:0 3px 16px #1b376006;min-width:0;box-sizing:border-box}\n.exam-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}\n.exam-controls-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;flex:1}\n.exam-controls .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control);flex:none}\n.exam-controls .seg button{border:0;border-radius:11px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}\n.exam-controls .seg button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 1px 6px #19386314}\n.exam-keyword{flex:1 1 190px;max-width:340px;min-width:140px;min-height:40px;padding:0 14px;border-radius:13px;border:0;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:14px;box-sizing:border-box}\n.exam-keyword::placeholder{color:var(--ny-sub)}\n.exam-keyword:focus{outline:2px solid var(--ny-blue)}\n.exam-cal-wrap{min-width:0}\n.exam-cal-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}\n.month-stepper{display:flex;align-items:center;gap:8px}\n.month-stepper button{width:32px;height:32px;border-radius:50%;border:0;background:var(--ny-control);color:var(--ny-text);font-size:19px;line-height:1;cursor:pointer;padding:0}\n.month-stepper button:disabled{opacity:.35;cursor:default}\n.month-stepper strong{font-size:17px;min-width:118px;text-align:center}\n.month-pills{display:flex;gap:6px;flex-wrap:wrap}\n.month-pills button{border:0;border-radius:10px;padding:6px 11px;background:var(--ny-control);color:var(--ny-body);font:inherit;font-size:12px;cursor:pointer}\n.month-pills button[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.month-count{margin-left:auto;color:var(--ny-sub);font-size:13px}\n.exam-month-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x pan-y pinch-zoom}\n.exam-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:744px}\n.weekday-head{text-align:center;font-weight:600;font-size:13px;color:var(--ny-body);padding:4px 0 8px}\n.exam-day{min-height:114px;border-radius:14px;background:var(--ny-subtle);border:1px solid var(--ny-line);padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;box-sizing:border-box}\n.exam-day.blank{background:transparent;border-color:transparent}\n.exam-day.has-exams{background:var(--ny-bg)}\n.exam-day.is-today{border-color:var(--ny-blue)}\n.day-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ny-sub);margin-bottom:2px}\n.day-top em{font-style:normal;color:var(--ny-blue);font-weight:600}\n.day-top small{color:var(--ny-blue);font-weight:600}\n.mini-course{align-items:flex-start;border:0;border-radius:9px;padding:6px 7px;text-align:left;background:var(--base);color:var(--deep);cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;overflow-wrap:anywhere;box-sizing:border-box;width:100%}\n.mini-course b{font-size:11px;font-weight:600;opacity:.88}\n.mini-course span{font-size:12px;font-weight:650;line-height:1.3}\n.mini-course small{font-size:10px;opacity:.82;line-height:1.3;overflow-wrap:anywhere}\n.mini-course[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--accent)}\n.more-tip{font-size:11px;color:var(--ny-sub);line-height:1.35}\n.exam-timeline-wrap{min-width:0}\n.exam-timeline{display:flex;flex-direction:column;padding:2px 0 4px}\n.timeline-group{display:grid;grid-template-columns:132px minmax(0,1fr);position:relative;padding-bottom:22px}\n.timeline-rail{position:relative;padding:4px 22px 0 0;text-align:right}\n.rail-dot{position:absolute;right:-7px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--ny-blue);border:3px solid var(--ny-surface);box-shadow:0 0 0 2px var(--ny-blue);box-sizing:border-box;z-index:2}\n.timeline-group:not(:last-child) .timeline-rail::after{content:"";position:absolute;top:26px;bottom:0;right:0;width:2px;background:var(--ny-line)}\n.timeline-group.past .rail-dot{background:var(--ny-outline);box-shadow:0 0 0 2px var(--ny-outline)}\n.rail-date{display:flex;flex-direction:column;gap:2px}\n.rail-date b{font-size:17px;color:var(--ny-text)}\n.timeline-group.past .rail-date b{color:var(--ny-sub)}\n.rail-date span{font-size:12px;color:var(--ny-sub)}\n.rail-date em{font-style:normal;font-size:11px;color:var(--ny-blue);font-weight:600}\n.timeline-body{padding-left:24px;min-width:0;display:flex;flex-direction:column;gap:14px}\n.timeline-section{display:flex;flex-direction:column;gap:9px;min-width:0}\n.timeline-item{display:flex;flex-direction:column;gap:6px;min-width:0}\n.timeline-item .exam-card{padding:11px 14px;border-radius:14px}\n.timeline-item .exam-card b{font-size:15px}\n.undated-block{border-top:1px solid var(--ny-line);padding-top:14px;margin-top:8px;display:flex;flex-direction:column;gap:10px}\n.undated-block h3{margin:0;font-size:15px;color:var(--ny-body)}\n.exam-card{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border:0;border-radius:16px;background:var(--base);color:var(--deep);text-align:left;cursor:pointer;font:inherit;box-sizing:border-box;overflow-wrap:anywhere}\n.exam-card b{font-size:16px}\n.exam-card .location{font-size:13px;font-weight:500}\n.exam-detail{border-radius:15px;padding:14px 16px;background:var(--ny-bg);color:var(--ny-text);border:1px solid var(--ny-line);border-left:4px solid var(--accent);box-sizing:border-box}\n.exam-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px}\n.exam-detail-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}\n.exam-detail-grid span{font-size:12px;color:var(--ny-sub)}\n.exam-detail-grid b{font-size:14px;color:var(--ny-text);font-weight:550;overflow-wrap:anywhere}\n.exam-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.exam-detail-actions button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-surface);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-table-wrap{background:var(--ny-surface);border-radius:16px;overflow:auto;border:1px solid var(--ny-line);max-width:100%}\n.exam-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}\n.exam-table th{background:var(--ny-header);color:var(--ny-body);padding:12px 14px;white-space:nowrap;font-weight:600}\n.exam-table td{padding:12px 14px;border-top:1px solid var(--ny-line);color:var(--ny-text);white-space:nowrap}\n.exam-table td.title{white-space:normal;min-width:150px;font-weight:550}\n.exam-table tbody tr{cursor:pointer}\n.exam-table tbody tr:hover td{background:var(--ny-hover)}\n.exam-table tbody tr.selected td{background:var(--ny-tint)}\n.exam-table .detail-tr{cursor:default}\n.exam-table .detail-tr td{padding:0;border-top:0;white-space:normal}\n.exam-empty{background:var(--ny-subtle);border-radius:16px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ny-sub);text-align:center}\n.exam-empty strong{color:var(--ny-text);font-size:17px}\n.exam-pager-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}\n.exam-pager-row button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-control);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-pager-row span{color:var(--ny-sub);font-size:13px;margin:0 6px}\n.exam-origin-banner{padding:14px 18px;border-radius:16px;background:var(--ny-tint);color:var(--ny-blue);font-size:14px}\n@media(max-width:720px){\n :host{max-width:100%!important;padding:14px 12px 0!important}\n .exam-sub{font-size:13px}\n .exam-main-card{padding:14px 12px;border-radius:18px}\n .exam-controls{gap:10px;margin-bottom:12px}\n .exam-controls-left{gap:10px;width:100%}\n .exam-controls .seg{width:100%}\n .exam-controls .seg button{flex:1;padding:8px 10px}\n .exam-keyword{max-width:none;width:100%;flex-basis:100%}\n .month-stepper strong{min-width:104px;font-size:16px}\n .month-count{margin-left:0}\n .exam-month-grid{min-width:680px}\n .timeline-group{grid-template-columns:86px minmax(0,1fr)}\n .timeline-rail{padding-right:16px}\n .rail-date b{font-size:15px}\n .rail-date span{font-size:11px}\n .timeline-body{padding-left:14px}\n .exam-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n}\n.exam-detail{--accent:hsl(var(--course-hue) 70% 52%)}\n.exam-cal-head+.exam-detail{margin-bottom:14px}\n.exam-table td.title button{font:inherit;color:var(--ny-blue);text-align:left}\n.exam-pager-row button:disabled{opacity:.45;cursor:default}\n.exam-top-actions .m-button{white-space:nowrap}\n.exam-detail h3{margin:0 0 10px}\n.exam-day .mini-course:hover{box-shadow:inset 0 0 0 1px var(--accent)}\n.exam-workspace .page-heading{margin:0}\n.exam-workspace .page-heading h1{display:flex;gap:10px;font-weight:650}\n.exam-workspace .page-heading h1 svg{color:var(--ny-blue);flex:none}\n';
+    }
+  });
+
+  // src/ics.js
+  function fold(line) {
+    let result = "", length = 0;
+    for (const char of line) {
+      const n = char.codePointAt(0);
+      const bytes = n < 128 ? 1 : n < 2048 ? 2 : n < 65536 ? 3 : 4;
+      if (length + bytes > 75) {
+        result += "\r\n ";
+        length = 1;
+      }
+      result += char;
+      length += bytes;
+    }
+    return result;
+  }
+  function uid2(key4) {
+    let a = 2166136261, b = 5381;
+    for (const c of key4) {
+      const n = c.codePointAt(0);
+      a = Math.imul(a ^ n, 16777619);
+      b = Math.imul(b, 33) ^ n;
+    }
+    return (a >>> 0).toString(36) + "-" + (b >>> 0).toString(36) + "@njupt-miuix.local";
+  }
+  function calendarText(events, alarms, now2 = /* @__PURE__ */ new Date()) {
+    const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NJUPT Miuix//Schedule//ZH", "CALSCALE:GREGORIAN"];
+    for (const { key: key4, date, start: start2, end, title, room, description } of events) {
+      lines.push(
+        "BEGIN:VEVENT",
+        "UID:" + uid2(key4),
+        "DTSTAMP:" + stamp(now2),
+        "DTSTART:" + utc(date, start2),
+        "DTEND:" + utc(date, end),
+        "SUMMARY:" + escapeText(title)
+      );
+      if (room) lines.push("LOCATION:" + escapeText(room));
+      if (description) lines.push("DESCRIPTION:" + escapeText(description));
+      for (const minutes of alarms) {
+        lines.push("BEGIN:VALARM", "TRIGGER:-PT" + minutes + "M", "ACTION:DISPLAY", "DESCRIPTION:" + escapeText(title), "END:VALARM");
+      }
+      lines.push("END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+  function downloadCalendar(events, alarms, filename) {
+    const blob = new Blob([calendarText(events, alarms)], { type: "text/calendar;charset=utf-8" });
+    const link = document.createElement("a");
+    link.download = filename.replace(/[\\/:*?"<>|]/g, "-") + ".ics";
+    link.href = URL.createObjectURL(blob);
+    document.body.appendChild(link);
+    try {
+      link.click();
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 6e4);
+    }
+  }
+  var stamp, utc, escapeText;
+  var init_ics = __esm({
+    "src/ics.js"() {
+      stamp = /* @__PURE__ */ __name((date) => date.toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z"), "stamp");
+      utc = /* @__PURE__ */ __name((date, time2) => stamp(/* @__PURE__ */ new Date(date + "T" + time2 + ":00+08:00")), "utc");
+      escapeText = /* @__PURE__ */ __name((value2) => value2.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "").replace(/[\\;,]/g, "\\$&").replace(/\r\n?|\n/g, "\\n"), "escapeText");
+      __name(fold, "fold");
+      __name(uid2, "uid");
+      __name(calendarText, "calendarText");
+      __name(downloadCalendar, "downloadCalendar");
+    }
+  });
+
+  // src/ics-dialog.js
+  function choice(label3, options, value2, change) {
+    return h("label", { class: "ics-row" }, [label3, h(
+      "select",
+      { value: value2, onChange: /* @__PURE__ */ __name((e) => change(e.target.value), "onChange") },
+      options.map(([id2, name2]) => h("option", { value: id2 }, name2))
+    )]);
+  }
+  function toggle(label3, state, field2) {
+    return h("label", [h("input", { type: "checkbox", checked: state[field2], onChange: /* @__PURE__ */ __name((e) => state[field2] = e.target.checked, "onChange") }), label3]);
+  }
+  function calendarAction() {
+    const active = shallowRef(null);
+    const close = /* @__PURE__ */ __name(() => active.value = null, "close");
+    return (prepare, caption4 = "导出日历 ICS") => {
+      const open = /* @__PURE__ */ __name(() => {
+        const config2 = prepare();
+        active.value = { ...config2, state: reactive(config2.defaults), controller: new AbortController() };
+      }, "open");
+      const button2 = h(Y, { onClick: open }, () => caption4);
+      if (!active.value) return button2;
+      const { state, title, fields: fields3, preview: preview2, summary, load, controller } = active.value;
+      const { events = [], skipped = [], warning: warning3, error, filename } = preview2(state);
+      const sorted = [...new Map(events.map((e) => [e.key, e])).values()].sort((a, b) => a.date.localeCompare(b.date) || a.start.localeCompare(b.start));
+      const save2 = /* @__PURE__ */ __name(() => {
+        if (!sorted.length || error) return;
+        try {
+          downloadCalendar(sorted, state.alarms.split(",").map(Number).filter(Boolean), filename);
+          close();
+        } catch {
+          state.failure = "无法生成文件，请检查时间或重试。";
+        }
+      }, "save");
+      return [button2, h("dialog", {
+        class: "ics-dialog",
+        "aria-label": title,
+        onClose: close,
+        onVnodeMounted: /* @__PURE__ */ __name(({ el }) => {
+          el.showModal();
+          load?.(state, el.getRootNode(), controller.signal);
+        }, "onVnodeMounted"),
+        onVnodeBeforeUnmount: /* @__PURE__ */ __name(() => controller.abort(), "onVnodeBeforeUnmount")
+      }, [
+        h("h2", title),
+        summary?.(state, sorted, error),
+        ...fields3(state),
+        summary ? null : h("div", { class: "ics-summary", "aria-live": "polite" }, [
+          error || "预计导出 " + sorted.length + " 条日程",
+          sorted.length ? h("small", sorted[0].date + " 至 " + sorted.at(-1).date + " · 北京时间") : null
+        ]),
+        warning3 ? h("p", { class: "ics-warning" }, warning3) : null,
+        skipped.length ? h("details", [
+          h("summary", "跳过 " + skipped.length + " 条记录，查看原因"),
+          h("ul", skipped.map((reason) => h("li", reason)))
+        ]) : null,
+        state.failure ? h("p", { role: "alert" }, state.failure) : null,
+        h("div", { class: "ics-actions" }, [
+          h(Y, { onClick: close }, () => "取消"),
+          h(Y, { type: "primary", disabled: !!error || !sorted.length, onClick: save2 }, () => "下载 ICS")
+        ])
+      ])];
+    };
+  }
+  var init_ics_dialog = __esm({
+    "src/ics-dialog.js"() {
+      init_vue_runtime_esm_bundler();
+      init_miuix_vue();
+      init_ics();
+      __name(choice, "choice");
+      __name(toggle, "toggle");
+      __name(calendarAction, "calendarAction");
+    }
+  });
+
+  // src/exam-ics.js
+  function examExport(data, filtered, term2, now2) {
+    const { items, multiple, page: page2 } = data;
+    const scope = multiple ? "本页" : "已加载";
+    const hasFilter = filtered.length !== items.length;
+    return {
+      title: "导出考试日历",
+      defaults: { scope: hasFilter ? "filtered" : "all", upcoming: false, alarms: "1440,60" },
+      fields: /* @__PURE__ */ __name((s) => [
+        h("p", [term2, multiple ? "仅含第 " + page2 + " 页，请分别导出其他页。" : ""].filter(Boolean).join(" · ")),
+        choice("导出范围", [
+          ["all", scope + "全部考试（" + items.length + "）"],
+          ...hasFilter ? [["filtered", "筛选结果（" + filtered.length + "）"]] : []
+        ], s.scope, (v) => s.scope = v),
+        toggle("只导出未结束的考试", s, "upcoming"),
+        choice("考前提醒", [
+          ["", "不提醒"],
+          ["30", "提前 30 分钟"],
+          ["60", "提前 1 小时"],
+          ["1440", "提前 1 天"],
+          ["1440,60", "提前 1 天和 1 小时"]
+        ], s.alarms, (v) => s.alarms = v)
+      ], "fields"),
+      preview(s) {
+        const events = [], skipped = [];
+        for (const item of s.scope === "filtered" ? filtered : items) {
+          const { iso: date, start: start2, end } = item.time;
+          if (!date || !start2 || !end || end <= start2) {
+            skipped.push(item.title + " · 考试时间不完整或无效（" + item.time.text + "）");
+            continue;
+          }
+          if (s.upcoming && date + "T" + end <= now2) continue;
+          const description = [["座位号", item.seat], ["考试类型", item.examName], ["考试方式", item.method], ["课程代码", item.code], ["备注", item.remark]].filter(([, value2]) => value2).map(([label3, value2]) => label3 + "：" + value2).join("\n");
+          events.push({
+            key: JSON.stringify(["exam", item.title, item.code, item.examName, date, start2, item.klass]),
+            date,
+            start: start2,
+            end,
+            title: "【考试】" + item.title,
+            room: [item.campus, item.room].filter(Boolean).join(" "),
+            description
+          });
+        }
+        return { events, skipped, filename: ["南邮考试", term2, multiple ? "第" + page2 + "页" : ""].filter(Boolean).join("-") };
+      }
+    };
+  }
+  var init_exam_ics = __esm({
+    "src/exam-ics.js"() {
+      init_vue_runtime_esm_bundler();
+      init_ics_dialog();
+      __name(examExport, "examExport");
     }
   });
 
@@ -25159,7 +25387,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             nextTick(() => popup2.value?.querySelector("[data-focus=true]")?.scrollIntoView({ block: "nearest" }));
           }
           __name(setPointer, "setPointer");
-          function toggle() {
+          function toggle2() {
             if (open.value) {
               dismiss2();
               return;
@@ -25172,7 +25400,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               setPointer(props.index);
             });
           }
-          __name(toggle, "toggle");
+          __name(toggle2, "toggle");
           function select(index) {
             if (props.disabled || !props.items[index] || props.items[index].disabled) return;
             props.onSelect(index);
@@ -25193,7 +25421,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               return;
             }
             if (!open.value) {
-              toggle();
+              toggle2();
               return;
             }
             if (e.key === "Enter" || e.key === " ") {
@@ -25221,7 +25449,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             document.removeEventListener("scroll", resize2, true);
           });
           return () => h("span", { class: "mi-choice", ref: box, onKeydown: keys2 }, [
-            h(Y, { disabled: props.disabled, "aria-label": props.label, "aria-haspopup": "listbox", "aria-expanded": open.value, onClick: toggle }, () => [h("span", props.items[props.index]?.text || "请选择"), h("svg", { viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor", "stroke-width": 1.9 }, h("path", { d: "M4 6l4 4 4-4" }))]),
+            h(Y, { disabled: props.disabled, "aria-label": props.label, "aria-haspopup": "listbox", "aria-expanded": open.value, onClick: toggle2 }, () => [h("span", props.items[props.index]?.text || "请选择"), h("svg", { viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor", "stroke-width": 1.9 }, h("path", { d: "M4 6l4 4 4-4" }))]),
             open.value ? h("div", { popover: "manual", class: "mi-options", ref: popup2, role: "listbox", "aria-label": props.label }, [
               h(ae, {}, () => props.items.map((item, i) => h("button", { type: "button", role: "option", tabindex: -1, disabled: item.disabled, "aria-selected": props.index === i, "data-focus": pointer.value === i, onClick: /* @__PURE__ */ __name(() => select(i), "onClick") }, [item.text, h("span", i === props.index ? "✓" : "")])))
             ]) : null
@@ -25273,8 +25501,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       const rank = [0, 0, 0], timeline = [null];
       for (let p2 = 1; p2 <= model.count; p2++) {
         const raw = model.periods.get(p2) || {}, user = overrides.value[p2] || {};
-        const stamp = raw.start || raw.end;
-        const section = user.section ?? raw.section ?? (stamp ? number2(stamp) < 750 ? 0 : number2(stamp) < 1080 ? 1 : 2 : p2 <= 5 ? 0 : p2 <= 9 ? 1 : 2);
+        const stamp2 = raw.start || raw.end;
+        const section = user.section ?? raw.section ?? (stamp2 ? number2(stamp2) < 750 ? 0 : number2(stamp2) < 1080 ? 1 : 2 : p2 <= 5 ? 0 : p2 <= 9 ? 1 : 2);
         const base = defaultRange(p2, section, rank[section]++);
         const duration = base[0] ? number2(base[1]) - number2(base[0]) : 45;
         const start2 = user.start || raw.start || (raw.end ? clock(Math.max(0, number2(raw.end) - duration)) : base[0]);
@@ -25313,7 +25541,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         h("p", "按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。"),
         ...draft.value.map((t, i) => h("div", { class: "time-row" }, [
           h("b", "第 " + (i + 1) + " 节"),
-          h(Choice, { label: "第" + (i + 1) + "节分段", index: t.section, items: parts.map((text4) => ({ text: text4 })), onSelect: /* @__PURE__ */ __name((i2) => t.section = i2, "onSelect") }),
+          h(Choice, { label: "第" + (i + 1) + "节分段", index: t.section, items: parts.map((text5) => ({ text: text5 })), onSelect: /* @__PURE__ */ __name((i2) => t.section = i2, "onSelect") }),
           ...["start", "end"].map((k, n) => h("input", { type: "time", "aria-label": "第" + (i + 1) + "节" + (n ? "下课" : "上课"), value: t[k], onInput: /* @__PURE__ */ __name((e) => t[k] = e.target.value, "onInput") }))
         ])),
         message.value ? h("p", { role: "alert" }, message.value) : null,
@@ -25471,8 +25699,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
 
   // src/weekly-grid.js
   function dateNumber(s) {
-    const stamp = Date.parse(s.replace(/[./]/g, "-") + "T00:00:00Z");
-    return Number.isFinite(stamp) ? stamp / dayMs : null;
+    const stamp2 = Date.parse(s.replace(/[./]/g, "-") + "T00:00:00Z");
+    return Number.isFinite(stamp2) ? stamp2 / dayMs : null;
   }
   function weekRanges(doc2) {
     const options = doc2.querySelector("select#zs,select[name=zs]")?.options || [];
@@ -25808,10 +26036,10 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         for (const [i, col] of columns2.entries()) {
           const cell = tr.cells[i];
           if (!cell) continue;
-          const text4 = cellText(cell);
-          if (!text4 || /^[-—]+$/.test(text4)) continue;
-          if (col.name && col.visible) data[col.name] = text4;
-          else if (col.visible && col.label && !/操作|序号|选择|详情/.test(col.label) && cell.style.display !== "none" && !cell.querySelector("input,button")) data.extra.push([col.label, text4]);
+          const text5 = cellText(cell);
+          if (!text5 || /^[-—]+$/.test(text5)) continue;
+          if (col.name && col.visible) data[col.name] = text5;
+          else if (col.visible && col.label && !/操作|序号|选择|详情/.test(col.label) && cell.style.display !== "none" && !cell.querySelector("input,button")) data.extra.push([col.label, text5]);
         }
         if (!data.name || data.year && filterYear && !data.year.includes(filterYear)) continue;
         if (data.semester && filterTerm) {
@@ -25896,11 +26124,11 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     return null;
   }
   function parseDetails(raw) {
-    const text4 = raw.replace(/\u00a0/g, " ").trim();
-    const fields3 = [...text4.matchAll(inlineField)];
-    const record = { name: strip(text4.slice(0, fields3[0]?.index ?? text4.length)), extra: [] };
+    const text5 = raw.replace(/\u00a0/g, " ").trim();
+    const fields3 = [...text5.matchAll(inlineField)];
+    const record = { name: strip(text5.slice(0, fields3[0]?.index ?? text5.length)), extra: [] };
     for (const [i, m] of fields3.entries()) {
-      const value2 = strip(text4.slice(m.index + m[0].length, fields3[i + 1]?.index ?? text4.length));
+      const value2 = strip(text5.slice(m.index + m[0].length, fields3[i + 1]?.index ?? text5.length));
       const name2 = detailKeys[m[1]];
       if (!value2) continue;
       if (["assessment", "remark", "hours"].includes(name2)) record.extra.push([m[1], value2]);
@@ -25908,7 +26136,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       else if (record[name2] !== value2) record[name2] += "、" + value2;
     }
     if (!fields3.length) {
-      const lines = text4.split(/\n+/).map(strip).filter(Boolean);
+      const lines = text5.split(/\n+/).map(strip).filter(Boolean);
       record.name = lines.shift() || "";
       if (lines.length) record.extra.push(["补充信息", lines.join(" · ")]);
     }
@@ -26165,6 +26393,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       return false;
     }
   }
+  function savedMonday({ year, half }) {
+    return year && half ? parseMonday(read2("semesterMonday:" + year + "-" + half)) : null;
+  }
   function semesterStart(refresh) {
     const editing = ref(false), draft = ref(""), error = ref(""), value2 = ref("");
     let key4 = "", first = 0;
@@ -26248,7 +26479,286 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       __name(parseMonday, "parseMonday");
       __name(read2, "read");
       __name(write, "write");
+      __name(savedMonday, "savedMonday");
       __name(semesterStart, "semesterStart");
+    }
+  });
+
+  // src/ics-dates.js
+  function sourceURL() {
+    try {
+      if (sameSite(top.location)) {
+        const url = weeklyURL(scan(top.document).items);
+        if (url) return url;
+      }
+    } catch {
+    }
+    return new URL(path.slice(1) + "?layout=default", siteRoot).href;
+  }
+  function schoolMondays(doc2) {
+    return new Map(weekRanges(doc2).filter((r) => r.number >= 1 && (r.start + 3) % 7 === 0).map((r) => [r.number, r.start]));
+  }
+  async function loadMondays(root, site, signal) {
+    const frame3 = document.createElement("iframe");
+    frame3.name = "ny-week-source";
+    frame3.hidden = true;
+    frame3.title = "读取导出学期的教学周";
+    const deadline = performance.now() + 7e3;
+    async function waitFor(read5) {
+      while (!signal.aborted && performance.now() < deadline) {
+        const result = read5();
+        if (result) return result;
+        await new Promise((resolve3) => setTimeout(resolve3, 100));
+      }
+      return null;
+    }
+    __name(waitFor, "waitFor");
+    const abort = /* @__PURE__ */ __name(() => frame3.remove(), "abort");
+    signal.addEventListener("abort", abort, { once: true });
+    try {
+      frame3.src = sourceURL();
+      root.appendChild(frame3);
+      const doc2 = await waitFor(() => {
+        const d = frame3.contentDocument;
+        return d?.readyState === "complete" && d.location.href !== "about:blank" && d;
+      });
+      if (!doc2 || !sameSite(doc2.location) || sitePath(doc2.location).toLowerCase() !== path.toLowerCase()) return null;
+      const year = /* @__PURE__ */ __name(() => doc2.querySelector("select#xnm,select[name=xnm]"), "year");
+      const term2 = /* @__PURE__ */ __name(() => doc2.querySelector("select#xqm,select[name=xqm]"), "term");
+      const yearOf = /* @__PURE__ */ __name((o) => Number(o?.value.match(/20\d{2}/)?.[0]), "yearOf");
+      const halfOf = /* @__PURE__ */ __name((o) => ({ "3": 1, "12": 2, "16": 3, "1": 1, "2": 2 })[o?.value], "halfOf");
+      const choose2 = /* @__PURE__ */ __name((option) => {
+        option.selected = true;
+        option.closest("select").dispatchEvent(new doc2.defaultView.Event("change", { bubbles: true }));
+      }, "choose");
+      const targetYear = [...year()?.options || []].find((o) => !o.disabled && yearOf(o) === site.year);
+      if (!targetYear) return null;
+      if (!targetYear.selected) choose2(targetYear);
+      const from = site.half === 1 ? Date.UTC(site.year, 6, 1) : Date.UTC(site.year + 1, site.half === 3 ? 4 : 0, 1);
+      const until = site.half === 1 ? Date.UTC(site.year + 1, 0, 1) : Date.UTC(site.year + 1, site.half === 3 ? 8 : 5, 1);
+      return await waitFor(() => {
+        if (yearOf(year()?.selectedOptions[0]) !== site.year) return null;
+        const target = [...term2()?.options || []].find((o) => !o.disabled && halfOf(o) === site.half);
+        if (!target) return null;
+        if (!target.selected) {
+          choose2(target);
+          return null;
+        }
+        const dates = schoolMondays(doc2);
+        if (!dates.size) return null;
+        const [n, day2] = dates.entries().next().value;
+        const first = (day2 - 7 * (n - 1)) * 864e5;
+        return first >= from && first < until ? dates : null;
+      });
+    } finally {
+      signal.removeEventListener("abort", abort);
+      frame3.remove();
+    }
+  }
+  var path;
+  var init_ics_dates = __esm({
+    "src/ics-dates.js"() {
+      init_menu();
+      init_site();
+      init_weekly_grid();
+      path = "/kbcx/xskbcxZccx_cxXskbcxIndex.html";
+      __name(sourceURL, "sourceURL");
+      __name(schoolMondays, "schoolMondays");
+      __name(loadMondays, "loadMondays");
+    }
+  });
+
+  // src/teaching-week.js
+  function weekRule(raw) {
+    const value2 = String(raw || "").normalize("NFKC").replace(/\s/g, "").replace(/[～~—－–至]/g, "-");
+    if (/^(?:每周|全周|全部周|每星期)$/.test(value2)) return [{ first: 1, last: Infinity }];
+    const chunks = value2.split(/[,，、;；\/]/).filter(Boolean);
+    if (!chunks.length) return null;
+    const common = chunks.length > 1 && chunks.slice(0, -1).every((s) => !/[单双周]/.test(s)) ? value2.match(/[单双]/)?.[0] : "";
+    const rules = [];
+    for (const piece of chunks) {
+      if (/[单双].*[单双]/.test(piece)) return null;
+      const parity = piece.match(/[单双]/)?.[0] || common;
+      const stripped = piece.replace(/[第周()单双]/g, "");
+      if (!stripped && parity) {
+        rules.push({ first: 1, last: Infinity, parity });
+        continue;
+      }
+      const range = stripped.match(/^(\d{1,2})(?:-(\d{1,2}))?$/);
+      if (!range) return null;
+      const first = +range[1], last2 = +(range[2] || range[1]);
+      if (!first || last2 < first || last2 > 53) return null;
+      rules.push({ first, last: last2, parity });
+    }
+    return rules;
+  }
+  function matchesWeek(rules, week) {
+    return rules.some(({ first, last: last2, parity }) => week >= first && week <= last2 && (!parity || week % 2 === (parity === "单" ? 1 : 0)));
+  }
+  var init_teaching_week = __esm({
+    "src/teaching-week.js"() {
+      __name(weekRule, "weekRule");
+      __name(matchesWeek, "matchesWeek");
+    }
+  });
+
+  // src/timetable-ics.js
+  function exportTerm(doc2) {
+    const values = "#xnm,select[aria-label=学年],select[name=xnm],input[name=xnm],#xn";
+    const sem = "#xqm,select[aria-label=学期],select[name=xqm],input[name=xqm],#xq";
+    const raw = get(doc2, values).match(/20\d{2}/)?.[0];
+    const code = get(doc2, sem).replace(/^第([一二12])学期$/, "$1");
+    const part = { "3": 1, "12": 2, "16": 3, "1": 1, "2": 2, "一": 1, "二": 2 }[code];
+    const banner = [...doc2.querySelectorAll(".index_xl,.index_grxx,.current-term,.semester,.term-info,.kb-title,.xnxq,.term-name,.navbar-header,.school-calendar")].map(text).join(" ");
+    const label3 = banner.match(/(20\d{2})\s*[-—–]\s*20\d{2}\s*(?:学年)?\s*[-第]?\s*([12一二])\s*(?:学期)?/);
+    const year = Number(raw || label3?.[1]);
+    const half = part || { "一": 1, "二": 2, "1": 1, "2": 2 }[label3?.[2]];
+    return { year, half };
+  }
+  function exportWeek(model, doc2) {
+    if (model.selectedWeek) return model.selectedWeek;
+    if (!model.datedGrid || doc2.querySelector("input[name=radio1]:checked")?.value === "2") return null;
+    const selector3 = doc2.querySelector("select#zs,select[name=zs]");
+    const number4 = Number(selector3?.selectedOptions[0]?.textContent.trim().match(/^第?\s*(\d{1,2})(?:周|\s|$)/)?.[1] || selector3?.value);
+    return Number.isInteger(number4) && number4 > 0 && number4 <= 53 ? number4 : 0;
+  }
+  function listExport() {
+    const rows = readCourseLists(document);
+    const model = asCalendar(null, rows) || { events: [], periods: /* @__PURE__ */ new Map(), count: 0, other: rows.map((r) => [r.name]) };
+    return timetableExport(model, scheduleEditor()(model).timeline, true);
+  }
+  function timetableExport(model, timeline, loadedList = false) {
+    const doc2 = model.table?.ownerDocument || document;
+    const site = exportTerm(doc2);
+    const selectedWeek = exportWeek(model, doc2);
+    const single = selectedWeek !== null;
+    const label3 = site.year && site.half ? site.year + "-" + (site.year + 1) + "学年第" + site.half + "学期" : "";
+    const saved2 = savedMonday(site);
+    const local = schoolMondays(doc2);
+    const pageStart = doc2.querySelector("#xqksrq,#kxrq,#xqkssj,#xqksrqStr,[name=xqksrq],#firstWeekStart,[data-first-monday]");
+    const published = (pageStart?.value || pageStart?.dataset.firstMonday || pageStart?.textContent || "").trim();
+    const date = published.match(/^(\d{4})[-年/.](\d{1,2})[-月/.](\d{1,2})/);
+    const fallback = saved2 ?? (date ? parseMonday([date[1], date[2].padStart(2, "0"), date[3].padStart(2, "0")].join("-")) : null);
+    const courses = model.events.map((e) => ({ ...e, rules: weekRule(e.rawWeeks) ?? weekRule(e.weeks) }));
+    const limits = courses.flatMap((e) => e.rules?.map((r) => r.last) || []);
+    const openEnded = limits.includes(Infinity);
+    const last2 = Math.max(0, ...limits.filter(Number.isFinite));
+    function dates(mondays) {
+      const anchor2 = mondays.has(1) ? 1 : mondays.has(selectedWeek) ? selectedWeek : Math.min(...mondays.keys());
+      const first = mondays.size ? mondays.get(anchor2) - 7 * (anchor2 - 1) : fallback;
+      const monday2 = first === null ? "" : iso(first);
+      return { mondays, monday: monday2, initial: monday2, last: Math.max(last2, ...mondays.keys(), openEnded && !mondays.size ? 20 : 0) };
+    }
+    __name(dates, "dates");
+    const lookup = !!(schoolSite && label3 && !model.datedGrid && (!local.size || local.size < last2 || !local.has(1)));
+    const rangeLabel = loadedList ? "已加载列表 · 全部周次" : "整个学期";
+    const monthDay = /* @__PURE__ */ __name((value2) => Number(value2.slice(5, 7)) + "月" + Number(value2.slice(8)) + "日", "monthDay");
+    return {
+      title: "导出课程日历",
+      defaults: { ...dates(local), loading: lookup, week: selectedWeek ?? 0, room: true, teacher: true, period: true, alarms: "15" },
+      async load(s, root, signal) {
+        if (!s.loading) return;
+        const remote = await loadMondays(root, site, signal).catch(() => null);
+        if (signal.aborted) return;
+        if (remote) Object.assign(s, dates(new Map([...local, ...remote])));
+        s.loading = false;
+      },
+      summary(s, events, error) {
+        const start2 = events[0]?.date, end = events.at(-1)?.date;
+        const span2 = start2 && start2.slice(0, 4) === end.slice(0, 4) ? monthDay(start2) + " 至 " + monthDay(end) : start2 + " 至 " + end;
+        const scope = single ? "仅导出当前查询的第 " + (selectedWeek || "?") + " 周" : s.week ? "第 " + s.week + " 周" : rangeLabel;
+        return h("div", { class: "ics-course-summary", "aria-live": "polite" }, [
+          h("div", [label3, scope].filter(Boolean).join(" · ")),
+          h("strong", error || "共 " + new Set(events.map((e) => e.title)).size + " 门课程 · " + events.length + " 条日程"),
+          start2 ? h("small", span2 + " · 北京时间") : null
+        ]);
+      },
+      fields(s) {
+        const options = Array.from({ length: Math.max(20, last2, ...s.mondays.keys()) }, (_, i) => [i + 1, "第 " + (i + 1) + " 周"]);
+        return [
+          choice("课前提醒", [["", "不提醒"], ["5", "提前 5 分钟"], ["10", "提前 10 分钟"], ["15", "提前 15 分钟"], ["30", "提前 30 分钟"], ["60", "提前 1 小时"]], s.alarms, (v) => s.alarms = v),
+          s.loading ? null : h("details", { class: "ics-advanced", open: !s.initial }, [
+            h("summary", "高级设置"),
+            single ? null : choice("导出范围", [[0, rangeLabel], ...options], s.week, (v) => s.week = +v),
+            h("label", { class: "ics-row" }, ["第一教学周周一", h("input", { type: "date", value: s.monday, onInput: /* @__PURE__ */ __name((e) => s.monday = e.target.value, "onInput") })]),
+            h("small", s.monday !== s.initial ? "本次校正仅用于导出" : s.mondays.size ? "按学校公布的教学周日期导出，缺失周次按周一推算" : saved2 !== null ? "使用首页保存的开学日" : fallback !== null ? "使用页面开学日" : "未读取到教学周日期，请手动选择第一周的星期一。"),
+            openEnded && !s.week ? h("label", { class: "ics-row" }, ["每周课程截止周", h("input", { type: "number", min: 1, max: 53, value: s.last, onInput: /* @__PURE__ */ __name((e) => s.last = +e.target.value, "onInput") })]) : null,
+            h("div", { class: "ics-checks" }, [toggle("上课地点", s, "room"), toggle("任课教师", s, "teacher"), toggle("周次和节次", s, "period")])
+          ])
+        ];
+      },
+      preview(s) {
+        if (s.loading) return { error: "正在读取学校教学周…" };
+        if (single && !selectedWeek) return { error: "无法确认查询周次，请重新选择教学周并查询。" };
+        const startDay = parseMonday(s.monday);
+        if (startDay === null) return { error: "请选择有效的星期一。" };
+        if (openEnded && !s.week && (!Number.isInteger(s.last) || s.last < 1 || s.last > 53)) return { error: "截止周应为 1 至 53 之间的整数。" };
+        const starts = [startDay - 7];
+        for (let n = 1; n <= 53; n++) {
+          const official = s.monday === s.initial ? s.mondays.get(n) : null;
+          starts.push(official ?? starts[n - 1] + 7);
+        }
+        const events = [], skipped = model.other.map((row) => row[0] + " · 未安排固定节次");
+        let reference = false;
+        for (const e of courses) {
+          if (!single && !e.rules) {
+            skipped.push(e.title + " · 周次不明 " + (e.weeks || ""));
+            continue;
+          }
+          const start2 = timeline[e.from]?.start, end = timeline[e.to]?.end;
+          const rules = single ? null : e.rules.map((r) => r.last === Infinity && !s.week ? { ...r, last: s.last } : r);
+          const until = s.week || Math.max(...rules.map((r) => r.last));
+          for (let n = s.week || 1; n <= until; n++) {
+            if (!single && !matchesWeek(rules, n)) continue;
+            if (!clock2.test(start2) || !clock2.test(end) || end <= start2) {
+              skipped.push(e.title + " · 第 " + e.from + "–" + e.to + " 节时间无效");
+              break;
+            }
+            const date2 = iso(starts[n] + e.d);
+            const description = [
+              s.teacher && e.teacher && "任课教师：" + e.teacher,
+              s.period && "第" + n + "教学周 · 第" + (e.from === e.to ? e.from : e.from + "–" + e.to) + "节"
+            ].filter(Boolean).join("\n");
+            reference ||= timeline[e.from].reference || timeline[e.to].reference;
+            events.push({
+              key: JSON.stringify(["course", e.title, date2, e.from, e.to, e.teacher, e.room]),
+              title: e.title,
+              date: date2,
+              start: start2,
+              end,
+              room: s.room ? e.room : "",
+              description
+            });
+          }
+        }
+        return {
+          events,
+          skipped,
+          warning: reference ? "部分课程使用参考时间，请按校区作息核对，必要时先校正节次。" : "",
+          filename: ["南邮课表", label3, loadedList ? "已加载列表" : "", s.week ? "第" + s.week + "周" : "全部教学周"].filter(Boolean).join("-")
+        };
+      }
+    };
+  }
+  var iso, clock2, text, get;
+  var init_timetable_ics = __esm({
+    "src/timetable-ics.js"() {
+      init_vue_runtime_esm_bundler();
+      init_semester();
+      init_site();
+      init_ics_dates();
+      init_teaching_week();
+      init_ics_dialog();
+      init_course_list();
+      init_periods();
+      iso = /* @__PURE__ */ __name((day2) => new Date(day2 * 864e5).toISOString().slice(0, 10), "iso");
+      clock2 = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
+      text = /* @__PURE__ */ __name((el) => String(el?.value || el?.textContent || "").trim(), "text");
+      get = /* @__PURE__ */ __name((doc2, s) => text(doc2.querySelector(s)), "get");
+      __name(exportTerm, "exportTerm");
+      __name(exportWeek, "exportWeek");
+      __name(listExport, "listExport");
+      __name(timetableExport, "timetableExport");
     }
   });
 
@@ -26275,14 +26785,14 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       ctx.fill();
     }
     __name(box, "box");
-    function text4(value2, x, y2, w, size = 18, weight = 450, color2 = ink, align = "left") {
+    function text5(value2, x, y2, w, size = 18, weight = 450, color2 = ink, align = "left") {
       if (!value2 || w <= 0) return;
       font(size, weight);
       ctx.fillStyle = color2;
       ctx.textAlign = align;
       ctx.fillText(String(value2), x, y2, w);
     }
-    __name(text4, "text");
+    __name(text5, "text");
     function wrap2(string, w, size, weight) {
       font(size, weight);
       const result = [];
@@ -26304,26 +26814,26 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     const extraCols = others2.length > 3 ? 2 : 1;
     const extraRows = Math.ceil(others2.length / extraCols);
     const extraHeight = extraRows ? Math.min(345, 48 + extraRows * 36) : 0;
-    const top = 168, bottom = H - 90 - extraHeight;
+    const top2 = 168, bottom = H - 90 - extraHeight;
     const bands = [];
     for (let p2 = 1; p2 <= count; p2++) {
       if (p2 === 1 || timing.timeline[p2]?.section !== timing.timeline[p2 - 1]?.section) bands.push(p2);
     }
-    const rowHeight = (bottom - top - 12 * (bands.length - 1)) / count;
-    const y = /* @__PURE__ */ __name((p2) => top + (p2 - 1) * rowHeight + bands.filter((i) => i > 1 && i <= p2).length * 12, "y");
+    const rowHeight = (bottom - top2 - 12 * (bands.length - 1)) / count;
+    const y = /* @__PURE__ */ __name((p2) => top2 + (p2 - 1) * rowHeight + bands.filter((i) => i > 1 && i <= p2).length * 12, "y");
     box(margin, 47, 8, 42, blue, 4);
-    text4("个人课表", margin + 22, 67, 215, 35, 700);
-    text4(compact2([caption4, week ? "第 " + week + " 教学周" : "全部教学周"]), margin + 215, 70, 900, 21, 500, muted);
-    text4("南京邮电大学", W - margin, 67, 290, 22, 600, blue, "right");
+    text5("个人课表", margin + 22, 67, 215, 35, 700);
+    text5(compact2([caption4, week ? "第 " + week + " 教学周" : "全部教学周"]), margin + 215, 70, 900, 21, 500, muted);
+    text5("南京邮电大学", W - margin, 67, 290, 22, 600, blue, "right");
     box(margin, 105, inner, 52, "#e9f1fd", 11);
-    text4("节次 / 时间", margin + axis / 2, 131, axis - 8, 17, 600, muted, "center");
-    days2.forEach((d, i) => text4(d, margin + axis + column * (i + 0.5), 131, column - 12, 20, 600, ink, "center"));
+    text5("节次 / 时间", margin + axis / 2, 131, axis - 8, 17, 600, muted, "center");
+    days2.forEach((d, i) => text5(d, margin + axis + column * (i + 0.5), 131, column - 12, 20, 600, ink, "center"));
     for (let p2 = 1; p2 <= count; p2++) {
       const row = timing.timeline[p2], a = y(p2);
       if (bands.includes(p2) && p2 > 1) box(margin, a - 7, inner, 2, "#aabdd7");
       box(margin, a, axis - 5, rowHeight - 3, "#f0f4fa", 6);
-      text4((bands.includes(p2) ? timing.parts[row?.section] + "  " : "") + "第 " + p2 + " 节", margin + (axis - 5) / 2, a + rowHeight * 0.32, axis - 12, Math.min(17, rowHeight * 0.33), 650, ink, "center");
-      text4(row?.start && row?.end ? row.start + "–" + row.end : "时间待定", margin + (axis - 5) / 2, a + rowHeight * 0.68, axis - 12, Math.min(16, rowHeight * 0.3), 500, muted, "center");
+      text5((bands.includes(p2) ? timing.parts[row?.section] + "  " : "") + "第 " + p2 + " 节", margin + (axis - 5) / 2, a + rowHeight * 0.32, axis - 12, Math.min(17, rowHeight * 0.33), 650, ink, "center");
+      text5(row?.start && row?.end ? row.start + "–" + row.end : "时间待定", margin + (axis - 5) / 2, a + rowHeight * 0.68, axis - 12, Math.min(16, rowHeight * 0.3), 500, muted, "center");
       for (let i = 0; i < 7; i++) box(margin + axis + i * column + 2, a, column - 5, rowHeight - 3, "#f7f9fc", 5);
     }
     for (let d = 0; d < 7; d++) {
@@ -26371,29 +26881,29 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
           let cursor = a + (height - total * scale2) / 2;
           for (const [value2, fs, weight] of lines) {
             const lineHeight = fs * 1.26 * scale2;
-            text4(value2, left + 14, cursor + lineHeight / 2, usable, fs * scale2, weight, `hsl(${hue} 70% 25%)`);
+            text5(value2, left + 14, cursor + lineHeight / 2, usable, fs * scale2, weight, `hsl(${hue} 70% 25%)`);
             cursor += lineHeight;
           }
           ctx.restore();
         }
       });
     }
-    if (!events.length) text4("当前范围没有已排时间的课程", W / 2, (top + bottom) / 2, 600, 23, 500, muted, "center");
+    if (!events.length) text5("当前范围没有已排时间的课程", W / 2, (top2 + bottom) / 2, 600, 23, 500, muted, "center");
     if (extraRows) {
-      text4("其他课程", margin, bottom + 25, 170, 20, 650);
+      text5("其他课程", margin, bottom + 25, 170, 20, 650);
       const line = (extraHeight - 48) / extraRows;
       const unit = inner / extraCols;
       others2.forEach((row, i) => {
         const x = margin + i % extraCols * unit, center = bottom + 48 + (Math.floor(i / extraCols) + 0.5) * line;
         box(x, center - line * 0.45, unit - 6, line * 0.9, "#f1f5fa", 5);
-        text4(row[0], x + 12, center, unit * 0.39, Math.min(17, line * 0.62), 600);
-        text4(compact2(row.slice(1)), x + unit * 0.43, center, unit * 0.54, Math.min(16, line * 0.6), 450, muted);
+        text5(row[0], x + 12, center, unit * 0.39, Math.min(17, line * 0.62), 600);
+        text5(compact2(row.slice(1)), x + unit * 0.43, center, unit * 0.54, Math.min(16, line * 0.6), 450, muted);
       });
     }
     box(margin, H - 69, inner, 1.5, "#d7e0ed");
     const reference = timing.timeline.some((t) => t?.reference);
-    text4(compact2([events.length + " 条排课", others2.length ? "其他课程 " + others2.length + " 门" : "", reference ? "含参考时间，请以学校作息为准" : ""]), margin, H - 46, inner - 250, 15, 450, muted);
-    text4("1 / 1", W - margin, H - 46, 120, 16, 550, muted, "right");
+    text5(compact2([events.length + " 条排课", others2.length ? "其他课程 " + others2.length + " 门" : "", reference ? "含参考时间，请以学校作息为准" : ""]), margin, H - 46, inner - 250, 15, 450, muted);
+    text5("1 / 1", W - margin, H - 46, 120, 16, 550, muted, "right");
     return canvas2;
   }
   async function makePDF(canvas2) {
@@ -26429,11 +26939,11 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     return new Blob(parts2, { type: "application/pdf" });
   }
   function selectedTerm() {
-    const choice = /* @__PURE__ */ __name((names2, word2) => {
+    const choice2 = /* @__PURE__ */ __name((names2, word2) => {
       const select = document.querySelector(names2) || [...document.querySelectorAll("select")].find((s) => s.getAttribute("aria-label") === word2);
       return select?.selectedOptions?.[0]?.textContent?.trim() || "";
     }, "choice");
-    return [choice("select#xnm,select[name=xnm]", "学年"), choice("select#xqm,select[name=xqm]", "学期")].filter(Boolean).join("  ");
+    return [choice2("select#xnm,select[name=xnm]", "学年"), choice2("select#xqm,select[name=xqm]", "学期")].filter(Boolean).join("  ");
   }
   function pdfAction() {
     const busy = ref(false), message = ref("");
@@ -26785,6 +27295,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
           full,
           lines,
           weeks,
+          rawWeeks: listed,
           details: details2,
           room: selected(/^(?:上课地点|场地|教室)$/) || named(".cdmc,.room,.location,[data-room]", "data-room") || room,
           teacher: selected(/^(?:教师|任课教师)$/) || named(".xm,.teacher,.jsxm,.jsmc,[data-teacher]", "data-teacher") || teacher,
@@ -26900,7 +27411,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     const chosen = ref(-1), week = ref(0), agenda = ref(matchMedia("(max-width: 720px)").matches);
     const expanded = ref(""), showList = ref(false), listView = courseListView();
     let previousTable, previousWeek;
-    const print = pdfAction();
+    const print = pdfAction(), exportICS = calendarAction();
     const readSchedule = scheduleEditor();
     return (model, filter2) => {
       if (previousTable !== model.table) {
@@ -26992,6 +27503,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         model.selectedWeek ? h("span", { class: "data-week" }, "第 " + model.selectedWeek + " 教学周") : choices.length ? h(Choice, { label: "按教学周筛选", index: week.value, items: [{ text: "全部教学周" }, ...Array.from({ length: Math.max(20, ...choices) }, (_, i) => ({ text: "第 " + (i + 1) + " 周" }))], onSelect: /* @__PURE__ */ __name((i) => week.value = i, "onSelect") }) : null,
         schedule.setting,
         print(model, week.value, happens),
+        exportICS(() => timetableExport(model, timeline)),
         h("span", { class: "cal-stat" }, events.length + " 个课程安排")
       ]);
       const detail = current ? h("div", { class: "course-detail", style: courseStyle(current.title) }, [
@@ -27020,6 +27532,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   var days3, tidy, weekday;
   var init_calendar2 = __esm({
     "src/calendar.js"() {
+      init_ics_dialog();
+      init_timetable_ics();
       init_weekly_grid();
       init_timetable_pdf();
       init_course_list();
@@ -27055,10 +27569,10 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   function term(doc2, home) {
     const values = home ? "#dqxn,#dqxnm,[name=dqxnm],#xnm,input[name=xnm]" : "#xnm,select[name=xnm],input[name=xnm],#xn";
     const sem = home ? "#dqxq,#dqxqm,[name=dqxqm],#xqm,input[name=xqm]" : "#xqm,select[name=xqm],input[name=xqm],#xq";
-    const raw = get(doc2, values).match(/20\d{2}/)?.[0];
-    const code = get(doc2, sem);
+    const raw = get2(doc2, values).match(/20\d{2}/)?.[0];
+    const code = get2(doc2, sem);
     const part = { "3": 1, "12": 2, "16": 3, "1": 1, "2": 2, "一": 1, "二": 2 }[code];
-    const banner = [...doc2.querySelectorAll(".index_xl,.index_grxx,.current-term,.semester,.term-info,.kb-title,.xnxq,.term-name,.navbar-header,.school-calendar")].map(text).join(" ");
+    const banner = [...doc2.querySelectorAll(".index_xl,.index_grxx,.current-term,.semester,.term-info,.kb-title,.xnxq,.term-name,.navbar-header,.school-calendar")].map(text2).join(" ");
     const label3 = banner.match(/(20\d{2})\s*[-—–]\s*20\d{2}\s*(?:学年)?\s*[-第]?\s*([12一二])\s*(?:学期)?/);
     const year = Number(raw || label3?.[1]);
     const half = part || { "一": 1, "二": 2, "1": 1, "2": 2 }[label3?.[2]];
@@ -27072,12 +27586,12 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     const candidates = [...doc2.querySelectorAll(sources)];
     for (const el of candidates) {
       if (week) break;
-      const content = text(el);
+      const content = text2(el);
       week = weekNum(el.dataset.week || content) || weekNum(content.match(/(?:当前|本周|今天|现在|教学周)[^\d]{0,8}(\d{1,2})\s*(?:教学)?周/)?.[1]);
       if (!week && (content.match(/第\s*\d+\s*周/g) || []).length === 1) week = weekNum(content.match(/第\s*(\d{1,2})\s*周/)?.[1]);
     }
     if (!week) {
-      const start2 = dayNumber(get(doc2, "#xqksrq,#kxrq,#xqkssj,#xqksrqStr,[name=xqksrq],#firstWeekStart") || doc2.querySelector("[data-first-monday]")?.dataset.firstMonday);
+      const start2 = dayNumber(get2(doc2, "#xqksrq,#kxrq,#xqkssj,#xqksrqStr,[name=xqksrq],#firstWeekStart") || doc2.querySelector("[data-first-monday]")?.dataset.firstMonday);
       if (start2 != null) week = weekNum(1 + (monday(today) - monday(start2)) / 7);
     }
     return { ...site, week };
@@ -27106,7 +27620,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       return !!range && week >= +range[1] && week <= +(range[2] || range[1]);
     });
   }
-  function sourceURL(items) {
+  function sourceURL2(items) {
     const row = items.find((r) => /个人课表|学生课表|我的课表/.test(r.title) && !/按周次/.test(r.title));
     if (!row) return null;
     const node = row.node;
@@ -27157,7 +27671,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         }
       }
       const byDate = datedRequest?.value;
-      const url = byDate || datedRequest?.waiting ? null : sourceURL(items.value);
+      const url = byDate || datedRequest?.waiting ? null : sourceURL2(items.value);
       if (!url && frame3) {
         frameObserver?.disconnect();
         frame3.remove();
@@ -27250,14 +27764,14 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) observe();
       });
-      const clock2 = /* @__PURE__ */ __name(() => {
+      const clock3 = /* @__PURE__ */ __name(() => {
         clearTimeout(delayed);
         delayed = setTimeout(() => {
           refresh();
-          clock2();
+          clock3();
         }, dayMs2 - (Date.now() + 8 * 36e5) % dayMs2 + 1e3);
       }, "clock");
-      clock2();
+      clock3();
     }
     const render = /* @__PURE__ */ __name(() => {
       const view = snapshot.value || { week: 0, first: monday(today.value), rows: [] };
@@ -27285,7 +27799,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     }, "render");
     return { refresh, render, photo };
   }
-  var days4, dayMs2, chinaDay, monday, dateText, text, get, weekNum;
+  var days4, dayMs2, chinaDay, monday, dateText, text2, get2, weekNum;
   var init_week = __esm({
     "src/week.js"() {
       init_site();
@@ -27305,8 +27819,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         const date = new Date(n * dayMs2);
         return date.getUTCMonth() + 1 + "月" + date.getUTCDate() + "日";
       }, "dateText");
-      text = /* @__PURE__ */ __name((el) => String(el?.value || el?.textContent || "").trim(), "text");
-      get = /* @__PURE__ */ __name((doc2, s) => text(doc2.querySelector(s)), "get");
+      text2 = /* @__PURE__ */ __name((el) => String(el?.value || el?.textContent || "").trim(), "text");
+      get2 = /* @__PURE__ */ __name((doc2, s) => text2(doc2.querySelector(s)), "get");
       weekNum = /* @__PURE__ */ __name((t) => {
         const n = Number(String(t || "").trim().match(/^(?:第\s*)?(\d{1,2})(?:\s*(?:教学)?周)?$/)?.[1]);
         return n > 0 && n <= 32 ? n : 0;
@@ -27316,7 +27830,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       __name(timeInfo, "timeInfo");
       __name(currentTerm, "currentTerm");
       __name(weekMatch, "weekMatch");
-      __name(sourceURL, "sourceURL");
+      __name(sourceURL2, "sourceURL");
       __name(dashboard, "dashboard");
     }
   });
@@ -27344,7 +27858,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     }
   }
   function remember(items) {
-    write2(catalogKey, items.map(({ key: key4, title, path, group }) => ({ key: key4, title, path, group })));
+    write2(catalogKey, items.map(({ key: key4, title, path: path2, group }) => ({ key: key4, title, path: path2, group })));
   }
   function resume(items, open) {
     const req = read3(requestKey, null);
@@ -27520,7 +28034,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         if (!doc2?.body || !sameSite(doc2.location) || sitePath(doc2.location) !== sitePath(new URL(homepage))) return;
         const { items } = scan(doc2);
         if (!items.length) return;
-        rows.value = items.map(({ key: key4, title, path, group }) => ({ key: key4, title, path, group }));
+        rows.value = items.map(({ key: key4, title, path: path2, group }) => ({ key: key4, title, path: path2, group }));
         remember(rows.value);
         stopLoading();
       }, "check");
@@ -27902,9 +28416,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     parseExamTime: () => parseExamTime
   });
   function parseExamTime(raw) {
-    const text4 = clean6(raw);
-    if (!text4) return null;
-    const normalized2 = text4.replace(/[./年]/g, "-").replace(/月/g, "-").replace(/日/g, "").replace(/：/g, ":");
+    const text5 = clean6(raw);
+    if (!text5) return null;
+    const normalized2 = text5.replace(/[./年]/g, "-").replace(/月/g, "-").replace(/日/g, "").replace(/：/g, ":");
     const m = normalized2.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
     if (!m) return null;
     const year = +m[1], month = +m[2], day2 = +m[3];
@@ -27912,7 +28426,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day2) return null;
     const after2 = normalized2.slice(m.index + m[0].length);
     const clocks2 = [...after2.matchAll(/(\d{1,2}):(\d{2})/g)].map((x) => `${pad2(+x[1])}:${x[2]}`).filter((t) => +t.slice(0, 2) < 24 && +t.slice(3) < 60);
-    return { iso: `${year}-${pad2(month)}-${pad2(day2)}`, start: clocks2[0] || "", end: clocks2[1] || "", text: text4 };
+    return { iso: `${year}-${pad2(month)}-${pad2(day2)}`, start: clocks2[0] || "", end: clocks2[1] || "", text: text5 };
   }
   function readCell(row, cols, key4) {
     const td = row.querySelector(`td[aria-describedby="tabGrid_${key4}"]`) || row.cells[cols.indexOf(key4)];
@@ -27989,6 +28503,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     const mount2 = document.createElement("div");
     mount2.className = "desktop app exam-page";
     shadow.append(style, mount2);
+    const exportICS = calendarAction();
     const heading3 = specialHeading(host, "cal");
     const mobile = matchMedia("(max-width: 720px)");
     let saved2 = "";
@@ -28004,7 +28519,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     const showOriginal = ref(false);
     const termLabel = ref(readTermLabel());
     const now2 = ref(beijingNow());
-    const clock2 = setInterval(() => {
+    const clock3 = setInterval(() => {
       now2.value = beijingNow();
     }, 3e4);
     const autoSized = /* @__PURE__ */ new WeakSet();
@@ -28017,10 +28532,10 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       if (!next.items.find((i) => i.id === expanded.value)) expanded.value = "";
       const size = next.size;
       if (!showOriginal.value && next.multiple && next.page === 1 && size && !size.disabled && !autoSized.has(size) && next.items.length) {
-        const choice = [...size.options].filter((o) => !o.disabled && +o.value > +size.value && +o.value <= 500).at(-1);
-        if (choice) {
+        const choice2 = [...size.options].filter((o) => !o.disabled && +o.value > +size.value && +o.value <= 500).at(-1);
+        if (choice2) {
           autoSized.add(size);
-          size.value = choice.value;
+          size.value = choice2.value;
           size.dispatchEvent(new Event("change", { bubbles: true }));
         }
       }
@@ -28223,7 +28738,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         onBeforeUnmount(() => {
           observer2.disconnect();
           clearTimeout(timer);
-          clearInterval(clock2);
+          clearInterval(clock3);
         });
         return () => {
           const q = query.value.trim().toLowerCase();
@@ -28242,6 +28757,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               h("div", { class: "exam-top-actions" }, [
                 h(Y, { onClick: /* @__PURE__ */ __name(() => document.querySelector("#searchForm")?.scrollIntoView({ block: "center" }), "onClick") }, () => "查询条件"),
                 document.querySelector("#btn_dc") ? h(Y, { onClick: /* @__PURE__ */ __name(() => document.querySelector("#btn_dc")?.click(), "onClick") }, () => "导出") : null,
+                exportICS(() => examExport(data.value, filtered, termLabel.value, beijingNow()), data.value.multiple ? "导出本页 ICS" : "导出日历 ICS"),
                 h(Y, { onClick: showOriginalBlock }, () => originalOpen ? "收起原表格" : "查看原表格")
               ])
             ]),
@@ -28296,6 +28812,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_panel();
       init_calendar();
       init_exam_view();
+      init_ics_dialog();
+      init_exam_ics();
       init_periods();
       init_special_heading();
       clean6 = /* @__PURE__ */ __name((value2) => String(value2 == null ? "" : value2).replace(/\s+/g, " ").trim(), "clean");
@@ -28304,8 +28822,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       pad2 = /* @__PURE__ */ __name((n) => String(n).padStart(2, "0"), "pad");
       beijingNow = /* @__PURE__ */ __name(() => new Date(Date.now() + 8 * 36e5).toISOString().slice(0, 16), "beijingNow");
       todayISO = /* @__PURE__ */ __name(() => beijingNow().slice(0, 10), "todayISO");
-      weekdayIndex = /* @__PURE__ */ __name((iso) => {
-        const [y, m, d] = iso.split("-").map(Number);
+      weekdayIndex = /* @__PURE__ */ __name((iso2) => {
+        const [y, m, d] = iso2.split("-").map(Number);
         return (new Date(Date.UTC(y, m - 1, d)).getUTCDay() + 6) % 7;
       }, "weekdayIndex");
       byTime2 = /* @__PURE__ */ __name((a, b) => (a.time.iso || "~").localeCompare(b.time.iso || "~") || (a.time.start || "~").localeCompare(b.time.start || "~"), "byTime");
@@ -28428,21 +28946,21 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     return value2;
   }
   function courseProgress(link, courses) {
-    const text4 = clean7(link?.textContent);
-    const total = clean7(link?.querySelector("[name=zms]")?.textContent) || text4.match(/共\s*[（(]?\s*(\d+)/)?.[1];
-    const passed = clean7(link?.querySelector("[name=yxmc],[name=tgms]")?.textContent) || text4.match(/通过\s*[（(]?\s*(\d+)/)?.[1];
+    const text5 = clean7(link?.textContent);
+    const total = clean7(link?.querySelector("[name=zms]")?.textContent) || text5.match(/共\s*[（(]?\s*(\d+)/)?.[1];
+    const passed = clean7(link?.querySelector("[name=yxmc],[name=tgms]")?.textContent) || text5.match(/通过\s*[（(]?\s*(\d+)/)?.[1];
     const done = courses.filter((c) => c.status.tone === "done").length;
     return `已修 ${/^\d+$/.test(passed) ? passed : done}/${/^\d+$/.test(total) ? total : courses.length}`;
   }
   function readLi(li) {
     const titleDiv = directChildren(li).find((c) => c.classList?.contains("title")) || li.querySelector(":scope > .title") || li;
     const p2 = directChildren(titleDiv).find((c) => c.tagName === "P") || titleDiv.querySelector("p.title1") || titleDiv;
-    const text4 = clean7(p2.textContent);
+    const text5 = clean7(p2.textContent);
     const rawReq = p2.getAttribute("yqzdxf");
     const rawGot = p2.getAttribute("yxxf");
-    const hasCredits = !!clean7(rawReq) || !!clean7(rawGot) || /要求学分\s*[:：]\s*\d/.test(text4);
-    const req = clean7(rawReq) ? num(rawReq) : num(text4.match(/要求学分\s*[:：]\s*([\d.]+)/)?.[1]);
-    const got = clean7(rawGot) ? num(rawGot) : num(text4.match(/获得学分\s*[:：]\s*([\d.]+)/)?.[1]);
+    const hasCredits = !!clean7(rawReq) || !!clean7(rawGot) || /要求学分\s*[:：]\s*\d/.test(text5);
+    const req = clean7(rawReq) ? num(rawReq) : num(text5.match(/要求学分\s*[:：]\s*([\d.]+)/)?.[1]);
+    const got = clean7(rawGot) ? num(rawGot) : num(text5.match(/获得学分\s*[:：]\s*([\d.]+)/)?.[1]);
     const pClone = p2.cloneNode(true);
     pClone.querySelectorAll("span,font,a,br").forEach((n) => n.remove());
     const [heading3, ...requirements] = clean7(pClone.textContent).split(/(?=要求门次|要求学时|最低门数)/);
@@ -28489,8 +29007,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   }
   function flattenTree(nodes) {
     const courses = [], certs = [];
-    function visit(node, path) {
-      const next = path.concat(node.label);
+    function visit(node, path2) {
+      const next = path2.concat(node.label);
       if (node.extraRows.length) certs.push({ label: node.label, rows: node.extraRows });
       for (const row of node.courses) courses.push({ ...row, path: next.join(" › "), key: node.id + "-" + row.key });
       for (const child of node.children) visit(child, next);
@@ -29676,13 +30194,13 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       const wrapper = input.closest(".input-xspj,.radio-inline,.radio") || label3;
       if (!wrapper || !container.contains(wrapper) || wrapper.querySelectorAll(radio).length !== 1 || wrapper.querySelector("button,select,textarea,a,input:not([type=radio],[type=hidden])")) return;
       if (wrapper.matches(".hidden,.hide,[hidden]") || getComputedStyle(wrapper).display === "none") return;
-      const title = text2(label3) || text2(wrapper) || input.getAttribute("aria-label") || input.title;
+      const title = text3(label3) || text3(wrapper) || input.getAttribute("aria-label") || input.title;
       if (!title) return;
       options.push({ input, wrapper, title, disabled: disabled(input) });
     }
     const row = container.closest("tr");
     const prompt = container.querySelector(headingSelector) || row?.cells[0];
-    const name2 = prompt && prompt !== container ? text2(prompt) : container.getAttribute("aria-label");
+    const name2 = prompt && prompt !== container ? text3(prompt) : container.getAttribute("aria-label");
     return { options, name: name2 || "评价选项", selected: options.findIndex((o) => o.input.checked) };
   }
   function mountSlider(container, initial) {
@@ -29869,14 +30387,14 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     const labels2 = grid2?.querySelector(".ui-jqgrid-labels,.ui-jqgrid-htable tr");
     if (!labels2) return;
     const fields3 = [...labels2.cells].map((cell) => {
-      const name2 = text2(cell.querySelector(".ui-jqgrid-sortable") || cell).replace(/排序$/, "");
+      const name2 = text3(cell.querySelector(".ui-jqgrid-sortable") || cell).replace(/排序$/, "");
       const kind = /^(课程|课程名称)$/.test(name2) ? "course" : /^(教师|教师姓名|任课教师)$/.test(name2) ? "teacher" : /状态/.test(name2) ? "status" : /教学班/.test(name2) ? "class" : "detail";
       return { kind, name: name2 };
     });
     if (!fields3.some((f) => f.kind === "course")) return;
     for (const header of labels2.querySelectorAll(".ui-jqgrid-sortable")) {
       if (header.querySelector("input,select,button,a") || getComputedStyle(header).cursor !== "pointer") continue;
-      const label3 = "按" + text2(header) + "排序";
+      const label3 = "按" + text3(header) + "排序";
       if (header.tabIndex !== 0) header.tabIndex = 0;
       if (header.getAttribute("role") !== "button") header.setAttribute("role", "button");
       if (header.getAttribute("aria-label") !== label3) header.setAttribute("aria-label", label3);
@@ -29922,7 +30440,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       }
     };
   }
-  var text2, radio, groupSelector, headingSelector, excluded, disabled;
+  var text3, radio, groupSelector, headingSelector, excluded, disabled;
   var init_evaluation2 = __esm({
     "src/evaluation.js"() {
       init_vue_runtime_esm_bundler();
@@ -29930,7 +30448,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       init_miuix_vue2();
       init_evaluation_slider();
       init_evaluation();
-      text2 = /* @__PURE__ */ __name((n) => String(n?.textContent || "").replace(/\s+/g, " ").trim(), "text");
+      text3 = /* @__PURE__ */ __name((n) => String(n?.textContent || "").replace(/\s+/g, " ").trim(), "text");
       radio = "input[type=radio]";
       groupSelector = ".table-xspj td,.table-xspj th,.pjzb-item,.pj-item,.question,[data-evaluation-question]";
       headingSelector = "legend,.question-title,.control-label,.pjzb-title,.title";
@@ -30110,12 +30628,12 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     const primary = report2.primary;
     return h("div", { class: "results grade-view" }, [
       h("div", { class: "records" }, items.map((item) => {
-        const get2 = /* @__PURE__ */ __name((col) => item.values.find((v) => v.col === col)?.value, "get");
+        const get3 = /* @__PURE__ */ __name((col) => item.values.find((v) => v.col === col)?.value, "get");
         const other = more(item, primary);
         return h(ae, { key: item.node }, () => h("div", { class: "record" }, [
           h("div", { class: "rowtitle" }, [
-            h("b", get2(report2.title) || "—"),
-            h("strong", { class: { failed: item.grade.failed } }, [h("small", "成绩"), h("span", get2(report2.score) || "—")])
+            h("b", get3(report2.title) || "—"),
+            h("strong", { class: { failed: item.grade.failed } }, [h("small", "成绩"), h("span", get3(report2.score) || "—")])
           ]),
           fieldsList(item.values.filter((v) => primary.includes(v.col) && v.col !== report2.title && v.col !== report2.score)),
           h("div", { class: "grade-foot" }, [
@@ -30381,9 +30899,9 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   function caption(table) {
     const header = table.querySelector(".timetable_title");
     if (!header) return "";
-    const text4 = [...header.childNodes].filter((n) => n.nodeType === 3).map(clean9).join("").trim();
+    const text5 = [...header.childNodes].filter((n) => n.nodeType === 3).map(clean9).join("").trim();
     const term2 = clean9(header.querySelector("h6.pull-left"));
-    return [text4.length < 50 && /课表/.test(text4) ? text4 : "", term2].filter(Boolean).join("　");
+    return [text5.length < 50 && /课表/.test(text5) ? text5 : "", term2].filter(Boolean).join("　");
   }
   function preview(style, table) {
     const { host, target } = attach(style, "ny-output ny-preview-host");
@@ -30399,11 +30917,11 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
           calendar(model, "")
         ]);
       }
-      const toggle = gradeSwitch(mode.value, (value2) => {
+      const toggle2 = gradeSwitch(mode.value, (value2) => {
         mode.value = value2;
       });
       return h("div", { class: "score-preview" }, [
-        model.gradeFields.point && model.gradeFields.credit ? gradeSummary(model.summary, "当前记录", toggle) : h("div", { class: "score-toolbar" }, [h("b", model.breakdown ? "分项成绩" : "成绩明细"), toggle]),
+        model.gradeFields.point && model.gradeFields.credit ? gradeSummary(model.summary, "当前记录", toggle2) : h("div", { class: "score-toolbar" }, [h("b", model.breakdown ? "分项成绩" : "成绩明细"), toggle2]),
         mode.value === "cards" ? gradeCards(model, model.records) : list(model, model.records)
       ]);
     } });
@@ -30834,7 +31352,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   });
   function detect() {
     const raw = (document.title || "").split(/\s+[-|]\s+/)[0].trim();
-    const heading3 = text3(document.querySelector(".breadcrumb li:last-child,.page-header h1,.title-top,h1"));
+    const heading3 = text4(document.querySelector(".breadcrumb li:last-child,.page-header h1,.title-top,h1"));
     const label3 = [raw, heading3].find((s) => s && s.length < 42 && !/教务管理系统|教学管理信息服务平台|^首页$/.test(s));
     let rule = kindRules.find((r) => r[3].test(label3 || "")) || kindRules.find((r) => r[3].test(location.pathname));
     if (document.querySelector(".timetable,.timetable1,.kbcontent") && !/成绩/.test(label3 || "")) rule = kindRules[0];
@@ -30866,9 +31384,9 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   function report(table) {
     const grid2 = table.closest(".ui-jqgrid");
     const head2 = grid2?.querySelector(".ui-jqgrid-htable") || table;
-    const labels2 = head2.querySelector("tr.ui-jqgrid-labels") || all("thead tr", head2).at(-1) || (table.rows[0]?.querySelector("th") || /成绩分项|分项成绩|课程名称.*(?:成绩|绩点)/.test(text3(table.rows[0])) ? table.rows[0] : null);
+    const labels2 = head2.querySelector("tr.ui-jqgrid-labels") || all("thead tr", head2).at(-1) || (table.rows[0]?.querySelector("th") || /成绩分项|分项成绩|课程名称.*(?:成绩|绩点)/.test(text4(table.rows[0])) ? table.rows[0] : null);
     if (!labels2) return null;
-    const headers = [...labels2.cells].map((el, index) => ({ name: text3(el.querySelector(".ui-jqgrid-sortable") || el).replace(/排序$/, ""), index, el }));
+    const headers = [...labels2.cells].map((el, index) => ({ name: text4(el.querySelector(".ui-jqgrid-sortable") || el).replace(/排序$/, ""), index, el }));
     const cols = headers.filter((c) => c.name && c.el.style.display !== "none" && getComputedStyle(c.el).display !== "none");
     if (cols.length < 2) return null;
     const rows = [...table.tBodies].flatMap((t) => [...t.rows]).filter((r) => r !== labels2 && !r.matches(".jqgfirstrow,.jqgroup,.footrow,.ui-subgrid,[hidden],.hidden,.hide") && r.style.display !== "none" && r.cells.length > 1);
@@ -30896,8 +31414,8 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     holder.className = "ny-output";
     holder.addEventListener("wheel", (event) => {
       if (event.ctrlKey || event.shiftKey || event.defaultPrevented || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      const path = event.composedPath();
-      if (!path.some((node) => node.classList?.contains("calendar-body")) || path.some((node) => node.classList?.contains("mi-options") || node.matches?.("input,textarea,select,[role=listbox]"))) return;
+      const path2 = event.composedPath();
+      if (!path2.some((node) => node.classList?.contains("calendar-body")) || path2.some((node) => node.classList?.contains("mi-options") || node.matches?.("input,textarea,select,[role=listbox]"))) return;
       const scroll = document.scrollingElement;
       if (!scroll) return;
       const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
@@ -30911,7 +31429,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     container.className = "desktop app";
     cardRoot.append(recordStyle, container);
     const direct = topLevel2 ? independentNav(icon) : null;
-    const print = pdfAction();
+    const print = pdfAction(), exportICS = calendarAction();
     const nativeLists = liveLists();
     const syncDialogs = queryDialogs(style, report);
     const syncEvaluation = evaluationPage();
@@ -31009,7 +31527,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
         if (r.cards && r.rows.some((row) => row.cells.length <= r.cols.at(-1).index)) r.cards = false;
         if (r.cards) {
           r.records = r.rows.map((node) => {
-            const values = r.cols.map((c) => ({ name: c.name, value: text3(node.cells[c.index]), col: c }));
+            const values = r.cols.map((c) => ({ name: c.name, value: text4(node.cells[c.index]), col: c }));
             return { node, values, content: values.map((v) => v.value).join(" ") };
           });
         }
@@ -31029,14 +31547,14 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
         }
       }
       const split = kind === "course" && document.querySelector(".right_table_head");
-      const nodes = split ? all("tr").filter((el) => visible3(el) && !el.closest(".right_table_head") && !el.querySelector("table") && text3(el)) : week ? all(".kbcontent,.festival,.kbcontent1,td", week).filter((n) => !n.querySelector(".kbcontent,.kbcontent1") && text3(n)) : r ? reports.flatMap((report2) => report2.rows) : all(".form-group,.question,.panel-title,.list-group-item,.course-item,tr").filter(visible3);
-      const search = r?.records || nodes.map((node) => ({ node, content: text3(node) }));
+      const nodes = split ? all("tr").filter((el) => visible3(el) && !el.closest(".right_table_head") && !el.querySelector("table") && text4(el)) : week ? all(".kbcontent,.festival,.kbcontent1,td", week).filter((n) => !n.querySelector(".kbcontent,.kbcontent1") && text4(n)) : r ? reports.flatMap((report2) => report2.rows) : all(".form-group,.question,.panel-title,.list-group-item,.course-item,tr").filter(visible3);
+      const search = r?.records || nodes.map((node) => ({ node, content: text4(node) }));
       const controlsInfo = controls2(kind);
       if (prior !== r?.table) {
         position.value = 0;
         prior = r?.table;
       }
-      const sections2 = nativeCount ? [] : reports.map((item, i) => ({ label: text3(item.table.caption) || text3(item.grid?.querySelector(".ui-jqgrid-title")) || "表格 " + (i + 1), table: item.grid || item.table }));
+      const sections2 = nativeCount ? [] : reports.map((item, i) => ({ label: text4(item.table.caption) || text4(item.grid?.querySelector(".ui-jqgrid-title")) || "表格 " + (i + 1), table: item.grid || item.table }));
       view.value = { ...info, nativeCount, calendar, report: r, week, search, controls: controlsInfo, sections: sections2 };
       update();
     }
@@ -31059,7 +31577,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       const calendar = view.value.calendar;
       const records = r?.cards ? r.records.filter((x) => x.content.toLowerCase().includes(term2.value.trim().toLowerCase())) : null;
       const tools = [];
-      if (!calendar && view.value.nativeCount) tools.push(print(null));
+      if (!calendar && view.value.nativeCount) tools.push(print(null), exportICS(listExport));
       if (!records && view.value.sections?.length > 1) tools.push(h("div", { class: "days" }, view.value.sections.map(({ label: label3, table }) => h("button", { onClick: /* @__PURE__ */ __name(() => jump(table), "onClick") }, label3))));
       if (c.line) tools.push(h("span", { class: "progress" }, c.line));
       if (c.first) tools.push(action(c.button, () => {
@@ -31138,11 +31656,13 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     window.addEventListener("load", schedule, { once: true });
     return { refresh };
   }
-  var rootPage, text3, all, special, kindRules;
+  var rootPage, text4, all, special, kindRules;
   var init_business2 = __esm({
     "src/business.js"() {
       init_site();
       init_shell();
+      init_ics_dialog();
+      init_timetable_ics();
       init_timetable_pdf();
       init_native_lists2();
       init_course_list();
@@ -31163,7 +31683,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       init_results_loader();
       init_vue_runtime_esm_bundler();
       rootPage = document.documentElement;
-      text3 = /* @__PURE__ */ __name((n) => (n?.innerText || n?.textContent || "").trim().replace(/\s+/g, " "), "text");
+      text4 = /* @__PURE__ */ __name((n) => (n?.innerText || n?.textContent || "").trim().replace(/\s+/g, " "), "text");
       all = /* @__PURE__ */ __name((s, n = document) => [...n.querySelectorAll(s)], "all");
       special = ".modal,.ui-dialog,[role=dialog],.popover,.dropdown-menu,.navbar,.ui-pg-table,.ui-jqgrid-htable,.ui-jqgrid-ftable," + datePickers;
       kindRules = [
@@ -31626,7 +32146,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       return !!node;
     }
     __name(bind, "bind");
-    function toggle(root, expanded) {
+    function toggle2(root, expanded) {
       const next = !expanded.value;
       expanded.value = next;
       priorState = next;
@@ -31635,8 +32155,8 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       const node = nativeExpander(root) || last2;
       request(node, next);
     }
-    __name(toggle, "toggle");
-    return { bind, toggle };
+    __name(toggle2, "toggle");
+    return { bind, toggle: toggle2 };
   }
   function normalizeFilters(root, rows, expanded) {
     const marked = /* @__PURE__ */ new Set();
@@ -32206,10 +32726,10 @@ html[data-ny-shell][data-nymx=on][data-nybiz=course] body [data-ny-selected] tr[
       }
       for (const select of row.querySelectorAll("select")) {
         for (const opt of select.selectedOptions) {
-          const text4 = caption3(opt);
-          if (opt.value && text4 && !/^全部|不限|请选择/.test(text4) && !seen.has(key4 + text4)) {
-            seen.add(key4 + text4);
-            chips.push({ name: key4, value: text4 });
+          const text5 = caption3(opt);
+          if (opt.value && text5 && !/^全部|不限|请选择/.test(text5) && !seen.has(key4 + text5)) {
+            seen.add(key4 + text5);
+            chips.push({ name: key4, value: text5 });
           }
         }
       }
@@ -32221,7 +32741,7 @@ html[data-ny-shell][data-nymx=on][data-nybiz=course] body [data-ny-selected] tr[
     while (root && root !== document.body && !nodes.every((n) => root.contains(n))) root = root.parentElement;
     return root;
   }
-  function filterHeader(host, extra, toggle) {
+  function filterHeader(host, extra, toggle2) {
     const shadow = host.attachShadow({ mode: "open" });
     const sheet = document.createElement("style");
     sheet.textContent = miuix_vue_default + "\n" + enrollment_default;
@@ -32234,7 +32754,7 @@ html[data-ny-shell][data-nymx=on][data-nybiz=course] body [data-ny-selected] tr[
         h("div", { class: "filter-line" }, [
           h("strong", "课程筛选"),
           chips.length ? h("small", "已选 " + chips.length + " 项") : null,
-          advanced || view.value.hasNative ? h(Y, { type: "default", "aria-expanded": extra.value, onClick: toggle }, () => extra.value ? "收起更多筛选" : "更多筛选" + (advanced ? "  " + advanced : "")) : null
+          advanced || view.value.hasNative ? h(Y, { type: "default", "aria-expanded": extra.value, onClick: toggle2 }, () => extra.value ? "收起更多筛选" : "更多筛选" + (advanced ? "  " + advanced : "")) : null
         ]),
         chips.length && !view.value.hasSummary ? h("div", { class: "selected-criteria" }, chips.map((item) => h("span", [h("em", item.name), item.value]))) : null
       ]));
@@ -32278,12 +32798,12 @@ html[data-ny-shell][data-nymx=on][data-nybiz=course] body [data-ny-selected] tr[
       control.view.value = info;
       queryLayout(root);
       for (const el of document.querySelectorAll("button,input[type=button],a,.btn")) {
-        const text4 = (el.value || caption3(el)).trim();
-        if (!/^(查询|搜索|重置条件|重置|清空条件)$/.test(text4) || el.closest(selector2 + ",[data-ny-selected],table,.ny-filter-title")) continue;
+        const text5 = (el.value || caption3(el)).trim();
+        if (!/^(查询|搜索|重置条件|重置|清空条件)$/.test(text5) || el.closest(selector2 + ",[data-ny-selected],table,.ny-filter-title")) continue;
         const section = el.closest(".form-group,.searchbox,.input-group,.search-row,.search-bar,.form-inline") || el.parentElement;
         if (!section || section.querySelector("[data-ny-filter-row]")) continue;
         section.dataset.nyCourseQuery = "";
-        el.dataset.nyQueryAction = /查询|搜索/.test(text4) ? "search" : "reset";
+        el.dataset.nyQueryAction = /查询|搜索/.test(text5) ? "search" : "reset";
       }
     };
   }
@@ -32322,17 +32842,17 @@ html[data-ny-shell][data-nymx=on][data-nybiz=course] body [data-ny-selected] tr[
         row.dataset.nyPreference = "";
         for (const [index, cell] of [...row.cells].entries()) {
           const label3 = labels2[index] || "";
-          const text4 = caption3(cell);
+          const text5 = caption3(cell);
           let type = /志愿|排序|优先级|顺序/.test(label3) ? "rank" : /选上|状态|结果/.test(label3) ? "status" : /教学班|班级/.test(label3) ? "class" : /老师|教师|授课人/.test(label3) ? "teacher" : /上课|时间|节次/.test(label3) ? "time" : /操作|调整/.test(label3) ? "actions" : "other";
           if (type === "other" && cell.querySelector("a,button,input,select,[onclick]")) type = "actions";
           cell.dataset.nyPrefField = type;
           cell.dataset.nyPrefLabel = type === "rank" ? "志愿" : type === "status" || type === "actions" ? "" : label3;
-          if (type === "status") cell.dataset.nyAdmitted = /已选上|已选中|成功|已确认/.test(text4) ? "yes" : "other";
+          if (type === "status") cell.dataset.nyAdmitted = /已选上|已选中|成功|已确认/.test(text5) ? "yes" : "other";
           delete cell.dataset.nyFullClass;
           if (type === "class") {
             const node = cell.querySelector("[title],[data-original-title],.ellipsis") || cell;
             const full = node.getAttribute("data-original-title") || node.title || cell.title;
-            if (full && full.length > text4.length && /…|\.\.\./.test(text4) && !cell.matches("[onclick]") && !cell.querySelector("a,button,select,input,[onclick],[draggable=true]")) cell.dataset.nyFullClass = full;
+            if (full && full.length > text5.length && /…|\.\.\./.test(text5) && !cell.matches("[onclick]") && !cell.querySelector("a,button,select,input,[onclick],[draggable=true]")) cell.dataset.nyFullClass = full;
           }
         }
       }
@@ -32498,9 +33018,9 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   __export(grid_fit_exports, {
     installGridFit: () => installGridFit
   });
-  function width(text4, bold = false) {
+  function width(text5, bold = false) {
     canvas.font = (bold ? "600 " : "400 ") + '14px "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif';
-    return Math.ceil(canvas.measureText(text4).width);
+    return Math.ceil(canvas.measureText(text5).width);
   }
   function stylePager(pager) {
     if (!pager.querySelector(".ui-pg-button,.ui-pg-input")) return;
@@ -32709,9 +33229,9 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
       if (button2.closest(grid + "," + popup) || !/^报名$/.test((button2.value || compact6(button2)).replace(/\s+/g, ""))) continue;
       let card = button2.parentElement;
       for (let i = 0; i < 8 && valid(card); i++, card = card.parentElement) {
-        const text4 = compact6(card);
-        if (card.querySelector(grid) || text4.length > 500) break;
-        if (/报名学年|报名学期/.test(text4) && /已报信息|已过报名时间|还剩余|还剩|已报人数|已报记录/.test(text4) && card.querySelectorAll('button.btn-primary,input[value="报名"]').length <= 1) {
+        const text5 = compact6(card);
+        if (card.querySelector(grid) || text5.length > 500) break;
+        if (/报名学年|报名学期/.test(text5) && /已报信息|已过报名时间|还剩余|还剩|已报人数|已报记录/.test(text5) && card.querySelectorAll('button.btn-primary,input[value="报名"]').length <= 1) {
           cards.add(card);
           break;
         }
@@ -32794,8 +33314,8 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     }
     for (const title of document.querySelectorAll(".panel-heading,.panel-title,.ui-jqgrid-titlebar,.ui-jqgrid-title,.sl_title,.title-top,.header,h2,h3,h4,h5,legend,strong,div,span")) {
       if (title.closest("table," + popup + " ,#njupt-miuix")) continue;
-      const text4 = compact6(title);
-      if (text4.length > 50 || !/(课程性质.*申请列表|性质修改.*列表|课程性质.*修改记录|申请记录列表)/.test(text4)) continue;
+      const text5 = compact6(title);
+      if (text5.length > 50 || !/(课程性质.*申请列表|性质修改.*列表|课程性质.*修改记录|申请记录列表)/.test(text5)) continue;
       let line = title;
       for (let i = 0; i < 5 && valid(line); i++, line = line.parentElement) {
         if (line.matches(".ui-jqgrid-view,.ui-jqgrid,.panel,.container,.row") || line.querySelector("table,.ui-jqgrid,.ui-jqgrid-hdiv")) break;
@@ -33044,9 +33564,9 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   }, "save");
   var topLevel = window.top === window;
   var isHome = /* @__PURE__ */ __name(() => /\/xtgl\/index_initMenu(?:\.(?:html?|jsp|do|action))?\/?$/i.test(sitePath(location)) || /^(?:\/|\/xtgl\/index[^/]*|\/index[^/]*)$/i.test(sitePath(location)) && !!document.querySelector(menuRoots), "isHome");
-  function specialPage(path) {
-    if (/^\/kwgl\/kscx_cxXsksxxIndex\.html\/?$/i.test(path) && document.querySelector("#isXs")?.value !== "false" && document.querySelector("#bodyContainer #tabGrid")) return "exam";
-    if (/^\/xsxy\/xsxyqk_cxXsxyqkIndex2?\.html\/?$/i.test(path) && document.querySelector("#bodyContainer :is(ul.treeview,#information)")) return "study";
+  function specialPage(path2) {
+    if (/^\/kwgl\/kscx_cxXsksxxIndex\.html\/?$/i.test(path2) && document.querySelector("#isXs")?.value !== "false" && document.querySelector("#bodyContainer #tabGrid")) return "exam";
+    if (/^\/xsxy\/xsxyqk_cxXsxyqkIndex2?\.html\/?$/i.test(path2) && document.querySelector("#bodyContainer :is(ul.treeview,#information)")) return "study";
   }
   __name(specialPage, "specialPage");
   function mountSpecial(kind, page2, style) {
@@ -33093,9 +33613,9 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
   function start() {
     if (unrelatedVPN || !document.body || !/html/i.test(document.contentType)) return;
     if (!topLevel && ["ny-week-source", "ny-gpa-source", "ny-menu-source"].includes(window.name)) return;
-    const path = sitePath(location);
-    if (schoolSite && /^\/xtgl\/login_slogin\.html\/?$/i.test(path)) return styleLogin();
-    if (/login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path)) return;
+    const path2 = sitePath(location);
+    if (schoolSite && /^\/xtgl\/login_slogin\.html\/?$/i.test(path2)) return styleLogin();
+    if (/login|logout|\/cas\/|\/sso\/|print|previewpdf/i.test(path2)) return;
     guardRestore();
     const page2 = document.documentElement;
     if (document.querySelector("#njupt-miuix,#ny-exam-view-host,#ny-study-view-host")) return;
@@ -33106,7 +33626,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-in
     style.textContent = theme_default + "\n" + school_default + "\n" + pages_default;
     (document.head || page2).appendChild(style);
     page2.setAttribute("data-nymx", "on");
-    const kind = specialPage(path);
+    const kind = specialPage(path2);
     if (kind) return mountSpecial(kind, page2, style);
     const host = document.createElement("div");
     host.id = "njupt-miuix";
