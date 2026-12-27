@@ -285,9 +285,15 @@ async function runSuite(label,browserType,launchOptions){
   assert.equal(await g.locator('#sep1').isVisible(),false)
   assert.equal(await g.locator('#sep2').isVisible(),false)
   const bFirst=await g.locator('#first_pager').boundingBox(),bPrev=await g.locator('#prev_pager').boundingBox()
+  const bInput=await g.locator('#pager input.ui-pg-input').boundingBox()
   const bNext=await g.locator('#next_pager').boundingBox(),bLast=await g.locator('#last_pager').boundingBox()
+  const bSelect=await g.locator('#pager .ny-choice-host').evaluate(h=>{const r=h.shadowRoot.querySelector('.mi-choice>.m-button').getBoundingClientRect();return {y:r.y,height:r.height,bottom:r.bottom}})
   assert(bPrev.x-(bFirst.x+bFirst.width)>=5,`pager first/prev gap too small: ${bPrev.x-(bFirst.x+bFirst.width)}`)
   assert(bLast.x-(bNext.x+bNext.width)>=5,`pager next/last gap too small: ${bLast.x-(bNext.x+bNext.width)}`)
+  for(const [name,box] of [['first',bFirst],['prev',bPrev],['input',bInput],['next',bNext],['last',bLast],['select',bSelect]]){
+   assert(Math.abs(box.height-36)<=1,`pager ${name} height mismatch: ${box.height}`)
+   assert(Math.abs(box.y-bFirst.y)<=1,`pager ${name} vertical top misaligned: ${box.y} vs ${bFirst.y}`)
+  }
   for(const id of ['#traceLink','#viewLink']){
    const shadow=await g.locator(id).evaluate(n=>{const s=getComputedStyle(n);return {t:s.textShadow,b:s.boxShadow,f:s.filter}})
    assert.deepEqual(shadow,{t:'none',b:'none',f:'none'})

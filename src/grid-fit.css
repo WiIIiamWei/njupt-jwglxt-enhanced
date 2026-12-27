@@ -56,26 +56,43 @@ html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr>td[data-ny-page-center]{flex:0 0 auto}
 html[data-ny-shell] body [data-ny-pager] .ui-pg-table td{padding:2px 4px!important;vertical-align:middle;white-space:nowrap!important}
 html[data-ny-shell] body [data-ny-pager] :is([data-ny-page-center] .ui-pg-table,table[data-ny-page-center],.ui-pg-table .ui-pg-table)>tbody>tr{display:inline-flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px!important}
-html[data-ny-shell] body [data-ny-pager] :is([data-ny-page-center] .ui-pg-table,table[data-ny-page-center],.ui-pg-table .ui-pg-table)>tbody>tr>td{padding:0!important}
-html[data-ny-shell] body [data-ny-pager] td:has(>input.ui-pg-input){display:inline-flex!important;align-items:center;gap:6px}
+html[data-ny-shell] body [data-ny-pager] :is([data-ny-page-center] .ui-pg-table,table[data-ny-page-center],.ui-pg-table .ui-pg-table)>tbody>tr>td{display:inline-flex!important;align-items:center;justify-content:center;height:36px!important;line-height:1!important;padding:0!important;margin:0!important;vertical-align:middle!important}
+html[data-ny-shell] body [data-ny-pager] td:has(>input.ui-pg-input){gap:6px}
+html[data-ny-shell] body [data-ny-pager] .ny-choice-host{display:inline-flex!important;align-items:center;height:36px!important;margin:0!important;vertical-align:middle!important;--ny-choice-height:36px;--ny-choice-pad:0 11px;--ny-choice-radius:11px;--ny-choice-gap:8px}
 html[data-ny-shell] body [data-ny-pager] .ui-paging-info{white-space:nowrap!important;font-size:13px;line-height:1.5;margin:0!important;padding:0!important;text-align:right}
 html[data-ny-shell] body [data-ny-pager] :is(.ui-separator,[data-ny-pager-sep],td:has(>.ui-separator),.ui-pg-button:not([data-ny-page-button]):empty){display:none!important}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] .ui-pg-button[data-ny-page-button]{
  display:inline-flex!important;align-items:center;justify-content:center;
- box-sizing:border-box!important;background:var(--ny-tint)!important;color:var(--ny-blue)!important;border-radius:12px!important;
- height:35px!important;width:35px!important;min-width:35px!important;text-align:center!important;vertical-align:middle!important;padding:0!important;
+ box-sizing:border-box!important;background:var(--ny-tint)!important;color:var(--ny-blue)!important;border-radius:11px!important;
+ height:36px!important;width:36px!important;min-width:36px!important;text-align:center!important;vertical-align:middle!important;padding:0!important;margin:0!important;
  cursor:pointer;font-size:0!important
 }
 html[data-ny-shell] body [data-ny-page-button]>*{display:none!important}
-html[data-ny-shell] body [data-ny-page-button]::after{font:500 21px/1 system-ui;display:inline-block;vertical-align:middle}
-html[data-ny-shell] body [data-ny-page-button=first]::after{content:'«'}
-html[data-ny-shell] body [data-ny-page-button=prev]::after{content:'‹'}
-html[data-ny-shell] body [data-ny-page-button=next]::after{content:'›'}
-html[data-ny-shell] body [data-ny-page-button=last]::after{content:'»'}
+html[data-ny-shell] body [data-ny-page-button]::after{
+ content:"";display:block;width:18px;height:18px;flex:none;background-color:currentColor;
+ -webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-size:18px 18px;
+ mask-position:center;mask-repeat:no-repeat;mask-size:18px 18px
+}
+html[data-ny-shell] body [data-ny-page-button=first]::after{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5.5L5.5 10 10 14.5M14.5 5.5L10 10l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5.5L5.5 10 10 14.5M14.5 5.5L10 10l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+html[data-ny-shell] body [data-ny-page-button=prev]::after{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12 5.5L7.5 10l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M12 5.5L7.5 10l4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+html[data-ny-shell] body [data-ny-page-button=next]::after{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 5.5L12.5 10 8 14.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M8 5.5L12.5 10 8 14.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
+html[data-ny-shell] body [data-ny-page-button=last]::after{
+ -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5.5L14.5 10 10 14.5M5.5 5.5L10 10l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+ mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5.5L14.5 10 10 14.5M5.5 5.5L10 10l-4.5 4.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] .ui-pg-button[aria-disabled=true]{opacity:.46!important;cursor:default;pointer-events:none;background:var(--ny-control)!important;color:var(--ny-sub)!important}
 html[data-ny-shell] body [data-ny-pager] [data-ny-page-button]:focus-visible{outline:2px solid var(--ny-primary)}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager] input.ui-pg-input{
- width:48px!important;height:34px!important;min-height:34px!important;padding:0 6px!important;box-sizing:border-box!important;
+ width:48px!important;height:36px!important;min-height:36px!important;padding:0 6px!important;margin:0!important;box-sizing:border-box!important;
  font:550 14px system-ui!important;text-align:center!important;border:0!important;border-radius:11px!important;background:var(--ny-control)!important;color:var(--ny-text)!important
 }
 @media(max-width:850px){

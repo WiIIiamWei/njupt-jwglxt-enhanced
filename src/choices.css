@@ -1,6 +1,6 @@
 :host{font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .mi-choice{display:inline-flex;max-width:100%;vertical-align:middle;position:relative;align-items:center}
-.mi-choice>.m-button{background:var(--ny-control)!important;border:0;color:var(--ny-text)!important;min-height:39px;padding:8px 13px!important;font-size:14px;font-weight:500;border-radius:14px!important;gap:14px;display:flex;align-items:center;justify-content:space-between;max-width:100%}
+.mi-choice>.m-button{background:var(--ny-control)!important;border:0;color:var(--ny-text)!important;min-height:var(--ny-choice-height,39px);height:var(--ny-choice-height,auto);padding:var(--ny-choice-pad,8px 13px)!important;font-size:14px;font-weight:500;border-radius:var(--ny-choice-radius,14px)!important;gap:var(--ny-choice-gap,14px);display:flex;align-items:center;justify-content:space-between;max-width:100%;box-sizing:border-box}
 .mi-choice>.m-button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mi-choice>.m-button>.mi-caret{display:inline-flex;align-items:center;justify-content:center;overflow:visible;flex:none}
 .mi-choice>.m-button .mi-caret svg{display:block;width:11px;height:16px;color:var(--ny-sub);flex:none}
