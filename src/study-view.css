@@ -69,13 +69,15 @@
 .tone-fail{background:var(--ny-danger-bg);color:var(--ny-danger)}
 .tone-replace{background:var(--ny-purple-bg);color:var(--ny-purple)}
 .code-link,.link-btn{border:0;background:none;color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0}
+.copy-btn{border:0;margin-left:7px;padding:2px 7px;border-radius:8px;background:var(--ny-tint);color:var(--ny-blue);font:inherit;font-size:11px;font-weight:550;cursor:pointer;vertical-align:middle}
+.copy-btn:hover{background:var(--ny-hover)}
 .degree-tag{font-size:10px;margin-left:6px;padding:1px 5px;border-radius:5px;background:var(--ny-warning-bg);color:var(--ny-warning);vertical-align:middle}
 .study-list-view{display:flex;flex-direction:column;gap:14px}
 .study-chart-card{background:var(--ny-surface);border-radius:20px;padding:18px 22px;box-shadow:none}
 .study-chart-card h3{margin:0 0 10px;font-size:16px}
 .study-chart{width:100%;height:300px}
 .study-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.small-seg button{padding:6px 12px!important;font-size:13px!important}
+.small-seg:not(.ny-tab-row) button{padding:6px 12px!important;font-size:13px!important}
 .study-filter-bar select,.study-filter-bar input{border:1px solid var(--ny-line);border-radius:11px;padding:8px 12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:13px}
 .study-filter-bar input{min-width:160px;flex:1;max-width:260px}
 .study-filter-bar .count{margin-left:auto;color:var(--ny-sub);font-size:13px}

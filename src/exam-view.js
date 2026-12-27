@@ -6,7 +6,7 @@ import panelCSS from './panel.css'
 import calendarCSS from './calendar.css'
 import examCSS from './exam-view.css'
 import overlays from './overlays.css'
-import {SegmentedTabRow} from './miuix-helpers.js'
+import {SegmentedTabRow,copyText} from './miuix-helpers.js'
 import {courseStyle} from './periods.js'
 import {specialHeading} from './special-heading.js'
 
@@ -159,10 +159,12 @@ export function mountExamView({host}){
       ['考试名称',item.examName],['课程代码',item.code],['重修标记',item.retake],
       ['开课学院',item.dept],['教学班',item.klass],['备注',item.remark]
     ].filter(([,v])=>v)
+    const copyTextValue=[item.title,item.time.text,item.room,item.campus,item.examName,item.seat?'座位 '+item.seat:'',item.code?'课程代码 '+item.code:'',item.klass].filter(Boolean).join(' ')
     return h('div',{class:'exam-detail',style:courseStyle(item.title)},[
       h('h3',item.title),
       h('div',{class:'exam-detail-grid'},rows.map(([k,v])=>h('div',{key:k},[h('span',k),h('b',v)]))),
       h('div',{class:'exam-detail-actions'},[
+        h('button',{type:'button',onClick:()=>copyText(copyTextValue,'考试安排')},'复制考试信息'),
         hasCheckbox?h('button',{type:'button',onClick:()=>{item.row.querySelector('input[type=checkbox]').click();refresh()}},checked?'取消原表勾选':'在原表勾选此场'):null,
         h('button',{type:'button',onClick:()=>showOriginalBlock(item.row)},'在原表中查看'),
         h('button',{type:'button',onClick:()=>{expanded.value=''}},'收起')

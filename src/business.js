@@ -15,6 +15,7 @@ import local from './business.css'
 import gradeStyles from './grade.css'
 import overlays from './overlays.css'
 import {evaluationPage} from './evaluation.js'
+import {copyText} from './miuix-helpers.js'
 import {evaluationReview} from './evaluation-review.js'
 import {queryDialogs} from './query-dialogs.js'
 import {gradeCards,gradeView,gradeSummary,gradeSwitch,prepareGrades} from './grade.js'
@@ -254,6 +255,13 @@ export function mountBusiness({root,topLevel}){
     const records=r?.cards?r.records.filter(x=>x.content.toLowerCase().includes(term.value.trim().toLowerCase())):null
     const tools=[]
     if(!calendar&&view.value.nativeCount)tools.push(print(null))
+    if(r&&r.rows?.length&&/^(books|roster|request|profile|query|plan)$/.test(kind)){
+      const copyCols=r.cols.filter(col=>/ISBN|课程号|课程代码|教材编号|教学班/i.test(col.name))
+      if(copyCols.length)tools.push(action('复制本页'+copyCols.map(col=>col.name).join('/'),()=>{
+        const lines=r.rows.map(row=>copyCols.map(col=>text(row.cells[col.index])).filter(Boolean).join('  ')).filter(Boolean)
+        copyText(lines.join('\n'),copyCols.map(col=>col.name).join('/'))
+      }))
+    }
     if(!records && view.value.sections?.length>1)tools.push(h('div',{class:'days'},view.value.sections.map(({label,table})=>h('button',{onClick:()=>jump(table)},label))))
     if(c.line)tools.push(h('span',{class:'progress'},c.line))
     if(c.first)tools.push(action(c.button,()=>{
@@ -292,7 +300,13 @@ export function mountBusiness({root,topLevel}){
           const result=values.find(v=>v.col===r.score)?.value
           return h(Card,{},()=>h('div',{class:'record'},[
             h('div',{class:'rowtitle'},[h('b',title||'—'),result?h('strong',[h('small',r.score.name),result]):null]),
-            h('dl',values.filter(v=>v.col!==r.title && v.col!==r.score && v.value).flatMap(v=>[h('dt',v.name),h('dd',v.value)]))
+            h('dl',values.filter(v=>v.col!==r.title && v.col!==r.score && v.value).flatMap(v=>{
+              const canCopy=/课程号|课程代码|ISBN|教学班/i.test(v.name)
+              return [h('dt',v.name),h('dd',{class:canCopy?'copyable':undefined},[
+                v.value,
+                canCopy?h('button',{type:'button',class:'copy-btn','aria-label':'复制'+v.name,title:'复制'+v.name,onClick:()=>copyText(v.value,v.name)},'复制'):null
+              ])]
+            }))
           ]))
         }))
       ])]):null

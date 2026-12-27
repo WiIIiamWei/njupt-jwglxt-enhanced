@@ -5,7 +5,7 @@ import overlays from './overlays.css'
 import businessCSS from './business.css'
 import panelCSS from './panel.css'
 import studyCSS from './study-view.css'
-import {SegmentedTabRow} from './miuix-helpers.js'
+import {SegmentedTabRow,copyText} from './miuix-helpers.js'
 import {specialHeading} from './special-heading.js'
 
 const clean=value=>String(value==null?'':value).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/\s+/g,' ').trim()
@@ -192,7 +192,10 @@ function courseTable(courses,list=false){
       const detail=c.detailBtn?.isConnected?c.detailBtn:null
       return h('tr',{key:c.key},[
         h('td',detail?h('button',{...badge,type:'button',onClick:()=>detail.click()},c.status.label):h('span',badge,c.status.label)),
-        h('td',c.courseBtn?.isConnected?h('button',{type:'button',class:'code-link',onClick:()=>c.courseBtn.click()},c.code):c.code||'—'),
+        h('td',{class:'code-cell'},[
+          c.courseBtn?.isConnected?h('button',{type:'button',class:'code-link',onClick:()=>c.courseBtn.click()},c.code):c.code||'—',
+          c.code?h('button',{type:'button',class:'copy-btn','aria-label':'复制课程号 '+c.code,title:'复制课程号',onClick:()=>copyText(c.code,'课程号')},'复制'):null
+        ]),
         h('td',{class:'name'},[c.name,c.degree==='是'?h('span',{class:'degree-tag'},'学位课'):null]),
         h('td',c.type||'—'),h('td',c.score||'—'),h('td',c.gpa||'—'),h('td',`${c.plan||'—'} / ${c.earned||'—'}`),
         h('td',[c.year,c.term].filter(Boolean).join(' · ')||'—'),h('td',c.scoreTerm||'—'),

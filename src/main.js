@@ -56,6 +56,7 @@ function start(){
   ;(document.head||page).appendChild(style)
   page.setAttribute('data-nymx','on')
   require('./miuix-helpers.js').installSnackbarHost()
+  require('./miuix-helpers.js').installBackToTop()
   const kind=specialPage(path)
   if(kind)return mountSpecial(kind,page,style)
   const host=document.createElement('div')
@@ -97,6 +98,7 @@ function start(){
       require('./table-layout.js').installTableLayout()
       require('./results-loader.js').installResultLoading(page.dataset.nybiz)
       require('./choices.js').installChoices()
+      require('./query-collapse.js').installQueryCollapse()
       if(retake){
         require('./selection.js').installSelection(true)
       }else if(page.dataset.nybiz==='course'||document.querySelector('.right_table_head,.selected-courses,[data-selected-courses]')){

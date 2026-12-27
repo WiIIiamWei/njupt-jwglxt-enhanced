@@ -23,6 +23,9 @@
 dl{display:grid;grid-template-columns:minmax(75px,auto) 1fr;gap:8px 14px;margin:12px 0 0;font-size:14px}
 dt{color:var(--ny-sub)}
 dd{margin:0;overflow-wrap:anywhere;text-align:right}
+dd.copyable{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.copy-btn{border:0;padding:2px 8px;border-radius:8px;background:var(--ny-tint);color:var(--ny-blue);font:inherit;font-size:11px;font-weight:550;cursor:pointer;flex:none}
+.copy-btn:hover{background:var(--ny-hover)}
 .frame .content{padding:8px}
 .frame h1{font-size:19px}
 @media(max-width:660px){.top{gap:8px;flex-wrap:wrap}.back{font-size:0;gap:0}.top h1{font-size:19px}.top h1 svg{display:none}.content{padding:10px 0}.top .m-button{font-size:12px;padding-inline:8px}.records{max-height:50dvh}}

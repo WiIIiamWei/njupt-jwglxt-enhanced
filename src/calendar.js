@@ -7,7 +7,7 @@ import {readPeriods,scheduleEditor,courseStyle} from './periods.js'
 import {supplementalRows,extrasTable} from './extras.js'
 import { h, ref } from 'vue'
 import { MiuixCard } from 'miuix-vue'
-import {SegmentedTabRow} from './miuix-helpers.js'
+import {SegmentedTabRow,copyText} from './miuix-helpers.js'
 
 const days = ['周一','周二','周三','周四','周五','周六','周日']
 const tidy = value => (value || '').replace(/\s+/g,' ').trim()
@@ -302,6 +302,7 @@ export function calendarView() {
     const detail=current?h('div',{class:'course-detail',style:courseStyle(current.title)},[
       h('b',days[current.d]+'　'+period(current)+'　'+current.title),
       h('div',current.lines.slice(1).join('　')),
+      h('button',{type:'button',class:'copy-course',onClick:()=>copyText([days[current.d],period(current),current.title,...current.lines.slice(1)].filter(Boolean).join(' '),'课程信息')},'复制课程信息'),
       ...current.links.map(el=>h('button',{type:'button',onClick:()=>el.isConnected&&el.click()},tidy(el.textContent)||el.title||'查看课程')),
       h('button',{type:'button',onClick:()=>expanded.value=''},'收起')
     ]):null
