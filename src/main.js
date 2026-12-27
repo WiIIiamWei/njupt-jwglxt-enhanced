@@ -4,6 +4,7 @@ import {installLoginEarly,isLoginPath,styleLogin} from './login.js'
 
 import colors from './theme.css'
 import miuixTheme from 'miuix-vue/style.css'
+import overlays from './overlays.css'
 import skin from './school.css'
 import pages from './pages.css'
 import {scan,menuRoots} from './menu.js'
@@ -51,9 +52,10 @@ function start(){
   const retake=!home&&/重修报名|\/cxbm\//i.test(document.title+' '+location.pathname)
   page.toggleAttribute('data-ny-retake',retake)
   const style=document.createElement('style')
-  style.textContent=colors+'\n'+miuixTheme+'\n'+skin+'\n'+pages
+  style.textContent=colors+'\n'+miuixTheme+'\n'+overlays+'\n'+skin+'\n'+pages
   ;(document.head||page).appendChild(style)
   page.setAttribute('data-nymx','on')
+  require('./miuix-helpers.js').installSnackbarHost()
   const kind=specialPage(path)
   if(kind)return mountSpecial(kind,page,style)
   const host=document.createElement('div')

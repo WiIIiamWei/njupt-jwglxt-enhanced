@@ -1,0 +1,58 @@
+/* Styles for official miuix-vue overlays Teleported to document.body and shared Miuix helpers. */
+.ny-tab-row{display:inline-flex;flex:0 1 auto;min-width:0;max-width:100%;padding:0!important;background:transparent!important;border-radius:14px}
+.ny-tab-row .m-tab-row{height:40px!important;--m-tab-radius:10px!important}
+.ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:var(--ny-control)!important;border-radius:14px!important}
+.ny-tab-row .m-tab-row__indicator{background:var(--ny-surface)!important;box-shadow:0 2px 8px #00000012}
+@media screen and (prefers-color-scheme: dark){
+  .ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:#1b1b1b!important}
+  .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}
+}
+.ny-search-wrap{display:contents}
+
+/* Usage notice & menu compatibility MiuixDialog bodies */
+.usage-notice{font:15px/1.65 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body);text-align:left}
+.usage-symbol{display:grid;place-items:center;border-radius:16px;width:46px;height:46px;background:var(--ny-warning-bg);color:var(--ny-warning);font:700 24px/1 system-ui;margin:0 auto 12px}
+.usage-notice p{color:var(--ny-body);line-height:1.65;margin:10px 0;font-size:14px}
+.usage-check{border-radius:16px;background:var(--ny-tint);padding:13px 16px;margin:14px 0 12px;color:var(--ny-blue)}
+.usage-check strong{display:block;font-size:14px;font-weight:650}
+.usage-check p{color:var(--ny-body);margin:4px 0 0}
+.usage-notice .usage-liability{font-size:13px;color:var(--ny-sub);margin-bottom:18px}
+.usage-notice .m-button{width:100%;min-height:46px;border-radius:16px;font-size:16px;font-weight:600}
+
+.menu-gap{font:14px/1.6 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body)}
+.menu-gap ul{max-height:36dvh;overflow:auto;margin:6px 0 18px;padding:12px 16px 12px 32px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}
+.menu-gap li+li{margin-top:4px}
+.menu-gap .actions{display:flex;gap:12px;flex-wrap:wrap}
+.menu-gap .actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}
+
+/* Semester start MiuixDialog */
+.semester-dialog{display:flex;flex-direction:column;gap:14px;font:14px/1.55 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.semester-dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}
+.semester-dialog label b{font-size:15px;font-weight:600}
+.semester-dialog input[type=date]{padding:9px 14px;border:0;border-radius:12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:15px;outline:none}
+.semester-dialog input[type=date]:focus-visible{box-shadow:inset 0 0 0 2px var(--ny-primary)}
+.semester-dialog .semester-preview{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-tint);color:var(--ny-blue);font-size:13px;font-weight:550}
+.semester-dialog [role=alert]{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px;font-weight:550}
+.semester-dialog .semester-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.semester-dialog .semester-actions .m-button{flex:1 1 110px;min-height:44px;font-size:15px;font-weight:550}
+
+/* Campus schedule periods MiuixBottomSheet */
+.time-sheet{display:flex;flex-direction:column;gap:10px;padding-bottom:20px;font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.time-sheet-tip{margin:0 0 4px;color:var(--ny-sub);font-size:13px}
+.time-sheet-list{display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}
+.time-row{display:grid;grid-template-columns:68px auto 1fr;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--ny-subtle)}
+.time-row b{font-size:14px;font-weight:600;color:var(--ny-text);font-variant-numeric:tabular-nums}
+.time-part-pills{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--ny-control)}
+.time-part-pills button{border:0;border-radius:8px;padding:5px 10px;background:transparent;color:var(--ny-sub);font:inherit;font-size:12px;font-weight:550;cursor:pointer}
+.time-part-pills button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue)}
+.time-inputs{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.time-inputs input[type=time]{padding:6px 10px;border:0;border-radius:10px;background:var(--ny-surface);color:var(--ny-text);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}
+.time-inputs input[type=time]:focus-visible{outline:2px solid var(--ny-primary)}
+.time-sheet [role=alert]{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px}
+.time-sheet-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.time-sheet-actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}
+@media(max-width:560px){
+  .time-row{grid-template-columns:1fr auto;gap:8px}
+  .time-inputs{grid-column:1/-1;justify-content:space-between}
+  .time-inputs input[type=time]{flex:1}
+}

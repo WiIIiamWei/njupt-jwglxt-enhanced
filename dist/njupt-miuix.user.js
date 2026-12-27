@@ -115,6 +115,14 @@
     }
   });
 
+  // src/overlays.css
+  var overlays_default;
+  var init_overlays = __esm({
+    "src/overlays.css"() {
+      overlays_default = '/* Styles for official miuix-vue overlays Teleported to document.body and shared Miuix helpers. */\n.ny-tab-row{display:inline-flex;flex:0 1 auto;min-width:0;max-width:100%;padding:0!important;background:transparent!important;border-radius:14px}\n.ny-tab-row .m-tab-row{height:40px!important;--m-tab-radius:10px!important}\n.ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:var(--ny-control)!important;border-radius:14px!important}\n.ny-tab-row .m-tab-row__indicator{background:var(--ny-surface)!important;box-shadow:0 2px 8px #00000012}\n@media screen and (prefers-color-scheme: dark){\n  .ny-tab-row .m-tab-row--contour .m-tab-row__scroll{background:#1b1b1b!important}\n  .ny-tab-row .m-tab-row__indicator{background:var(--ny-control)!important;box-shadow:none}\n}\n.ny-search-wrap{display:contents}\n\n/* Usage notice & menu compatibility MiuixDialog bodies */\n.usage-notice{font:15px/1.65 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body);text-align:left}\n.usage-symbol{display:grid;place-items:center;border-radius:16px;width:46px;height:46px;background:var(--ny-warning-bg);color:var(--ny-warning);font:700 24px/1 system-ui;margin:0 auto 12px}\n.usage-notice p{color:var(--ny-body);line-height:1.65;margin:10px 0;font-size:14px}\n.usage-check{border-radius:16px;background:var(--ny-tint);padding:13px 16px;margin:14px 0 12px;color:var(--ny-blue)}\n.usage-check strong{display:block;font-size:14px;font-weight:650}\n.usage-check p{color:var(--ny-body);margin:4px 0 0}\n.usage-notice .usage-liability{font-size:13px;color:var(--ny-sub);margin-bottom:18px}\n.usage-notice .m-button{width:100%;min-height:46px;border-radius:16px;font-size:16px;font-weight:600}\n\n.menu-gap{font:14px/1.6 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-body)}\n.menu-gap ul{max-height:36dvh;overflow:auto;margin:6px 0 18px;padding:12px 16px 12px 32px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.menu-gap li+li{margin-top:4px}\n.menu-gap .actions{display:flex;gap:12px;flex-wrap:wrap}\n.menu-gap .actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Semester start MiuixDialog */\n.semester-dialog{display:flex;flex-direction:column;gap:14px;font:14px/1.55 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.semester-dialog label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ny-subtle);color:var(--ny-text)}\n.semester-dialog label b{font-size:15px;font-weight:600}\n.semester-dialog input[type=date]{padding:9px 14px;border:0;border-radius:12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:15px;outline:none}\n.semester-dialog input[type=date]:focus-visible{box-shadow:inset 0 0 0 2px var(--ny-primary)}\n.semester-dialog .semester-preview{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-tint);color:var(--ny-blue);font-size:13px;font-weight:550}\n.semester-dialog [role=alert]{margin:0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px;font-weight:550}\n.semester-dialog .semester-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}\n.semester-dialog .semester-actions .m-button{flex:1 1 110px;min-height:44px;font-size:15px;font-weight:550}\n\n/* Campus schedule periods MiuixBottomSheet */\n.time-sheet{display:flex;flex-direction:column;gap:10px;padding-bottom:20px;font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.time-sheet-tip{margin:0 0 4px;color:var(--ny-sub);font-size:13px}\n.time-sheet-list{display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;padding-right:2px;scrollbar-width:thin}\n.time-row{display:grid;grid-template-columns:68px auto 1fr;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--ny-subtle)}\n.time-row b{font-size:14px;font-weight:600;color:var(--ny-text);font-variant-numeric:tabular-nums}\n.time-part-pills{display:inline-flex;gap:4px;padding:3px;border-radius:11px;background:var(--ny-control)}\n.time-part-pills button{border:0;border-radius:8px;padding:5px 10px;background:transparent;color:var(--ny-sub);font:inherit;font-size:12px;font-weight:550;cursor:pointer}\n.time-part-pills button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue)}\n.time-inputs{display:flex;align-items:center;justify-content:flex-end;gap:6px}\n.time-inputs input[type=time]{padding:6px 10px;border:0;border-radius:10px;background:var(--ny-surface);color:var(--ny-text);font:inherit;font-size:13px;font-variant-numeric:tabular-nums}\n.time-inputs input[type=time]:focus-visible{outline:2px solid var(--ny-primary)}\n.time-sheet [role=alert]{margin:4px 0 0;padding:10px 14px;border-radius:14px;background:var(--ny-danger-bg);color:var(--ny-danger);font-size:13px}\n.time-sheet-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}\n.time-sheet-actions .m-button{flex:1 1 130px;min-height:44px;font-size:15px;font-weight:550}\n@media(max-width:560px){\n  .time-row{grid-template-columns:1fr auto;gap:8px}\n  .time-inputs{grid-column:1/-1;justify-content:space-between}\n  .time-inputs input[type=time]{flex:1}\n}\n';
+    }
+  });
+
   // src/menu.js
   function name(el) {
     if (!el) return "";
@@ -23916,6 +23924,14 @@ Component that was made reactive: `,
       mass: 1
     };
   }
+  function W(e, t) {
+    return U(e, (2 * Math.PI / t) ** 2);
+  }
+  function K(e = 1) {
+    if (e === 1) return (e2) => 1 - (1 - e2) * (1 - e2);
+    let t = 2 * e;
+    return (e2) => 1 - (1 - e2) ** t;
+  }
   function nt(e, t) {
     let n = /* @__PURE__ */ __name(() => h("svg", {
       xmlns: "http://www.w3.org/2000/svg",
@@ -23931,7 +23947,44 @@ Component that was made reactive: `,
     }))), "n");
     return n.displayName = e, n;
   }
-  var z, B, V, J, Y, ne, re, ie, X, ae, ge, _e, ve, we, Te, Ee, De, He, Ue, Ge, Qe, rt, it, at2, ot, Bt, en, tn, nn, rn, an, on, sn, cn, un;
+  function Ht(e, t) {
+    if (typeof e == "number") return e;
+    switch (e) {
+      case "long":
+        return 1e4;
+      case "indefinite":
+        return Infinity;
+      default:
+        return 4e3;
+    }
+  }
+  function Ut(e, t) {
+    e.visible && (e.visible = false, e.timer && clearTimeout(e.timer), e.timer = null, e.resolve(t), setTimeout(() => Gt(e.id), 300));
+  }
+  function Wt(e, t = "dismissed") {
+    let n = Bt.entries.find((t2) => t2.id === e);
+    n && Ut(n, t);
+  }
+  function Gt(e) {
+    let t = Bt.entries.findIndex((t2) => t2.id === e);
+    t !== -1 && Bt.entries.splice(t, 1);
+  }
+  function Jt(e) {
+    return new Promise((t) => {
+      let n = ++Vt, r = e.duration ?? "short", i = {
+        id: n,
+        message: e.message,
+        actionLabel: e.actionLabel,
+        withDismissAction: e.withDismissAction ?? false,
+        duration: r,
+        visible: true,
+        resolve: t,
+        timer: null
+      }, a = Ht(r, !!e.actionLabel);
+      Number.isFinite(a) && (i.timer = setTimeout(() => Ut(i, "dismissed"), a)), Bt.entries.unshift(i);
+    });
+  }
+  var z, B, V, J, Y, ne, re, ie, X, ae, oe, se, ce, le, ue, de, ge, _e, ve, we, Te, Ee, De, $, Oe, ke, Ae, He, Ue, Ge, Qe, rt, it, at2, ot, pt, mt, ht, gt, _t, vt, yt, bt, xt, St, Ct, wt, Tt, Et, Dt, Ot, kt, Bt, Vt, Yt, Xt, Zt, Qt, $t, en, tn, nn, rn, an, on, sn, cn, un, wn, Tn, En, Dn, On, kn, An, jn, Mn, Nn, Pn, Fn;
   var init_miuix_vue2 = __esm({
     "node_modules/miuix-vue/dist/miuix-vue.js"() {
       init_vue_runtime_esm_bundler();
@@ -23944,6 +23997,8 @@ Component that was made reactive: `,
       });
       V = computed2(() => B.value === "system" ? z.value : B.value);
       __name(U, "U");
+      __name(W, "W");
+      __name(K, "K");
       J = ["disabled"];
       Y = /* @__PURE__ */ defineComponent({
         name: "MiuixButton",
@@ -24052,6 +24107,121 @@ Component that was made reactive: `,
           ])], 4));
         }
       });
+      oe = {
+        key: 0,
+        class: "m-dialog__title"
+      };
+      se = {
+        key: 1,
+        class: "m-dialog__summary"
+      };
+      ce = { class: "m-dialog__body" };
+      le = 840;
+      ue = 480;
+      de = /* @__PURE__ */ defineComponent({
+        name: "MiuixDialog",
+        __name: "Dialog",
+        props: {
+          modelValue: {
+            type: Boolean,
+            default: false
+          },
+          title: { default: "" },
+          summary: { default: "" },
+          closeOnClickModal: {
+            type: Boolean,
+            default: true
+          }
+        },
+        emits: [
+          "update:modelValue",
+          "open",
+          "close"
+        ],
+        setup(e, { emit: s }) {
+          let c = e, u = s;
+          function d() {
+            return typeof window > "u" ? true : window.innerWidth >= le && window.innerHeight >= ue;
+          }
+          __name(d, "d");
+          let f = ref(d());
+          function m() {
+            return typeof window < "u" ? window.innerHeight : 0;
+          }
+          __name(m, "m");
+          let h2 = ref(m());
+          function y() {
+            f.value = d(), h2.value = m();
+          }
+          __name(y, "y");
+          onMounted(() => window.addEventListener("resize", y)), onUnmounted(() => window.removeEventListener("resize", y));
+          let x = computed2(() => f.value ? {
+            opacity: 0,
+            scale: 0.8
+          } : { y: h2.value }), C = computed2(() => f.value ? {
+            opacity: 1,
+            scale: 1
+          } : { y: 0 }), E = computed2(() => f.value ? W(0.9, 0.3) : U(0.88, 450)), D = {
+            duration: 0.26,
+            ease: K(1.5)
+          }, A = {
+            duration: 0.3,
+            ease: K(1.5)
+          }, j = {
+            duration: 0.25,
+            ease: K(1.5)
+          };
+          function F() {
+            u("update:modelValue", false);
+          }
+          __name(F, "F");
+          watch2(() => c.modelValue, (e2) => {
+            u(e2 ? "open" : "close");
+          });
+          function I() {
+            c.closeOnClickModal && F();
+          }
+          __name(I, "I");
+          return (e2, n) => (openBlock(), createBlock(Teleport, { to: "body" }, [createVNode(unref(AnimatePresence_default), null, {
+            default: withCtx(() => [c.modelValue ? (openBlock(), createBlock(unref(Motion), {
+              key: 0,
+              class: normalizeClass(["m-dialog__backdrop", { "m-dialog__backdrop--bottom": !f.value }]),
+              initial: { opacity: 0 },
+              animate: { opacity: 1 },
+              exit: { opacity: 0 },
+              transition: A,
+              "exit-transition": j,
+              onClick: withModifiers(I, ["self"])
+            }, {
+              default: withCtx(() => [createVNode(unref(Motion), {
+                class: normalizeClass(["m-dialog__content", { "m-dialog__content--bottom": !f.value }]),
+                role: "dialog",
+                "aria-modal": "true",
+                initial: x.value,
+                animate: C.value,
+                exit: x.value,
+                transition: E.value,
+                "exit-transition": D
+              }, {
+                default: withCtx(() => [
+                  c.title ? (openBlock(), createElementBlock("h2", oe, toDisplayString(c.title), 1)) : createCommentVNode("", true),
+                  c.summary ? (openBlock(), createElementBlock("p", se, toDisplayString(c.summary), 1)) : createCommentVNode("", true),
+                  createBaseVNode("div", ce, [renderSlot(e2.$slots, "default", { close: F })])
+                ]),
+                _: 3
+              }, 8, [
+                "class",
+                "initial",
+                "animate",
+                "exit",
+                "transition"
+              ])]),
+              _: 3
+            }, 8, ["class"])) : createCommentVNode("", true)]),
+            _: 3
+          })]));
+        }
+      });
       ge = [
         "aria-valuemin",
         "aria-valuemax",
@@ -24103,11 +24273,11 @@ Component that was made reactive: `,
             let e = [], t2 = i.step * 1e-6;
             for (let n = i.min; n <= i.max + t2; n += i.step) e.push(Math.max(0, Math.min(1, (n - i.min) / B2.value)));
             return e;
-          }), H2 = computed2(() => !i.keyPoints || i.keyPoints.length === 0 || B2.value <= 0 ? [] : i.keyPoints.map((e) => Math.max(0, Math.min(1, (e - i.min) / B2.value)))), ee = computed2(() => H2.value.length > 0 ? H2.value : i.showKeyPoints ? V2.value : []), te = computed2(() => H2.value), W2 = motionValue(z2.value), G = ref(z2.value), K = W2.on("change", (e) => {
+          }), H2 = computed2(() => !i.keyPoints || i.keyPoints.length === 0 || B2.value <= 0 ? [] : i.keyPoints.map((e) => Math.max(0, Math.min(1, (e - i.min) / B2.value)))), ee = computed2(() => H2.value.length > 0 ? H2.value : i.showKeyPoints ? V2.value : []), te = computed2(() => H2.value), W3 = motionValue(z2.value), G = ref(z2.value), K2 = W3.on("change", (e) => {
             G.value = e;
           }), q = null;
           function J2(e, t2) {
-            q?.stop(), q = animate(W2, e, t2 ? w : E);
+            q?.stop(), q = animate(W3, e, t2 ? w : E);
           }
           __name(J2, "J");
           watch2(z2, (e) => J2(e, N.value)), watch2(N, (e) => J2(z2.value, e));
@@ -24120,7 +24290,7 @@ Component that was made reactive: `,
           onMounted(() => {
             k.value && (Y2(), typeof ResizeObserver < "u" && (R2 = new ResizeObserver(() => Y2()), R2.observe(k.value)));
           }), onUnmounted(() => {
-            R2?.disconnect(), R2 = null, q?.stop(), K();
+            R2?.disconnect(), R2 = null, q?.stop(), K2();
           }), watch2(D, Y2);
           let ne2 = computed2(() => B2.value <= 0 ? 0 : Math.max(0, Math.min(1, (G.value - i.min) / B2.value))), re2 = computed2(() => Math.max(0, A.value - 2 * u.value)), ie2 = computed2(() => {
             let e = ne2.value;
@@ -24149,7 +24319,7 @@ Component that was made reactive: `,
               width: `${Math.min(A.value, e + u.value)}px`,
               height: "auto"
             };
-          }), oe = computed2(() => {
+          }), oe2 = computed2(() => {
             let e = X2.value, t2 = `${d.value * 2}px`;
             return D.value ? {
               left: `${f.value}px`,
@@ -24162,7 +24332,7 @@ Component that was made reactive: `,
               width: t2,
               height: t2
             };
-          }), se = computed2(() => i.disabled ? 1 : j.value || M.value || N.value ? _e : 1), ce = computed2(() => {
+          }), se2 = computed2(() => i.disabled ? 1 : j.value || M.value || N.value ? _e : 1), ce2 = computed2(() => {
             let e = ee.value;
             if (e.length === 0) return [];
             let t2 = [], n = re2.value, r2 = `${h2.value * 2}px`;
@@ -24188,15 +24358,15 @@ Component that was made reactive: `,
             }
             return t2;
           });
-          function le(e) {
+          function le2(e) {
             if (i.step <= 0) return e;
             let t2 = Math.round((e - i.min) / i.step);
             return i.min + t2 * i.step;
           }
-          __name(le, "le");
-          function ue(e) {
+          __name(le2, "le");
+          function ue2(e) {
             let t2 = Math.max(0, Math.min(1, e)), n = i.min + t2 * B2.value;
-            if (i.step > 0) return Math.max(i.min, Math.min(i.max, le(n)));
+            if (i.step > 0) return Math.max(i.min, Math.min(i.max, le2(n)));
             let r2 = te.value;
             if (r2.length > 0) {
               let e2 = r2[0], n2 = Math.abs(e2 - t2);
@@ -24208,17 +24378,17 @@ Component that was made reactive: `,
             }
             return n;
           }
-          __name(ue, "ue");
-          function de(e) {
+          __name(ue2, "ue");
+          function de2(e) {
             if (!k.value) return 0;
             let t2 = k.value.getBoundingClientRect(), n = re2.value;
             if (n <= 0) return 0;
             let r2 = D.value ? e.clientY - t2.top - u.value : e.clientX - t2.left - u.value;
             return Math.max(0, Math.min(1, r2 / n));
           }
-          __name(de, "de");
+          __name(de2, "de");
           function fe(e) {
-            let t2 = de(e), n = ue(D.value ? i.reverseDirection ? t2 : 1 - t2 : i.reverseDirection ? 1 - t2 : t2);
+            let t2 = de2(e), n = ue2(D.value ? i.reverseDirection ? t2 : 1 - t2 : i.reverseDirection ? 1 - t2 : t2);
             n !== i.modelValue && (s("update:modelValue", n), s("change", n));
           }
           __name(fe, "fe");
@@ -24279,7 +24449,7 @@ Component that was made reactive: `,
               animate: { opacity: N.value ? 0.044 : 0 },
               transition: C
             }, null, 8, ["animate"]),
-            (openBlock(true), createElementBlock(Fragment, null, renderList(ce.value, (e) => (openBlock(), createElementBlock("div", {
+            (openBlock(true), createElementBlock(Fragment, null, renderList(ce2.value, (e) => (openBlock(), createElementBlock("div", {
               key: e.key,
               class: normalizeClass(["m-slider__keypoint", { "m-slider__keypoint--selected": e.selected }]),
               style: normalizeStyle(e.style)
@@ -24287,8 +24457,8 @@ Component that was made reactive: `,
             createVNode(unref(Motion), {
               class: "m-slider__thumb",
               initial: false,
-              style: normalizeStyle(oe.value),
-              animate: { scale: se.value },
+              style: normalizeStyle(oe2.value),
+              animate: { scale: se2.value },
               transition: unref(S)
             }, null, 8, [
               "style",
@@ -24391,6 +24561,74 @@ Component that was made reactive: `,
           ]));
         }
       });
+      $ = /* @__PURE__ */ defineComponent({
+        name: "MiuixText",
+        __name: "Text",
+        props: {
+          type: { default: "main" },
+          color: {},
+          size: {},
+          weight: {},
+          align: {},
+          as: {}
+        },
+        setup(e) {
+          let t = e, i = {
+            normal: 400,
+            medium: 500,
+            semibold: 600,
+            bold: 700
+          }, a = computed2(() => {
+            let e2 = {};
+            return t.color && (e2.color = t.color), t.size != null && (e2.fontSize = typeof t.size == "number" ? `${t.size}px` : t.size), t.weight != null && (e2.fontWeight = String(typeof t.weight == "number" ? t.weight : i[t.weight])), t.align && (e2.textAlign = t.align === "start" ? "left" : t.align === "end" ? "right" : t.align), e2;
+          });
+          return (e2, n) => (openBlock(), createBlock(resolveDynamicComponent(t.as ?? "span"), {
+            class: normalizeClass(["m-text", `m-text--${t.type}`]),
+            style: normalizeStyle(a.value)
+          }, {
+            default: withCtx(() => [renderSlot(e2.$slots, "default")]),
+            _: 3
+          }, 8, ["class", "style"]));
+        }
+      });
+      Oe = { class: "m-small-title" };
+      ke = /* @__PURE__ */ defineComponent({
+        name: "MiuixSmallTitle",
+        __name: "SmallTitle",
+        props: {
+          text: { default: "" },
+          color: {}
+        },
+        setup(e) {
+          let t = e;
+          return (e2, n) => (openBlock(), createElementBlock("div", Oe, [createVNode(unref($), {
+            type: "subtitle",
+            color: t.color ?? "var(--m-color-on-background-variant)"
+          }, {
+            default: withCtx(() => [renderSlot(e2.$slots, "default", {}, () => [createTextVNode(toDisplayString(t.text), 1)])]),
+            _: 3
+          }, 8, ["color"])]));
+        }
+      });
+      Ae = /* @__PURE__ */ defineComponent({
+        name: "MiuixDivider",
+        __name: "Divider",
+        props: {
+          orientation: { default: "horizontal" },
+          thickness: { default: 0.75 },
+          color: {}
+        },
+        setup(e) {
+          let t = e;
+          return (e2, n) => (openBlock(), createElementBlock("div", {
+            class: normalizeClass(["m-divider", `m-divider--${t.orientation}`]),
+            style: normalizeStyle({
+              [t.orientation === "horizontal" ? "height" : "width"]: `${t.thickness}px`,
+              background: t.color ?? "var(--m-color-divider-line)"
+            })
+          }, null, 6));
+        }
+      });
       He = ["disabled"];
       Ue = /* @__PURE__ */ defineComponent({
         name: "MiuixIconButton",
@@ -24454,7 +24692,311 @@ Component that was made reactive: `,
         vh: 20,
         paths: [{ d: "M12.572 13.379 C11.541 14.183 10.244 14.662 8.835 14.662 C5.477 14.662 2.754 11.94 2.754 8.581 C2.754 5.223 5.477 2.5 8.835 2.5 C12.194 2.5 14.916 5.223 14.916 8.581 C14.916 9.99 14.437 11.287 13.633 12.318 L17.464 16.149 C17.563 16.248 17.612 16.297 17.645 16.346 C17.78 16.548 17.78 16.811 17.645 17.013 C17.612 17.062 17.563 17.111 17.464 17.21 C17.366 17.308 17.316 17.358 17.267 17.39 C17.065 17.525 16.802 17.525 16.601 17.39 C16.551 17.358 16.502 17.308 16.403 17.21 L12.572 13.379 Z M13.416 8.581 C13.416 11.111 11.365 13.162 8.835 13.162 C6.305 13.162 4.254 11.111 4.254 8.581 C4.254 6.051 6.305 4 8.835 4 C11.365 4 13.416 6.051 13.416 8.581 Z" }]
       });
+      pt = ["aria-selected", "onClick"];
+      mt = { class: "m-tab-row__label" };
+      ht = /* @__PURE__ */ defineComponent({
+        name: "MiuixTabRow",
+        __name: "TabRow",
+        props: {
+          modelValue: { default: 0 },
+          tabs: { default: /* @__PURE__ */ __name(() => [], "default") },
+          contour: {
+            type: Boolean,
+            default: false
+          }
+        },
+        emits: ["update:modelValue"],
+        setup(t, { emit: r }) {
+          let i = t, s = r, c = computed2(() => i.contour ? {
+            height: 45,
+            radius: 8,
+            minW: 62,
+            maxW: 84,
+            spacing: 5,
+            pad: 5,
+            textSize: 14
+          } : {
+            height: 42,
+            radius: 12,
+            minW: 76,
+            maxW: 98,
+            spacing: 9,
+            pad: 0,
+            textSize: 16
+          }), u = {
+            duration: 0.2,
+            ease: "linear"
+          }, d = ref(null), f = ref(0), h2 = null;
+          function y() {
+            d.value && (f.value = d.value.clientWidth - c.value.pad * 2);
+          }
+          __name(y, "y");
+          onMounted(() => {
+            d.value && (y(), typeof ResizeObserver < "u" && (h2 = new ResizeObserver(y), h2.observe(d.value)));
+          }), onUnmounted(() => {
+            h2?.disconnect(), h2 = null;
+          }), watch2(() => i.contour, y);
+          let S = computed2(() => {
+            let e = c.value, t2 = i.tabs.length;
+            if (t2 === 0) return e.minW;
+            let n = t2 > 1 ? (t2 - 1) * e.spacing : 0, r2 = f.value - n;
+            if (r2 <= 0) return e.minW;
+            let a = r2 / t2;
+            return a < e.minW ? e.minW : a > e.maxW ? e.maxW * t2 + n < f.value ? a : e.maxW : a;
+          }), C = computed2(() => i.modelValue * (S.value + c.value.spacing)), E = ref(null), D = -1;
+          function k() {
+            let e = E.value;
+            if (!e) return;
+            let t2 = (f.value - S.value) / 2, n = i.modelValue * (S.value + c.value.spacing) - t2, r2 = e.scrollWidth - e.clientWidth, a = D >= 0 && D !== i.modelValue;
+            e.scrollTo({
+              left: Math.max(0, Math.min(r2, n)),
+              behavior: a ? "smooth" : "auto"
+            }), D = i.modelValue;
+          }
+          __name(k, "k");
+          watch2(() => [
+            i.modelValue,
+            S.value,
+            f.value
+          ], k, { flush: "post" }), onMounted(k);
+          function A(e) {
+            e !== i.modelValue && s("update:modelValue", e);
+          }
+          __name(A, "A");
+          return (t2, n) => (openBlock(), createElementBlock("div", {
+            ref_key: "containerRef",
+            ref: d,
+            class: normalizeClass(["m-tab-row", { "m-tab-row--contour": i.contour }]),
+            style: normalizeStyle({
+              height: `${c.value.height}px`,
+              "--m-tab-radius": `${c.value.radius}px`
+            })
+          }, [createBaseVNode("div", {
+            ref_key: "scrollRef",
+            ref: E,
+            class: "m-tab-row__scroll",
+            style: normalizeStyle({ padding: `${c.value.pad}px` })
+          }, [createBaseVNode("div", {
+            class: "m-tab-row__track",
+            style: normalizeStyle({ gap: `${c.value.spacing}px` })
+          }, [createVNode(unref(Motion), {
+            class: "m-tab-row__indicator",
+            style: normalizeStyle({
+              width: `${S.value}px`,
+              borderRadius: `${c.value.radius}px`
+            }),
+            initial: false,
+            animate: { x: C.value },
+            transition: u
+          }, null, 8, ["style", "animate"]), (openBlock(true), createElementBlock(Fragment, null, renderList(i.tabs, (e, t3) => (openBlock(), createElementBlock("button", {
+            key: t3,
+            type: "button",
+            class: normalizeClass(["m-tab-row__item", { "m-tab-row__item--selected": t3 === i.modelValue }]),
+            style: normalizeStyle({
+              width: `${S.value}px`,
+              borderRadius: `${c.value.radius}px`,
+              fontSize: `${c.value.textSize}px`
+            }),
+            role: "tab",
+            "aria-selected": t3 === i.modelValue,
+            onClick: /* @__PURE__ */ __name((e2) => A(t3), "onClick")
+          }, [createBaseVNode("span", mt, toDisplayString(e), 1)], 14, pt))), 128))], 4)], 4)], 6));
+        }
+      });
+      gt = [
+        "width",
+        "height",
+        "viewBox"
+      ];
+      _t = [
+        "cx",
+        "cy",
+        "r",
+        "stroke-width"
+      ];
+      vt = [
+        "cx",
+        "cy",
+        "r",
+        "stroke-width",
+        "stroke-dasharray"
+      ];
+      yt = [
+        "width",
+        "height",
+        "viewBox"
+      ];
+      bt = [
+        "cx",
+        "cy",
+        "r",
+        "stroke",
+        "stroke-width"
+      ];
+      xt = { class: "m-progress__inf-orbit" };
+      St = [
+        "cx",
+        "cy",
+        "fill"
+      ];
+      Ct = 6;
+      wt = 30;
+      Tt = 4;
+      Et = 20;
+      Dt = 2;
+      Ot = 2;
+      kt = /* @__PURE__ */ defineComponent({
+        name: "MiuixProgressIndicator",
+        __name: "ProgressIndicator",
+        props: {
+          type: { default: "linear" },
+          progress: { default: null },
+          size: {},
+          strokeWidth: {},
+          color: {}
+        },
+        setup(t) {
+          let r = t, i = computed2(() => r.progress == null), s = computed2(() => Math.max(0, Math.min(1, r.progress ?? 0))), c = computed2(() => r.size ?? Ct), l = computed2(() => `calc(${c.value}px + (100% - ${c.value}px) * ${s.value})`), u = computed2(() => r.size ?? wt), d = computed2(() => r.strokeWidth ?? Tt), f = computed2(() => (u.value - d.value) / 2), h2 = computed2(() => {
+            let e = 0.1 + 359.9 * s.value;
+            return `${e} ${360 - e}`;
+          }), g = computed2(() => r.size ?? Et), _ = computed2(() => r.strokeWidth ?? Dt), y = computed2(() => (g.value - _.value) / 2), b = computed2(() => y.value - 2 * Ot), x = computed2(() => r.color ?? "#888888");
+          return (t2, n) => r.type === "linear" ? (openBlock(), createElementBlock("div", {
+            key: 0,
+            class: "m-progress m-progress--linear",
+            style: normalizeStyle({ height: `${c.value}px` }),
+            role: "progressbar"
+          }, [i.value ? (openBlock(), createElementBlock(Fragment, { key: 0 }, [n[0] ||= createBaseVNode("span", { class: "m-progress__linear-seg m-progress__linear-seg--main" }, null, -1), n[1] ||= createBaseVNode("span", { class: "m-progress__linear-seg m-progress__linear-seg--wrap" }, null, -1)], 64)) : (openBlock(), createElementBlock("span", {
+            key: 1,
+            class: "m-progress__linear-fill",
+            style: normalizeStyle({ width: l.value })
+          }, null, 4))], 4)) : r.type === "circular" ? (openBlock(), createElementBlock("svg", {
+            key: 1,
+            class: normalizeClass(["m-progress m-progress--circular", { "m-progress--circular-indet": i.value }]),
+            width: u.value,
+            height: u.value,
+            viewBox: `0 0 ${u.value} ${u.value}`,
+            role: "progressbar"
+          }, [createBaseVNode("circle", {
+            class: "m-progress__circ-bg",
+            cx: u.value / 2,
+            cy: u.value / 2,
+            r: f.value,
+            fill: "none",
+            "stroke-width": d.value
+          }, null, 8, _t), createBaseVNode("circle", {
+            class: "m-progress__circ-fg",
+            cx: u.value / 2,
+            cy: u.value / 2,
+            r: f.value,
+            fill: "none",
+            "stroke-width": d.value,
+            "stroke-linecap": "round",
+            pathLength: "360",
+            "stroke-dasharray": i.value ? void 0 : h2.value,
+            style: normalizeStyle(i.value ? void 0 : {
+              transform: "rotate(-90deg)",
+              transformOrigin: "center",
+              transformBox: "view-box"
+            })
+          }, null, 12, vt)], 10, gt)) : (openBlock(), createElementBlock("svg", {
+            key: 2,
+            class: "m-progress m-progress--infinite",
+            width: g.value,
+            height: g.value,
+            viewBox: `0 0 ${g.value} ${g.value}`,
+            role: "progressbar"
+          }, [createBaseVNode("circle", {
+            cx: g.value / 2,
+            cy: g.value / 2,
+            r: y.value,
+            fill: "none",
+            stroke: x.value,
+            "stroke-width": _.value,
+            "stroke-linecap": "round"
+          }, null, 8, bt), createBaseVNode("g", xt, [createBaseVNode("circle", {
+            cx: g.value / 2 + b.value,
+            cy: g.value / 2,
+            r: Ot,
+            fill: x.value
+          }, null, 8, St)])], 8, yt));
+        }
+      });
       Bt = reactive({ entries: [] });
+      Vt = 0;
+      __name(Ht, "Ht");
+      __name(Ut, "Ut");
+      __name(Wt, "Wt");
+      __name(Gt, "Gt");
+      __name(Jt, "Jt");
+      Yt = { class: "m-snackbar-host" };
+      Xt = { class: "m-snackbar__inner" };
+      Zt = ["onClick"];
+      Qt = ["onClick"];
+      $t = /* @__PURE__ */ defineComponent({
+        name: "MiuixSnackbarHost",
+        __name: "SnackbarHost",
+        setup(s) {
+          let u = computed2(() => Bt.entries.filter((e) => e.visible).reverse()), d = U(1, 400);
+          return (n, s2) => (openBlock(), createBlock(Teleport, { to: "body" }, [createBaseVNode("div", Yt, [createVNode(unref(AnimatePresence_default), {
+            initial: false,
+            mode: "popLayout"
+          }, {
+            default: withCtx(() => [(openBlock(true), createElementBlock(Fragment, null, renderList(u.value, (e) => (openBlock(), createBlock(unref(Motion), {
+              key: e.id,
+              class: "m-snackbar",
+              layout: "position",
+              initial: {
+                opacity: 0,
+                y: "100%"
+              },
+              animate: {
+                opacity: 1,
+                y: "0%"
+              },
+              exit: {
+                opacity: 0,
+                y: "100%"
+              },
+              transition: unref(d)
+            }, {
+              default: withCtx(() => [createBaseVNode("div", Xt, [
+                createVNode(unref($), {
+                  type: "body2",
+                  class: "m-snackbar__message"
+                }, {
+                  default: withCtx(() => [createTextVNode(toDisplayString(e.message), 1)]),
+                  _: 2
+                }, 1024),
+                e.actionLabel ? (openBlock(), createElementBlock("button", {
+                  key: 0,
+                  type: "button",
+                  class: "m-snackbar__action",
+                  onClick: /* @__PURE__ */ __name((t) => unref(Wt)(e.id, "action"), "onClick")
+                }, toDisplayString(e.actionLabel), 9, Zt)) : createCommentVNode("", true),
+                e.withDismissAction ? (openBlock(), createElementBlock("button", {
+                  key: 1,
+                  type: "button",
+                  class: "m-snackbar__dismiss",
+                  "aria-label": "Dismiss",
+                  onClick: /* @__PURE__ */ __name((t) => unref(Wt)(e.id, "dismissed"), "onClick")
+                }, [...s2[0] ||= [createBaseVNode("svg", {
+                  viewBox: "0 0 24 24",
+                  width: "20",
+                  height: "20"
+                }, [createBaseVNode("path", {
+                  d: "M6 6 L18 18 M18 6 L6 18",
+                  stroke: "currentColor",
+                  "stroke-width": "2.2",
+                  "stroke-linecap": "round",
+                  fill: "none"
+                })], -1)]], 8, Qt)) : createCommentVNode("", true)
+              ])]),
+              _: 2
+            }, 1032, ["transition"]))), 128))]),
+            _: 1
+          })])]));
+        }
+      });
       en = { class: "m-search-bar" };
       tn = { class: "m-search-bar__row" };
       nn = { class: "m-search-bar__field" };
@@ -24604,6 +25146,155 @@ Component that was made reactive: `,
         }
       });
       un = 4.2 * 2;
+      wn = { class: "m-navigation-bar" };
+      Tn = { class: "m-navigation-bar__row" };
+      En = ["aria-selected", "onClick"];
+      Dn = { class: "m-navigation-bar__icon" };
+      On = { class: "m-navigation-bar__label" };
+      kn = /* @__PURE__ */ defineComponent({
+        name: "MiuixNavigationBar",
+        __name: "NavigationBar",
+        props: {
+          modelValue: { default: 0 },
+          items: { default: /* @__PURE__ */ __name(() => [], "default") },
+          showDivider: {
+            type: Boolean,
+            default: true
+          }
+        },
+        emits: ["update:modelValue"],
+        setup(t, { emit: s }) {
+          let c = t, l = s, u = computed2(() => c.modelValue);
+          function d(e) {
+            e !== c.modelValue && l("update:modelValue", e);
+          }
+          __name(d, "d");
+          return (t2, n) => (openBlock(), createElementBlock("nav", wn, [c.showDivider ? (openBlock(), createBlock(unref(Ae), { key: 0 })) : createCommentVNode("", true), createBaseVNode("div", Tn, [(openBlock(true), createElementBlock(Fragment, null, renderList(c.items, (e, n2) => (openBlock(), createElementBlock("button", {
+            key: n2,
+            type: "button",
+            class: normalizeClass(["m-navigation-bar__item", { "m-navigation-bar__item--selected": n2 === u.value }]),
+            role: "tab",
+            "aria-selected": n2 === u.value,
+            onClick: /* @__PURE__ */ __name((e2) => d(n2), "onClick")
+          }, [createBaseVNode("span", Dn, [renderSlot(t2.$slots, "icon", {
+            item: e,
+            index: n2,
+            selected: n2 === u.value
+          })]), createBaseVNode("span", On, toDisplayString(e.label), 1)], 10, En))), 128))])]));
+        }
+      });
+      An = {
+        key: 0,
+        class: "m-bottom-sheet__title-row"
+      };
+      jn = { class: "m-bottom-sheet__action m-bottom-sheet__action--start" };
+      Mn = { class: "m-bottom-sheet__action m-bottom-sheet__action--end" };
+      Nn = { class: "m-bottom-sheet__content" };
+      Pn = 150;
+      Fn = /* @__PURE__ */ defineComponent({
+        name: "MiuixBottomSheet",
+        __name: "BottomSheet",
+        props: {
+          modelValue: {
+            type: Boolean,
+            default: false
+          },
+          title: { default: "" },
+          allowDismiss: {
+            type: Boolean,
+            default: true
+          },
+          closeOnClickModal: {
+            type: Boolean,
+            default: true
+          }
+        },
+        emits: ["update:modelValue", "close"],
+        setup(e, { emit: s }) {
+          let u = e, d = s, f = W(0.9, 0.38), p2 = W(0.85, 0.4), h2 = motionValue(0), g = ref(0);
+          h2.on("change", (e2) => g.value = e2);
+          let y = computed2(() => g.value < 0 ? -g.value + 1 : 0), x = null, C = null, E = 0;
+          function D() {
+            d("update:modelValue", false), d("close");
+          }
+          __name(D, "D");
+          function O() {
+            u.closeOnClickModal && u.allowDismiss && D();
+          }
+          __name(O, "O");
+          function A(e2) {
+            x?.stop(), C = e2.pointerId, E = e2.clientY, e2.currentTarget.setPointerCapture(e2.pointerId);
+          }
+          __name(A, "A");
+          function j(e2) {
+            if (C !== e2.pointerId) return;
+            let t = e2.clientY - E;
+            t < 0 ? h2.set(t * 0.1) : h2.set(u.allowDismiss ? t : t * 0.1);
+          }
+          __name(j, "j");
+          function L(e2) {
+            C === e2.pointerId && (C = null, e2.currentTarget.releasePointerCapture?.(e2.pointerId), u.allowDismiss && g.value > Pn ? (h2.set(0), D()) : x = animate(h2, 0, p2));
+          }
+          __name(L, "L");
+          return onUnmounted(() => x?.stop()), (e2, n) => (openBlock(), createBlock(Teleport, { to: "body" }, [createVNode(unref(AnimatePresence_default), null, {
+            default: withCtx(() => [u.modelValue ? (openBlock(), createBlock(unref(Motion), {
+              key: 0,
+              class: "m-bottom-sheet__backdrop",
+              initial: { opacity: 0 },
+              animate: { opacity: 1 },
+              exit: { opacity: 0 },
+              transition: unref(f),
+              "exit-transition": unref(f),
+              onClick: withModifiers(O, ["self"])
+            }, {
+              default: withCtx(() => [createVNode(unref(Motion), {
+                class: "m-bottom-sheet__sheet",
+                role: "dialog",
+                "aria-modal": "true",
+                initial: { y: "100%" },
+                animate: { y: "0%" },
+                exit: { y: "100%" },
+                transition: unref(f),
+                "exit-transition": unref(f)
+              }, {
+                default: withCtx(() => [createBaseVNode("div", {
+                  class: "m-bottom-sheet__overscroll",
+                  style: normalizeStyle({ height: `${y.value}px` }),
+                  "aria-hidden": "true"
+                }, null, 4), createBaseVNode("div", {
+                  class: "m-bottom-sheet__inner",
+                  style: normalizeStyle({ transform: `translateY(${g.value}px)` })
+                }, [
+                  createBaseVNode("div", {
+                    class: "m-bottom-sheet__handle-area",
+                    onPointerdown: A,
+                    onPointermove: j,
+                    onPointerup: L,
+                    onPointercancel: L
+                  }, [...n[0] ||= [createBaseVNode("span", { class: "m-bottom-sheet__handle" }, null, -1)]], 32),
+                  u.title || e2.$slots["start-action"] || e2.$slots["end-action"] ? (openBlock(), createElementBlock("div", An, [
+                    createBaseVNode("div", jn, [renderSlot(e2.$slots, "start-action")]),
+                    createVNode(unref($), {
+                      type: "title4",
+                      weight: "medium",
+                      color: "var(--m-color-on-surface)",
+                      class: "m-bottom-sheet__title"
+                    }, {
+                      default: withCtx(() => [createTextVNode(toDisplayString(u.title), 1)]),
+                      _: 1
+                    }),
+                    createBaseVNode("div", Mn, [renderSlot(e2.$slots, "end-action")])
+                  ])) : createCommentVNode("", true),
+                  createBaseVNode("div", Nn, [renderSlot(e2.$slots, "default", { close: D })])
+                ], 4)]),
+                _: 3
+              }, 8, ["transition", "exit-transition"])]),
+              _: 3
+            }, 8, ["transition", "exit-transition"])) : createCommentVNode("", true)]),
+            _: 3
+          })]));
+        }
+      });
     }
   });
 
@@ -24619,7 +25310,7 @@ Component that was made reactive: `,
   var panel_default;
   var init_panel = __esm({
     "src/panel.css"() {
-      panel_default = '*{box-sizing:border-box}\n.desktop{--m-color-surface:var(--ny-bg);--m-color-surface-container:var(--ny-surface);--m-color-on-surface-container:var(--ny-text);--m-color-primary:var(--ny-primary);\nfont:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-text);background:var(--ny-bg);margin:auto}\n@media screen and (prefers-color-scheme: dark){\n  .desktop{--m-color-surface-container-high:#292929}\n}\n.week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n  --base:hsl(var(--course-hue) 80% 94%);\n  --accent:hsl(var(--course-hue) 69% 44%);\n  --deep:hsl(var(--course-hue) 70% 25%);\n}\n@media screen and (prefers-color-scheme: dark){\n  .week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n    --base:hsl(var(--course-hue) 34% 22%);\n    --accent:hsl(var(--course-hue) 78% 72%);\n    --deep:hsl(var(--course-hue) 80% 88%);\n  }\n}\nsection,aside,article,header,.brand,.navitem,.item,.link,h1{display:flex}\naside,article{flex-direction:column;min-height:0;min-width:0}\naside{background:var(--ny-rail);flex:0 0 234px;padding:32px 15px 18px;position:sticky;top:0;height:100dvh}\narticle{flex:1}\nbutton,input{font:inherit;color:inherit}\nbutton{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .14s}\nbutton:focus-visible,.m-search-bar__field:focus-within{outline:2px solid var(--ny-blue);outline-offset:-2px}\nbutton:hover{background:#8e9bb019}\nbutton:active{opacity:.78}\nsvg{flex:none}\nsmall,h2,p{color:var(--ny-sub);font-weight:400;font-size:14px}\nsmall{display:block;font-size:13px}\n.brand,.navitem,.link,header,h1{align-items:center}\n.brand{font-size:20px;line-height:1.4;font-weight:650;gap:12px;margin:0 12px 30px}\n.brand small{font-size:12px;margin-top:2px;letter-spacing:1px}\ni{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:color-mix(in srgb,currentColor 11%,transparent);color:var(--ny-blue)}\n.brand .ny-emblem{width:46px;flex:none;color:var(--ny-emblem)}\n.brand .ny-emblem svg{display:block;width:100%;height:auto}\nnav{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}\nnav{flex:1}\n.navitem{gap:13px;width:100%;border-radius:16px;justify-content:flex-start;padding:13px 14px;white-space:nowrap;margin:2px 0}\n.navitem small{margin-left:auto;font-variant-numeric:tabular-nums}\n.navitem[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.navitem[aria-pressed=true] small{color:inherit}\nhr{margin:16px 14px;border:0;border-top:1px solid #8794aa36}\n.foot{text-align:center;padding-top:12px}\n.m-button{font-size:14px;min-height:38px;padding:10px 16px}\n.foot .m-button{background:var(--m-color-surface-container);color:var(--ny-text);width:100%}\n.foot small{margin-top:12px;font-size:12px}\nheader{gap:10px;padding:26px 30px 16px}\nheader button:not([class^=m-search],.m-button){background:var(--m-color-surface-container);height:40px;width:40px;flex:none;border-radius:50%}\nheader button:hover{color:var(--ny-blue)}\n.m-search-bar__row{padding:0}\n.m-search-bar__label,.m-search-bar__input{font-size:15px}\nmain{flex:1;padding:0 30px 28px}\nh1{font-size:30px;letter-spacing:-.6px;margin:4px 0 17px;font-weight:600;gap:12px;align-items:baseline}\nh1 small{letter-spacing:0}\nh2{margin:0 0 9px 5px;font-size:14px;font-weight:500}\n.block{margin-bottom:21px}\n.m-card{border-radius:21px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 8px;column-gap:14px}\n.item{position:relative;min-height:74px;align-items:center;border-radius:16px}\n.item:nth-child(n+3)::before{content:"";position:absolute;height:1px;inset:0 13px auto 63px;background:var(--ny-line)}\n.link{flex:1;text-align:left;justify-content:flex-start;align-self:stretch;gap:13px;padding:12px 5px 12px 10px;font-weight:500;border-radius:16px;overflow-wrap:anywhere}\n.link:hover{color:var(--ny-blue)}\n.fav{color:#adb5c3;width:38px;height:40px;border-radius:13px}\n.fav[aria-pressed=true],.fav:hover{color:#ffac15}\n.form,.list{color:#0ca887}.user,.score{color:#9062ed}.book,.cal{color:#277ff7}.chat,.plus{color:#f38a28}.query{color:#0fa3c1}\n.empty{text-align:center;padding:40px 0;color:var(--ny-sub)}\n.warn{font-size:13px;background:var(--ny-tint);border-radius:15px;padding:12px 16px;color:var(--ny-text)}\n.mobile{display:none}\n@media(max-width:920px){aside{flex-basis:205px}.grid{grid-template-columns:1fr}.item:nth-child(2){border-top:1px solid var(--ny-line)}}\n@media(max-width:700px){\nsection{flex-direction:column}aside{padding:12px 12px 0;flex:none;height:auto;position:static;background:none}\nnav{display:flex;gap:5px;scrollbar-width:none}\n.navitem{width:auto;gap:6px;padding:10px 12px;font-size:14px;flex:none}\n.navitem svg,hr,.brand,.foot{display:none}.mobile{display:block;text-align:center}\nmain{padding:0 14px 24px}header{padding:14px;gap:7px}.m-search-bar{min-width:0}\nh1{font-size:25px;margin:0 0 14px}.link{font-size:15px}\n.item{min-height:66px}\n}\n:host{all:initial;color-scheme:inherit;display:block}\n.desktop section{max-width:1510px;margin:auto;min-height:100dvh}\n.desktop header{padding-top:32px}\n.desktop header button.m-button{width:auto;white-space:nowrap;flex:none;background:var(--m-color-surface-container);color:var(--ny-text)}\n.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-bottom:25px}\n.quick button{border-radius:20px;padding:21px 10px;gap:12px;font-weight:550;background:var(--ny-tint);color:var(--ny-blue)}\n.quick button:nth-child(2){color:var(--ny-success);background:var(--ny-success-bg)}\n.quick button:nth-child(3){color:var(--ny-purple);background:var(--ny-purple-bg)}\n.quick button:nth-child(4){color:var(--ny-warning);background:var(--ny-warning-bg)}\n.quick button:hover{filter:brightness(.96)}\n.ribbon{display:flex;gap:16px;padding:15px;align-items:center;flex-wrap:wrap}\n@media(min-width:1230px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item:nth-child(3)::before{display:none}main,header{padding-inline:44px}}\n@media(max-width:700px){.desktop header{padding-top:12px}.quick{gap:8px}.quick button{padding:14px 6px;font-size:14px}.desktop header .m-button{padding:9px;font-size:13px}.desktop section{min-height:100dvh}}\n.foot .m-button:last-child{background:transparent;color:var(--ny-sub);margin-top:10px}\n.desktop header button.m-button{width:auto!important;white-space:nowrap;border-radius:18px}\n.desktop:not(.app) section{height:100vh;height:100dvh;min-height:0;overflow:hidden}\n.desktop:not(.app) aside{position:static;height:100%;min-height:0;overflow:hidden}\n.desktop:not(.app) nav{min-height:0}\n.desktop:not(.app) article{height:100%;overflow:hidden}\n.desktop:not(.app) header{flex:none}\n.desktop:not(.app) main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}\n.desktop:not(.app) main:focus-visible{outline:0}\n.desktop:not(.app) .link span{min-width:0}\n.desktop:not(.app) .quick button{flex-wrap:wrap}\n.news{padding:17px;display:grid;gap:11px}\n.news button{color:var(--ny-blue);background:var(--ny-tint);padding:12px 17px;border-radius:14px;justify-content:start;text-align:left}\n.news p{margin:0;white-space:pre-line;color:var(--ny-text)}\n@media(max-width:700px){.desktop:not(.app) aside{height:auto;min-height:56px;flex-shrink:0}.desktop:not(.app) article{height:auto;flex:1}.desktop:not(.app) nav{overflow-x:auto;min-height:46px}.desktop:not(.app) main{scrollbar-gutter:auto}.quick{grid-template-columns:1fr 1fr}.desktop:not(.app) section{max-width:100vw}}\n';
+      panel_default = '*{box-sizing:border-box}\n.desktop{--m-color-surface:var(--ny-bg);--m-color-surface-container:var(--ny-surface);--m-color-on-surface-container:var(--ny-text);--m-color-primary:var(--ny-primary);\nfont:15px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-text);background:var(--ny-bg);margin:auto}\n@media screen and (prefers-color-scheme: dark){\n  .desktop{--m-color-surface-container-high:#292929}\n}\n.week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n  --base:hsl(var(--course-hue) 80% 94%);\n  --accent:hsl(var(--course-hue) 69% 44%);\n  --deep:hsl(var(--course-hue) 70% 25%);\n}\n@media screen and (prefers-color-scheme: dark){\n  .week-course,.course,.course-detail,.class-name,.lesson-inner,.mini-course{\n    --base:hsl(var(--course-hue) 34% 22%);\n    --accent:hsl(var(--course-hue) 78% 72%);\n    --deep:hsl(var(--course-hue) 80% 88%);\n  }\n}\nsection,aside,article,header,.brand,.navitem,.item,.link,h1{display:flex}\naside,article{flex-direction:column;min-height:0;min-width:0}\naside{background:var(--ny-rail);flex:0 0 234px;padding:32px 15px 18px;position:sticky;top:0;height:100dvh}\narticle{flex:1}\nbutton,input{font:inherit;color:inherit}\nbutton{border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:background .14s}\nbutton:focus-visible,.m-search-bar__field:focus-within{outline:2px solid var(--ny-blue);outline-offset:-2px}\nbutton:hover{background:#8e9bb019}\nbutton:active{opacity:.78}\nsvg{flex:none}\nsmall,h2,p{color:var(--ny-sub);font-weight:400;font-size:14px}\nsmall{display:block;font-size:13px}\n.brand,.navitem,.link,header,h1{align-items:center}\n.brand{font-size:20px;line-height:1.4;font-weight:650;gap:12px;margin:0 12px 30px}\n.brand small{font-size:12px;margin-top:2px;letter-spacing:1px}\ni{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:color-mix(in srgb,currentColor 11%,transparent);color:var(--ny-blue)}\n.brand .ny-emblem{width:46px;flex:none;color:var(--ny-emblem)}\n.brand .ny-emblem svg{display:block;width:100%;height:auto}\nnav{overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}\nnav{flex:1}\n.navitem{gap:13px;width:100%;border-radius:16px;justify-content:flex-start;padding:13px 14px;white-space:nowrap;margin:2px 0}\n.navitem small{margin-left:auto;font-variant-numeric:tabular-nums}\n.navitem[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.navitem[aria-pressed=true] small{color:inherit}\nhr{margin:16px 14px;border:0;border-top:1px solid #8794aa36}\n.foot{text-align:center;padding-top:12px}\n.m-button{font-size:14px;min-height:38px;padding:10px 16px}\n.foot .m-button{background:var(--m-color-surface-container);color:var(--ny-text);width:100%}\n.foot small{margin-top:12px;font-size:12px}\nheader{gap:10px;padding:26px 30px 16px}\nheader button:not([class^=m-search],.m-button){background:var(--m-color-surface-container);height:40px;width:40px;flex:none;border-radius:50%}\nheader button:hover{color:var(--ny-blue)}\n.m-search-bar__row{padding:0}\n.m-search-bar__label,.m-search-bar__input{font-size:15px}\nmain{flex:1;padding:0 30px 28px}\nh1{font-size:30px;letter-spacing:-.6px;margin:4px 0 17px;font-weight:600;gap:12px;align-items:baseline}\nh1 small{letter-spacing:0}\nh2{margin:0 0 9px 5px;font-size:14px;font-weight:500}\n.block{margin-bottom:21px}\n.m-card{border-radius:21px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 8px;column-gap:14px}\n.item{position:relative;min-height:74px;align-items:center;border-radius:16px}\n.item:nth-child(n+3)::before{content:"";position:absolute;height:1px;inset:0 13px auto 63px;background:var(--ny-line)}\n.link{flex:1;text-align:left;justify-content:flex-start;align-self:stretch;gap:13px;padding:12px 5px 12px 10px;font-weight:500;border-radius:16px;overflow-wrap:anywhere}\n.link:hover{color:var(--ny-blue)}\n.fav{color:#adb5c3;width:38px;height:40px;border-radius:13px}\n.fav[aria-pressed=true],.fav:hover{color:#ffac15}\n.form,.list{color:#0ca887}.user,.score{color:#9062ed}.book,.cal{color:#277ff7}.chat,.plus{color:#f38a28}.query{color:#0fa3c1}\n.empty{text-align:center;padding:40px 0;color:var(--ny-sub)}\n.warn{font-size:13px;background:var(--ny-tint);border-radius:15px;padding:12px 16px;color:var(--ny-text)}\n.mobile{display:none}\n@media(max-width:920px){aside{flex-basis:205px}.grid{grid-template-columns:1fr}.item:nth-child(2){border-top:1px solid var(--ny-line)}}\n@media(max-width:700px){\nsection{flex-direction:column}aside{padding:12px 12px 0;flex:none;height:auto;position:static;background:none}\nnav{display:flex;gap:5px;scrollbar-width:none}\n.navitem{width:auto;gap:6px;padding:10px 12px;font-size:14px;flex:none}\n.navitem svg,hr,.brand,.foot{display:none}.mobile{display:block;text-align:center}\nmain{padding:0 14px 24px}header{padding:14px;gap:7px}.m-search-bar{min-width:0}\nh1{font-size:25px;margin:0 0 14px}.link{font-size:15px}\n.item{min-height:66px}\n}\n:host{all:initial;color-scheme:inherit;display:block}\n.desktop section{max-width:1510px;margin:auto;min-height:100dvh}\n.desktop header{padding-top:32px}\n.desktop header button.m-button{width:auto;white-space:nowrap;flex:none;background:var(--m-color-surface-container);color:var(--ny-text)}\n.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-bottom:25px}\n.quick>.m-card-wrapper{display:flex;min-width:0}\n.quick .m-card{flex:1;border-radius:20px;background:transparent}\n.quick button{flex:1;width:100%;border-radius:20px;padding:21px 10px;gap:12px;font-weight:550;background:var(--ny-tint);color:var(--ny-blue)}\n.quick>.m-card-wrapper:nth-child(2) button{color:var(--ny-success);background:var(--ny-success-bg)}\n.quick>.m-card-wrapper:nth-child(3) button{color:var(--ny-purple);background:var(--ny-purple-bg)}\n.quick>.m-card-wrapper:nth-child(4) button{color:var(--ny-warning);background:var(--ny-warning-bg)}\n.quick button:hover{filter:brightness(.96)}\n.block-title{padding:0 5px;margin:0 0 9px}\n.mobile-navbar{display:none}\n.ribbon{display:flex;gap:16px;padding:15px;align-items:center;flex-wrap:wrap}\n@media(min-width:1230px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.item:nth-child(3)::before{display:none}main,header{padding-inline:44px}}\n@media(max-width:700px){.desktop header{padding-top:12px}.quick{gap:8px}.quick button{padding:14px 6px;font-size:14px}.desktop header .m-button{padding:9px;font-size:13px}.desktop section{min-height:100dvh}}\n.foot .m-button:last-child{background:transparent;color:var(--ny-sub);margin-top:10px}\n.desktop header button.m-button{width:auto!important;white-space:nowrap;border-radius:18px}\n.desktop:not(.app) section{height:100vh;height:100dvh;min-height:0;overflow:hidden}\n.desktop:not(.app) aside{position:static;height:100%;min-height:0;overflow:hidden}\n.desktop:not(.app) nav{min-height:0}\n.desktop:not(.app) article{height:100%;overflow:hidden}\n.desktop:not(.app) header{flex:none}\n.desktop:not(.app) main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin}\n.desktop:not(.app) main:focus-visible{outline:0}\n.desktop:not(.app) .link span{min-width:0}\n.desktop:not(.app) .quick button{flex-wrap:wrap}\n.news{padding:17px;display:grid;gap:11px}\n.news button{color:var(--ny-blue);background:var(--ny-tint);padding:12px 17px;border-radius:14px;justify-content:start;text-align:left}\n.news p{margin:0;white-space:pre-line;color:var(--ny-text)}\n@media(max-width:700px){.desktop:not(.app) aside{height:auto;min-height:56px;flex-shrink:0}.desktop:not(.app) article{height:auto;flex:1}.desktop:not(.app) nav{overflow-x:auto;min-height:46px}.desktop:not(.app) main{scrollbar-gutter:auto;padding-bottom:86px}.quick{grid-template-columns:1fr 1fr}.desktop:not(.app) section{max-width:100vw}.mobile-navbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:env(safe-area-inset-bottom);background:var(--ny-surface);border-top:1px solid var(--ny-line)}.mobile-navbar nav{flex:none;overflow:visible;min-height:0}.mobile-navbar .m-navigation-bar{background:var(--ny-surface)}}\n';
     }
   });
 
@@ -24631,10 +25322,10 @@ Component that was made reactive: `,
 .cal-controls,.day-filter,.seg{display:flex;align-items:center;gap:6px}
 .cal-controls{gap:14px;flex-wrap:wrap}
 .cal-stat{margin-left:auto;color:var(--ny-sub);font-size:14px}
-.seg,.cal-controls select{background:var(--ny-control);border-radius:14px;padding:4px}
+.seg:not(.ny-tab-row),.cal-controls select{background:var(--ny-control);border-radius:14px;padding:4px}
 .cal-controls select{border:0;padding:10px 14px;color:var(--ny-body);font:inherit;font-size:14px}
-.seg button,.day-filter button{padding:8px 16px;font-weight:500;font-size:14px;border-radius:11px;white-space:nowrap;color:var(--ny-body)}
-.seg button[aria-pressed=true]{background:var(--ny-surface);box-shadow:0 1px 6px #19386314;color:var(--ny-blue)}
+.seg:not(.ny-tab-row) button,.day-filter button{padding:8px 16px;font-weight:500;font-size:14px;border-radius:11px;white-space:nowrap;color:var(--ny-body)}
+.seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);box-shadow:0 1px 6px #19386314;color:var(--ny-blue)}
 .day-filter{overflow:auto;scrollbar-width:thin;margin:14px 0 12px;padding-bottom:4px}
 .day-filter button[aria-pressed=true]{background:var(--ny-primary);color:white}
 .week-scroll{overflow-x:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scrollbar-width:thin}
@@ -24666,7 +25357,7 @@ button.course:is(:hover,[aria-expanded=true]){box-shadow:inset 0 0 0 2px var(--a
 .agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
 .agenda h3{font-size:16px;margin:6px 0 10px}
 .agenda button.course{margin-bottom:9px}
-@media(max-width:700px){.calendar-body{padding:13px}.cal-stat{margin-left:0}.cal-controls{gap:8px}.day-filter button,.seg button{padding:8px 12px}.agenda{grid-template-columns:1fr}}
+@media(max-width:700px){.calendar-body{padding:13px}.cal-stat{margin-left:0}.cal-controls{gap:8px}.day-filter button,.seg:not(.ny-tab-row) button{padding:8px 12px}.agenda{grid-template-columns:1fr}}
 @media print{.ny-output{display:none!important}}
 .day-part{display:flex;align-items:center;gap:14px;color:var(--ny-body);font-size:14px;letter-spacing:2px}
 .day-part strong{padding-inline:9px}
@@ -24716,7 +25407,7 @@ button.course{padding:10px 11px;gap:2px}
 .ny-print{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ny-print .m-button.m-button--primary{background:var(--ny-primary);color:white;min-height:40px;flex:none;white-space:nowrap}
 .ny-print [role=alert]{color:var(--ny-danger);font-size:13px}
-@media(max-width:620px){.cal-controls{gap:8px}.cal-controls .seg button{padding-inline:11px}}
+@media(max-width:620px){.cal-controls{gap:8px}.cal-controls .seg:not(.ny-tab-row) button{padding-inline:11px}}
 .agenda-list{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .day-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px;line-height:1.5}
 .day-col{width:11%}.time-col{width:17%}
@@ -24768,7 +25459,142 @@ button.course{padding:10px 11px;gap:2px}
   var exam_view_default;
   var init_exam_view = __esm({
     "src/exam-view.css"() {
-      exam_view_default = ':host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.exam-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;min-width:0;max-width:100%}\n.exam-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n.exam-sub{margin:0;color:var(--ny-sub);font-size:14px}\n.exam-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.exam-top-actions .m-button{background:var(--ny-surface)!important;color:var(--ny-text)!important;border-radius:14px!important;min-height:38px;padding:9px 16px;font-weight:500}\n.exam-main-card{background:var(--ny-surface);border-radius:20px;padding:20px 22px 22px;box-shadow:none;min-width:0;box-sizing:border-box}\n.exam-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}\n.exam-controls-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;flex:1}\n.exam-controls .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control);flex:none}\n.exam-controls .seg button{border:0;border-radius:11px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}\n.exam-controls .seg button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 1px 6px #19386314}\n.exam-keyword{flex:1 1 190px;max-width:340px;min-width:140px;min-height:40px;padding:0 14px;border-radius:13px;border:0;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:14px;box-sizing:border-box}\n.exam-keyword::placeholder{color:var(--ny-sub)}\n.exam-keyword:focus{outline:2px solid var(--ny-blue)}\n.exam-cal-wrap{min-width:0}\n.exam-cal-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}\n.month-stepper{display:flex;align-items:center;gap:8px}\n.month-stepper button{width:32px;height:32px;border-radius:50%;border:0;background:var(--ny-control);color:var(--ny-text);font-size:19px;line-height:1;cursor:pointer;padding:0}\n.month-stepper button:disabled{opacity:.35;cursor:default}\n.month-stepper strong{font-size:17px;min-width:118px;text-align:center}\n.month-pills{display:flex;gap:6px;flex-wrap:wrap}\n.month-pills button{border:0;border-radius:10px;padding:6px 11px;background:var(--ny-control);color:var(--ny-body);font:inherit;font-size:12px;cursor:pointer}\n.month-pills button[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.month-count{margin-left:auto;color:var(--ny-sub);font-size:13px}\n.exam-month-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x pan-y pinch-zoom}\n.exam-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:744px}\n.weekday-head{text-align:center;font-weight:600;font-size:13px;color:var(--ny-body);padding:4px 0 8px}\n.exam-day{min-height:114px;border-radius:14px;background:var(--ny-subtle);border:1px solid var(--ny-line);padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;box-sizing:border-box}\n.exam-day.blank{background:transparent;border-color:transparent}\n.exam-day.has-exams{background:var(--ny-bg)}\n.exam-day.is-today{border-color:var(--ny-blue)}\n.day-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ny-sub);margin-bottom:2px}\n.day-top em{font-style:normal;color:var(--ny-blue);font-weight:600}\n.day-top small{color:var(--ny-blue);font-weight:600}\n.mini-course{align-items:flex-start;border:0;border-radius:9px;padding:6px 7px;text-align:left;background:var(--base);color:var(--deep);cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;overflow-wrap:anywhere;box-sizing:border-box;width:100%}\n.mini-course b{font-size:11px;font-weight:600;opacity:.88}\n.mini-course span{font-size:12px;font-weight:650;line-height:1.3}\n.mini-course small{font-size:10px;opacity:.82;line-height:1.3;overflow-wrap:anywhere}\n.mini-course[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--accent)}\n.more-tip{font-size:11px;color:var(--ny-sub);line-height:1.35}\n.exam-timeline-wrap{min-width:0}\n.exam-timeline{display:flex;flex-direction:column;padding:2px 0 4px}\n.timeline-group{display:grid;grid-template-columns:132px minmax(0,1fr);position:relative;padding-bottom:22px}\n.timeline-rail{position:relative;padding:4px 22px 0 0;text-align:right}\n.rail-dot{position:absolute;right:-7px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--ny-blue);border:3px solid var(--ny-surface);box-shadow:0 0 0 2px var(--ny-blue);box-sizing:border-box;z-index:2}\n.timeline-group:not(:last-child) .timeline-rail::after{content:"";position:absolute;top:26px;bottom:0;right:0;width:2px;background:var(--ny-line)}\n.timeline-group.past .rail-dot{background:var(--ny-outline);box-shadow:0 0 0 2px var(--ny-outline)}\n.rail-date{display:flex;flex-direction:column;gap:2px}\n.rail-date b{font-size:17px;color:var(--ny-text)}\n.timeline-group.past .rail-date b{color:var(--ny-sub)}\n.rail-date span{font-size:12px;color:var(--ny-sub)}\n.rail-date em{font-style:normal;font-size:11px;color:var(--ny-blue);font-weight:600}\n.timeline-body{padding-left:24px;min-width:0;display:flex;flex-direction:column;gap:14px}\n.timeline-section{display:flex;flex-direction:column;gap:9px;min-width:0}\n.timeline-item{display:flex;flex-direction:column;gap:6px;min-width:0}\n.timeline-item .exam-card{padding:11px 14px;border-radius:14px}\n.timeline-item .exam-card b{font-size:15px}\n.undated-block{border-top:1px solid var(--ny-line);padding-top:14px;margin-top:8px;display:flex;flex-direction:column;gap:10px}\n.undated-block h3{margin:0;font-size:15px;color:var(--ny-body)}\n.exam-card{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border:0;border-radius:16px;background:var(--base);color:var(--deep);text-align:left;cursor:pointer;font:inherit;box-sizing:border-box;overflow-wrap:anywhere}\n.exam-card b{font-size:16px}\n.exam-card .location{font-size:13px;font-weight:500}\n.exam-detail{border-radius:15px;padding:14px 16px;background:var(--ny-bg);color:var(--ny-text);border:1px solid var(--ny-line);border-left:4px solid var(--accent);box-sizing:border-box}\n.exam-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px}\n.exam-detail-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}\n.exam-detail-grid span{font-size:12px;color:var(--ny-sub)}\n.exam-detail-grid b{font-size:14px;color:var(--ny-text);font-weight:550;overflow-wrap:anywhere}\n.exam-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.exam-detail-actions button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-surface);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-table-wrap{background:var(--ny-surface);border-radius:16px;overflow:auto;border:1px solid var(--ny-line);max-width:100%}\n.exam-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}\n.exam-table th{background:var(--ny-header);color:var(--ny-body);padding:12px 14px;white-space:nowrap;font-weight:600}\n.exam-table td{padding:12px 14px;border-top:1px solid var(--ny-line);color:var(--ny-text);white-space:nowrap}\n.exam-table td.title{white-space:normal;min-width:150px;font-weight:550}\n.exam-table tbody tr{cursor:pointer}\n.exam-table tbody tr:hover td{background:var(--ny-hover)}\n.exam-table tbody tr.selected td{background:var(--ny-tint)}\n.exam-table .detail-tr{cursor:default}\n.exam-table .detail-tr td{padding:0;border-top:0;white-space:normal}\n.exam-empty{background:var(--ny-subtle);border-radius:16px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ny-sub);text-align:center}\n.exam-empty strong{color:var(--ny-text);font-size:17px}\n.exam-pager-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}\n.exam-pager-row button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-control);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-pager-row span{color:var(--ny-sub);font-size:13px;margin:0 6px}\n.exam-origin-banner{padding:14px 18px;border-radius:16px;background:var(--ny-tint);color:var(--ny-blue);font-size:14px}\n@media(max-width:720px){\n :host{max-width:100%!important;padding:14px 12px 0!important}\n .exam-sub{font-size:13px}\n .exam-main-card{padding:14px 12px;border-radius:18px}\n .exam-controls{gap:10px;margin-bottom:12px}\n .exam-controls-left{gap:10px;width:100%}\n .exam-controls .seg{width:100%}\n .exam-controls .seg button{flex:1;padding:8px 10px}\n .exam-keyword{max-width:none;width:100%;flex-basis:100%}\n .month-stepper strong{min-width:104px;font-size:16px}\n .month-count{margin-left:0}\n .exam-month-grid{min-width:680px}\n .timeline-group{grid-template-columns:86px minmax(0,1fr)}\n .timeline-rail{padding-right:16px}\n .rail-date b{font-size:15px}\n .rail-date span{font-size:11px}\n .timeline-body{padding-left:14px}\n .exam-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n}\n.exam-detail{--accent:hsl(var(--course-hue) 70% 52%)}\n.exam-cal-head+.exam-detail{margin-bottom:14px}\n.exam-table td.title button{font:inherit;color:var(--ny-blue);text-align:left}\n.exam-pager-row button:disabled{opacity:.45;cursor:default}\n.exam-top-actions .m-button{white-space:nowrap}\n.exam-detail h3{margin:0 0 10px}\n.exam-day .mini-course:hover{box-shadow:inset 0 0 0 1px var(--accent)}\n.exam-workspace .page-heading{margin:0}\n.exam-workspace .page-heading h1{display:flex;gap:10px;font-weight:650}\n.exam-workspace .page-heading h1 svg{color:var(--ny-blue);flex:none}\n';
+      exam_view_default = ':host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.exam-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;min-width:0;max-width:100%}\n.exam-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n.exam-sub{margin:0;color:var(--ny-sub);font-size:14px}\n.exam-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.exam-top-actions .m-button{background:var(--ny-surface)!important;color:var(--ny-text)!important;border-radius:14px!important;min-height:38px;padding:9px 16px;font-weight:500}\n.exam-main-card{background:var(--ny-surface);border-radius:20px;padding:20px 22px 22px;box-shadow:none;min-width:0;box-sizing:border-box}\n.exam-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}\n.exam-controls-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;flex:1}\n.exam-controls .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control);flex:none}\n.exam-controls .seg:not(.ny-tab-row) button{border:0;border-radius:11px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}\n.exam-controls .seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 1px 6px #19386314}\n.exam-keyword{flex:1 1 190px;max-width:340px;min-width:140px;min-height:40px;padding:0 14px;border-radius:13px;border:0;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:14px;box-sizing:border-box}\n.exam-keyword::placeholder{color:var(--ny-sub)}\n.exam-keyword:focus{outline:2px solid var(--ny-blue)}\n.exam-cal-wrap{min-width:0}\n.exam-cal-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}\n.month-stepper{display:flex;align-items:center;gap:8px}\n.month-stepper button{width:32px;height:32px;border-radius:50%;border:0;background:var(--ny-control);color:var(--ny-text);font-size:19px;line-height:1;cursor:pointer;padding:0}\n.month-stepper button:disabled{opacity:.35;cursor:default}\n.month-stepper strong{font-size:17px;min-width:118px;text-align:center}\n.month-pills{display:flex;gap:6px;flex-wrap:wrap}\n.month-pills button{border:0;border-radius:10px;padding:6px 11px;background:var(--ny-control);color:var(--ny-body);font:inherit;font-size:12px;cursor:pointer}\n.month-pills button[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}\n.month-count{margin-left:auto;color:var(--ny-sub);font-size:13px}\n.exam-month-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x pan-y pinch-zoom}\n.exam-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:744px}\n.weekday-head{text-align:center;font-weight:600;font-size:13px;color:var(--ny-body);padding:4px 0 8px}\n.exam-day{min-height:114px;border-radius:14px;background:var(--ny-subtle);border:1px solid var(--ny-line);padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;box-sizing:border-box}\n.exam-day.blank{background:transparent;border-color:transparent}\n.exam-day.has-exams{background:var(--ny-bg)}\n.exam-day.is-today{border-color:var(--ny-blue)}\n.day-top{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ny-sub);margin-bottom:2px}\n.day-top em{font-style:normal;color:var(--ny-blue);font-weight:600}\n.day-top small{color:var(--ny-blue);font-weight:600}\n.mini-course{align-items:flex-start;border:0;border-radius:9px;padding:6px 7px;text-align:left;background:var(--base);color:var(--deep);cursor:pointer;display:flex;flex-direction:column;gap:2px;font:inherit;overflow-wrap:anywhere;box-sizing:border-box;width:100%}\n.mini-course b{font-size:11px;font-weight:600;opacity:.88}\n.mini-course span{font-size:12px;font-weight:650;line-height:1.3}\n.mini-course small{font-size:10px;opacity:.82;line-height:1.3;overflow-wrap:anywhere}\n.mini-course[aria-expanded=true]{box-shadow:inset 0 0 0 2px var(--accent)}\n.more-tip{font-size:11px;color:var(--ny-sub);line-height:1.35}\n.exam-timeline-wrap{min-width:0}\n.exam-timeline{display:flex;flex-direction:column;padding:2px 0 4px}\n.timeline-group{display:grid;grid-template-columns:132px minmax(0,1fr);position:relative;padding-bottom:22px}\n.timeline-rail{position:relative;padding:4px 22px 0 0;text-align:right}\n.rail-dot{position:absolute;right:-7px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--ny-blue);border:3px solid var(--ny-surface);box-shadow:0 0 0 2px var(--ny-blue);box-sizing:border-box;z-index:2}\n.timeline-group:not(:last-child) .timeline-rail::after{content:"";position:absolute;top:26px;bottom:0;right:0;width:2px;background:var(--ny-line)}\n.timeline-group.past .rail-dot{background:var(--ny-outline);box-shadow:0 0 0 2px var(--ny-outline)}\n.rail-date{display:flex;flex-direction:column;gap:2px}\n.rail-date b{font-size:17px;color:var(--ny-text)}\n.timeline-group.past .rail-date b{color:var(--ny-sub)}\n.rail-date span{font-size:12px;color:var(--ny-sub)}\n.rail-date em{font-style:normal;font-size:11px;color:var(--ny-blue);font-weight:600}\n.timeline-body{padding-left:24px;min-width:0;display:flex;flex-direction:column;gap:14px}\n.timeline-section{display:flex;flex-direction:column;gap:9px;min-width:0}\n.timeline-item{display:flex;flex-direction:column;gap:6px;min-width:0}\n.timeline-item .exam-card{padding:11px 14px;border-radius:14px}\n.timeline-item .exam-card b{font-size:15px}\n.undated-block{border-top:1px solid var(--ny-line);padding-top:14px;margin-top:8px;display:flex;flex-direction:column;gap:10px}\n.undated-block h3{margin:0;font-size:15px;color:var(--ny-body)}\n.exam-card{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px 14px;border:0;border-radius:16px;background:var(--base);color:var(--deep);text-align:left;cursor:pointer;font:inherit;box-sizing:border-box;overflow-wrap:anywhere}\n.exam-card b{font-size:16px}\n.exam-card .location{font-size:13px;font-weight:500}\n.exam-detail{border-radius:15px;padding:14px 16px;background:var(--ny-bg);color:var(--ny-text);border:1px solid var(--ny-line);border-left:4px solid var(--accent);box-sizing:border-box}\n.exam-detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px 16px}\n.exam-detail-grid div{display:flex;flex-direction:column;gap:2px;min-width:0}\n.exam-detail-grid span{font-size:12px;color:var(--ny-sub)}\n.exam-detail-grid b{font-size:14px;color:var(--ny-text);font-weight:550;overflow-wrap:anywhere}\n.exam-detail-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}\n.exam-detail-actions button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-surface);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-table-wrap{background:var(--ny-surface);border-radius:16px;overflow:auto;border:1px solid var(--ny-line);max-width:100%}\n.exam-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}\n.exam-table th{background:var(--ny-header);color:var(--ny-body);padding:12px 14px;white-space:nowrap;font-weight:600}\n.exam-table td{padding:12px 14px;border-top:1px solid var(--ny-line);color:var(--ny-text);white-space:nowrap}\n.exam-table td.title{white-space:normal;min-width:150px;font-weight:550}\n.exam-table tbody tr{cursor:pointer}\n.exam-table tbody tr:hover td{background:var(--ny-hover)}\n.exam-table tbody tr.selected td{background:var(--ny-tint)}\n.exam-table .detail-tr{cursor:default}\n.exam-table .detail-tr td{padding:0;border-top:0;white-space:normal}\n.exam-empty{background:var(--ny-subtle);border-radius:16px;padding:36px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ny-sub);text-align:center}\n.exam-empty strong{color:var(--ny-text);font-size:17px}\n.exam-pager-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}\n.exam-pager-row button{border:0;border-radius:10px;padding:7px 12px;background:var(--ny-control);color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer}\n.exam-pager-row span{color:var(--ny-sub);font-size:13px;margin:0 6px}\n.exam-origin-banner{padding:14px 18px;border-radius:16px;background:var(--ny-tint);color:var(--ny-blue);font-size:14px}\n@media(max-width:720px){\n :host{max-width:100%!important;padding:14px 12px 0!important}\n .exam-sub{font-size:13px}\n .exam-main-card{padding:14px 12px;border-radius:18px}\n .exam-controls{gap:10px;margin-bottom:12px}\n .exam-controls-left{gap:10px;width:100%}\n .exam-controls .seg{width:100%}\n .exam-controls .seg:not(.ny-tab-row) button{flex:1;padding:8px 10px}\n .exam-keyword{max-width:none;width:100%;flex-basis:100%}\n .month-stepper strong{min-width:104px;font-size:16px}\n .month-count{margin-left:0}\n .exam-month-grid{min-width:680px}\n .timeline-group{grid-template-columns:86px minmax(0,1fr)}\n .timeline-rail{padding-right:16px}\n .rail-date b{font-size:15px}\n .rail-date span{font-size:11px}\n .timeline-body{padding-left:14px}\n .exam-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n}\n.exam-detail{--accent:hsl(var(--course-hue) 70% 52%)}\n.exam-cal-head+.exam-detail{margin-bottom:14px}\n.exam-table td.title button{font:inherit;color:var(--ny-blue);text-align:left}\n.exam-pager-row button:disabled{opacity:.45;cursor:default}\n.exam-top-actions .m-button{white-space:nowrap}\n.exam-detail h3{margin:0 0 10px}\n.exam-day .mini-course:hover{box-shadow:inset 0 0 0 1px var(--accent)}\n.exam-workspace .page-heading{margin:0}\n.exam-workspace .page-heading h1{display:flex;gap:10px;font-weight:650}\n.exam-workspace .page-heading h1 svg{color:var(--ny-blue);flex:none}\n';
+    }
+  });
+
+  // src/miuix-helpers.js
+  var miuix_helpers_exports = {};
+  __export(miuix_helpers_exports, {
+    AccessibleSearchBar: () => AccessibleSearchBar,
+    DialogBody: () => DialogBody,
+    SegmentedTabRow: () => SegmentedTabRow,
+    installSnackbarHost: () => installSnackbarHost,
+    showSnackbar: () => Jt
+  });
+  function installSnackbarHost() {
+    if (document.querySelector("#ny-snackbar-host")) return;
+    const node = document.createElement("div");
+    node.id = "ny-snackbar-host";
+    node.style.display = "contents";
+    document.body.appendChild(node);
+    createApp({ render: /* @__PURE__ */ __name(() => h($t), "render") }).mount(node);
+  }
+  function measureLabel(text4) {
+    let width2 = 0;
+    for (const ch of String(text4 || "")) width2 += ch.codePointAt(0) > 255 ? 14.5 : 8.5;
+    return width2;
+  }
+  var SegmentedTabRow, AccessibleSearchBar, DialogBody;
+  var init_miuix_helpers = __esm({
+    "src/miuix-helpers.js"() {
+      init_vue_runtime_esm_bundler();
+      init_miuix_vue2();
+      __name(installSnackbarHost, "installSnackbarHost");
+      __name(measureLabel, "measureLabel");
+      SegmentedTabRow = {
+        name: "SegmentedTabRow",
+        props: {
+          tabs: { type: Array, default: /* @__PURE__ */ __name(() => [], "default") },
+          modelValue: { type: Number, default: 0 },
+          ariaLabel: { type: String, default: "" }
+        },
+        emits: ["update:modelValue"],
+        setup(props, { emit: emit2 }) {
+          const root = ref(null);
+          function syncButtons() {
+            const el = root.value;
+            if (!el) return;
+            const buttons = el.querySelectorAll(".m-tab-row__item");
+            buttons.forEach((btn2, i) => {
+              if (btn2.getAttribute("role") === "tab") btn2.removeAttribute("role");
+              btn2.removeAttribute("aria-selected");
+              btn2.setAttribute("aria-pressed", String(i === props.modelValue));
+            });
+          }
+          __name(syncButtons, "syncButtons");
+          onMounted(() => {
+            syncButtons();
+            nextTick(syncButtons);
+          });
+          onUpdated(syncButtons);
+          return () => {
+            const count = props.tabs.length || 1;
+            const maxText = Math.max(0, ...props.tabs.map(measureLabel));
+            const perTab = Math.max(68, Math.ceil(maxText + 28));
+            const ideal = count * perTab + (count - 1) * 5 + 10;
+            return h("div", {
+              ref: root,
+              class: "seg ny-tab-row",
+              role: props.ariaLabel ? "group" : void 0,
+              "aria-label": props.ariaLabel || void 0,
+              style: { width: `min(100%, ${ideal}px)` }
+            }, [
+              h(ht, {
+                contour: true,
+                tabs: props.tabs,
+                modelValue: props.modelValue,
+                "onUpdate:modelValue": /* @__PURE__ */ __name((i) => emit2("update:modelValue", i), "onUpdate:modelValue")
+              })
+            ]);
+          };
+        }
+      };
+      AccessibleSearchBar = {
+        name: "AccessibleSearchBar",
+        props: {
+          modelValue: { type: String, default: "" },
+          label: { type: String, default: "搜索" },
+          ariaLabel: { type: String, default: "" },
+          cancelText: { type: String, default: "取消" }
+        },
+        emits: ["update:modelValue", "search"],
+        setup(props, { emit: emit2 }) {
+          const root = ref(null);
+          const expanded = ref(false);
+          function syncInput() {
+            const input = root.value?.querySelector(".m-search-bar__input");
+            const name2 = props.ariaLabel || props.label;
+            if (input && name2 && input.getAttribute("aria-label") !== name2) input.setAttribute("aria-label", name2);
+          }
+          __name(syncInput, "syncInput");
+          onMounted(syncInput);
+          onUpdated(syncInput);
+          return () => h("div", { ref: root, class: "ny-search-wrap" }, [
+            h(cn, {
+              modelValue: props.modelValue,
+              expanded: expanded.value,
+              label: props.label,
+              cancelText: props.cancelText,
+              "onUpdate:modelValue": /* @__PURE__ */ __name((v) => emit2("update:modelValue", v), "onUpdate:modelValue"),
+              "onUpdate:expanded": /* @__PURE__ */ __name((v) => {
+                expanded.value = v;
+              }, "onUpdate:expanded"),
+              onSearch: /* @__PURE__ */ __name((v) => emit2("search", v), "onSearch")
+            })
+          ]);
+        }
+      };
+      DialogBody = {
+        name: "DialogBody",
+        props: {
+          dialogLabel: { type: String, default: "" },
+          className: { type: String, default: "" }
+        },
+        setup(props, { slots }) {
+          const box = ref(null);
+          function syncDialog() {
+            const dialog = box.value?.closest("[role=dialog]");
+            if (dialog && props.dialogLabel && dialog.getAttribute("aria-label") !== props.dialogLabel) {
+              dialog.setAttribute("aria-label", props.dialogLabel);
+            }
+          }
+          __name(syncDialog, "syncDialog");
+          onMounted(syncDialog);
+          onUpdated(syncDialog);
+          return () => h("div", { ref: box, class: props.className || void 0 }, slots.default?.());
+        }
+      };
     }
   });
 
@@ -24776,7 +25602,7 @@ button.course{padding:10px 11px;gap:2px}
   var choices_default;
   var init_choices = __esm({
     "src/choices.css"() {
-      choices_default = ':host{font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.mi-choice{display:inline-flex;max-width:100%;vertical-align:middle;position:relative;align-items:center}\n.mi-choice>.m-button{background:var(--ny-control)!important;border:0;color:var(--ny-text)!important;min-height:39px;padding:8px 13px!important;font-size:14px;font-weight:500;border-radius:14px!important;gap:14px;display:flex;align-items:center;justify-content:space-between;max-width:100%}\n.mi-choice>.m-button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.mi-choice>.m-button svg{color:var(--ny-sub);flex:none}\n.mi-choice>.m-button:not(:disabled):hover,.mi-choice>.m-button[aria-expanded=true]{background:var(--ny-tint)!important;color:var(--ny-blue)!important}\n.mi-choice>.m-button:disabled{opacity:.52}\n.mi-options{box-sizing:border-box;margin:0;position:fixed;inset:auto;z-index:2147483600;background:var(--ny-surface);color:var(--ny-text);border:0;padding:7px;box-shadow:0 12px 45px #10295128;border-radius:19px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}\n.mi-options .m-card{background:var(--ny-surface)!important;border-radius:13px}\n.mi-options button{font:inherit;line-height:1.4;display:flex;align-items:center;justify-content:space-between;width:100%;border:0;padding:11px 14px;gap:10px;color:var(--ny-text);background:var(--ny-surface);text-align:left;border-radius:12px;cursor:pointer}\n.mi-options button[data-focus=true],.mi-options button:hover{background:var(--ny-control)}\n.mi-options button[aria-selected=true]{color:var(--ny-blue);background:var(--ny-tint);font-weight:600}\n.mi-options button:disabled{color:var(--ny-sub);cursor:default}\n:host([data-ny-query-field])>span,:host([data-ny-query-fill])>span{display:block;width:100%}\n:host([data-ny-query-field]) .mi-choice,:host([data-ny-query-fill]) .mi-choice,\n:host([data-ny-query-field]) .mi-choice>.m-button,:host([data-ny-query-fill]) .mi-choice>.m-button{width:100%}\n:host([data-ny-choice-fill])>span{display:block;width:100%}\n:host([data-ny-choice-fill]) .mi-choice,:host([data-ny-choice-fill]) .mi-choice>.m-button{width:100%;min-width:0;box-sizing:border-box}\n:host([data-ny-choice-fill]) .mi-choice>.m-button{height:100%}\n:host([data-ny-choice-fill=pair]) .mi-choice>.m-button:not(:hover,[aria-expanded=true]){background:var(--ny-surface)!important}\n';
+      choices_default = ':host{font:14px/1.5 "MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.mi-choice{display:inline-flex;max-width:100%;vertical-align:middle;position:relative;align-items:center}\n.mi-choice>.m-button{background:var(--ny-control)!important;border:0;color:var(--ny-text)!important;min-height:39px;padding:8px 13px!important;font-size:14px;font-weight:500;border-radius:14px!important;gap:14px;display:flex;align-items:center;justify-content:space-between;max-width:100%}\n.mi-choice>.m-button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.mi-choice>.m-button>.mi-caret{display:inline-flex;align-items:center;justify-content:center;overflow:visible;flex:none}\n.mi-choice>.m-button .mi-caret svg{display:block;width:11px;height:16px;color:var(--ny-sub);flex:none}\n.mi-choice>.m-button:not(:disabled):hover,.mi-choice>.m-button[aria-expanded=true]{background:var(--ny-tint)!important;color:var(--ny-blue)!important}\n.mi-choice>.m-button:disabled{opacity:.52}\n.mi-options{box-sizing:border-box;margin:0;position:fixed;inset:auto;z-index:2147483600;background:var(--ny-surface);color:var(--ny-text);border:0;padding:7px;box-shadow:0 12px 45px #10295128;border-radius:19px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}\n.mi-options .m-card{background:var(--ny-surface)!important;border-radius:13px}\n.mi-options button{font:inherit;line-height:1.4;display:flex;align-items:center;justify-content:space-between;width:100%;border:0;padding:11px 14px;gap:10px;color:var(--ny-text);background:var(--ny-surface);text-align:left;border-radius:12px;cursor:pointer}\n.mi-options button[data-focus=true],.mi-options button:hover{background:var(--ny-control)}\n.mi-options button[aria-selected=true]{color:var(--ny-blue);background:var(--ny-tint);font-weight:600}\n.mi-options button:disabled{color:var(--ny-sub);cursor:default}\n.mi-options .mi-option-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.mi-options .mi-check{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ny-blue)}\n.mi-options .mi-check svg{display:block;width:16px;height:16px}\n:host([data-ny-query-field])>span,:host([data-ny-query-fill])>span{display:block;width:100%}\n:host([data-ny-query-field]) .mi-choice,:host([data-ny-query-fill]) .mi-choice,\n:host([data-ny-query-field]) .mi-choice>.m-button,:host([data-ny-query-fill]) .mi-choice>.m-button{width:100%}\n:host([data-ny-choice-fill])>span{display:block;width:100%}\n:host([data-ny-choice-fill]) .mi-choice,:host([data-ny-choice-fill]) .mi-choice>.m-button{width:100%;min-width:0;box-sizing:border-box}\n:host([data-ny-choice-fill]) .mi-choice>.m-button{height:100%}\n:host([data-ny-choice-fill=pair]) .mi-choice>.m-button:not(:hover,[aria-expanded=true]){background:var(--ny-surface)!important}\n';
     }
   });
 
@@ -25229,9 +26055,9 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             document.removeEventListener("scroll", resize2, true);
           });
           return () => h("span", { class: "mi-choice", ref: box, onKeydown: keys2 }, [
-            h(Y, { disabled: props.disabled, "aria-label": props.label, "aria-haspopup": "listbox", "aria-expanded": open.value, onClick: toggle }, () => [h("span", props.items[props.index]?.text || "请选择"), h("svg", { viewBox: "0 0 16 16", width: 16, height: 16, fill: "none", stroke: "currentColor", "stroke-width": 1.9 }, h("path", { d: "M4 6l4 4 4-4" }))]),
+            h(Y, { disabled: props.disabled, "aria-label": props.label, "aria-haspopup": "listbox", "aria-expanded": open.value, onClick: toggle }, () => [h("span", props.items[props.index]?.text || "请选择"), h("span", { class: "mi-caret", "aria-hidden": "true" }, h(it))]),
             open.value ? h("div", { popover: "manual", class: "mi-options", ref: popup2, role: "listbox", "aria-label": props.label }, [
-              h(ae, {}, () => props.items.map((item, i) => h("button", { type: "button", role: "option", tabindex: -1, disabled: item.disabled, "aria-selected": props.index === i, "data-focus": pointer.value === i, onClick: /* @__PURE__ */ __name(() => select(i), "onClick") }, [item.text, h("span", i === props.index ? "✓" : "")])))
+              h(ae, {}, () => props.items.map((item, i) => h("button", { type: "button", role: "option", tabindex: -1, disabled: item.disabled, "aria-selected": props.index === i, "data-focus": pointer.value === i, onClick: /* @__PURE__ */ __name(() => select(i), "onClick") }, [h("span", { class: "mi-option-label" }, item.text), i === props.index ? h("span", { class: "mi-check", "aria-hidden": "true" }, h(at2)) : null])))
             ]) : null
           ]);
         }
@@ -25317,17 +26143,27 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         overrides.value = next;
         editing.value = false;
       }, "save");
-      const editor = editing.value ? h("div", { class: "time-editor" }, [
-        h("p", "按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。"),
-        ...draft.value.map((t, i) => h("div", { class: "time-row" }, [
-          h("b", "第 " + (i + 1) + " 节"),
-          h(Choice, { label: "第" + (i + 1) + "节分段", index: t.section, items: parts.map((text4) => ({ text: text4 })), onSelect: /* @__PURE__ */ __name((i2) => t.section = i2, "onSelect") }),
-          ...["start", "end"].map((k, n) => h("input", { type: "time", "aria-label": "第" + (i + 1) + "节" + (n ? "下课" : "上课"), value: t[k], onInput: /* @__PURE__ */ __name((e) => t[k] = e.target.value, "onInput") }))
-        ])),
-        message.value ? h("p", { role: "alert" }, message.value) : null,
-        h("button", { type: "button", onClick: /* @__PURE__ */ __name(() => save2(false), "onClick") }, "保存时间"),
-        h("button", { type: "button", onClick: /* @__PURE__ */ __name(() => save2(true), "onClick") }, "清除本地校正")
-      ]) : null;
+      const editor = h(Fn, {
+        modelValue: editing.value,
+        title: "校区作息时间校正",
+        "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+          if (!v) editing.value = false;
+        }, "onUpdate:modelValue")
+      }, {
+        default: /* @__PURE__ */ __name(() => h("div", { class: "time-sheet" }, [
+          h("p", { class: "time-sheet-tip" }, "按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。"),
+          h("div", { class: "time-sheet-list" }, draft.value.map((t, i) => h("div", { class: "time-row", key: i }, [
+            h("b", "第 " + (i + 1) + " 节"),
+            h(Choice, { label: "第" + (i + 1) + "节分段", index: t.section, items: parts.map((text4) => ({ text: text4 })), onSelect: /* @__PURE__ */ __name((j) => t.section = j, "onSelect") }),
+            h("div", { class: "time-inputs" }, ["start", "end"].map((k, n) => h("input", { type: "time", "aria-label": "第" + (i + 1) + "节" + (n ? "下课" : "上课"), value: t[k], onInput: /* @__PURE__ */ __name((e) => t[k] = e.target.value, "onInput") })))
+          ]))),
+          message.value ? h("p", { role: "alert" }, message.value) : null,
+          h("div", { class: "time-sheet-actions" }, [
+            h(Y, { type: "primary", onClick: /* @__PURE__ */ __name(() => save2(false), "onClick") }, () => "保存时间"),
+            h(Y, { onClick: /* @__PURE__ */ __name(() => save2(true), "onClick") }, () => "清除本地校正")
+          ])
+        ]), "default")
+      });
       return { timeline, format, setting, editor, parts };
     };
   }
@@ -25347,6 +26183,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     "src/periods.js"() {
       init_choices2();
       init_vue_runtime_esm_bundler();
+      init_miuix_vue2();
       sample = [
         ["08:00-08:45", "08:50-09:35", "09:50-10:35", "10:40-11:25", "11:30-12:15"],
         ["13:45-14:30", "14:35-15:20", "15:35-16:20", "16:25-17:10"],
@@ -26221,28 +27058,39 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     }
     __name(button2, "button");
     function editor() {
-      if (!editing.value) return null;
-      return h("div", { class: "semester-editor" }, [
-        h("label", [
-          h("b", "本学期第一天"),
-          h("input", {
-            type: "date",
-            value: draft.value,
-            "aria-label": "本学期第一天",
-            required: true,
-            "aria-invalid": !!error.value,
-            onInput: /* @__PURE__ */ __name((e) => {
-              draft.value = e.target.value;
-              error.value = draft.value && parseMonday(draft.value) === null ? "开学日必须是星期一。" : "";
-            }, "onInput")
-          })
-        ]),
-        error.value ? h("p", { role: "alert" }, error.value) : h("small", preview2() || "选择第一教学周的星期一，按北京时间计算。"),
-        h("div", [
-          h(Y, { type: "primary", disabled: !draft.value || parseMonday(draft.value) === null, onClick: /* @__PURE__ */ __name(() => save2(), "onClick") }, () => "保存开学日"),
-          value2.value ? h(Y, { onClick: /* @__PURE__ */ __name(() => save2(true), "onClick") }, () => "恢复自动识别") : null
-        ])
-      ]);
+      return h(de, {
+        modelValue: editing.value,
+        title: "设置开学第一天",
+        summary: "选择第一教学周的星期一，按北京时间计算。",
+        "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+          if (!v) {
+            editing.value = false;
+            error.value = "";
+          }
+        }, "onUpdate:modelValue")
+      }, {
+        default: /* @__PURE__ */ __name(() => h("div", { class: "semester-dialog" }, [
+          h("label", [
+            h("b", "本学期第一天"),
+            h("input", {
+              type: "date",
+              value: draft.value,
+              "aria-label": "本学期第一天",
+              required: true,
+              "aria-invalid": !!error.value,
+              onInput: /* @__PURE__ */ __name((e) => {
+                draft.value = e.target.value;
+                error.value = draft.value && parseMonday(draft.value) === null ? "开学日必须是星期一。" : "";
+              }, "onInput")
+            })
+          ]),
+          error.value ? h("p", { role: "alert" }, error.value) : h("p", { class: "semester-preview" }, preview2() || "选择第一教学周的星期一，按北京时间计算。"),
+          h("div", { class: "semester-actions" }, [
+            h(Y, { type: "primary", disabled: !draft.value || parseMonday(draft.value) === null, onClick: /* @__PURE__ */ __name(() => save2(), "onClick") }, () => "保存开学日"),
+            value2.value ? h(Y, { onClick: /* @__PURE__ */ __name(() => save2(true), "onClick") }, () => "恢复自动识别") : null
+          ])
+        ]), "default")
+      });
     }
     __name(editor, "editor");
     return { calculate, button: button2, editor, value: value2 };
@@ -26263,14 +27111,14 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   // src/timetable-pdf.js
   function draw(model, events, others2, week, caption4) {
     const canvas2 = document.createElement("canvas");
-    canvas2.width = W * 2;
+    canvas2.width = W2 * 2;
     canvas2.height = H * 2;
     const ctx = canvas2.getContext("2d", { alpha: false });
     if (!ctx) throw Error("浏览器无法创建打印画布");
     ctx.scale(2, 2);
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#fff";
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(0, 0, W2, H);
     const ink = "#132442", muted = "#465b76", blue = "#1766d9";
     const font = /* @__PURE__ */ __name((size, weight = 450) => {
       ctx.font = weight + " " + size + "px " + family;
@@ -26308,7 +27156,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     __name(wrap2, "wrap");
     const timing = scheduleEditor()(model);
     const count = Math.max(1, model.count, ...events.map((e) => e.to));
-    const inner = W - 2 * margin, axis = 128, column = (inner - axis) / 7;
+    const inner = W2 - 2 * margin, axis = 128, column = (inner - axis) / 7;
     const extraCols = others2.length > 3 ? 2 : 1;
     const extraRows = Math.ceil(others2.length / extraCols);
     const extraHeight = extraRows ? Math.min(345, 48 + extraRows * 36) : 0;
@@ -26322,7 +27170,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     box(margin, 47, 8, 42, blue, 4);
     text4("个人课表", margin + 22, 67, 215, 35, 700);
     text4(compact2([caption4, week ? "第 " + week + " 教学周" : "全部教学周"]), margin + 215, 70, 900, 21, 500, muted);
-    text4("南京邮电大学", W - margin, 67, 290, 22, 600, blue, "right");
+    text4("南京邮电大学", W2 - margin, 67, 290, 22, 600, blue, "right");
     box(margin, 105, inner, 52, "#e9f1fd", 11);
     text4("节次 / 时间", margin + axis / 2, 131, axis - 8, 17, 600, muted, "center");
     days2.forEach((d, i) => text4(d, margin + axis + column * (i + 0.5), 131, column - 12, 20, 600, ink, "center"));
@@ -26386,7 +27234,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         }
       });
     }
-    if (!events.length) text4("当前范围没有已排时间的课程", W / 2, (top + bottom) / 2, 600, 23, 500, muted, "center");
+    if (!events.length) text4("当前范围没有已排时间的课程", W2 / 2, (top + bottom) / 2, 600, 23, 500, muted, "center");
     if (extraRows) {
       text4("其他课程", margin, bottom + 25, 170, 20, 650);
       const line = (extraHeight - 48) / extraRows;
@@ -26401,7 +27249,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
     box(margin, H - 69, inner, 1.5, "#d7e0ed");
     const reference = timing.timeline.some((t) => t?.reference);
     text4(compact2([events.length + " 条排课", others2.length ? "其他课程 " + others2.length + " 门" : "", reference ? "含参考时间，请以学校作息为准" : ""]), margin, H - 46, inner - 250, 15, 450, muted);
-    text4("1 / 1", W - margin, H - 46, 120, 16, 550, muted, "right");
+    text4("1 / 1", W2 - margin, H - 46, 120, 16, 550, muted, "right");
     return canvas2;
   }
   async function makePDF(canvas2) {
@@ -26483,14 +27331,14 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       message.value ? h("span", { role: "alert" }, message.value) : null
     ]);
   }
-  var W, H, margin, family, days2, compact2;
+  var W2, H, margin, family, days2, compact2;
   var init_timetable_pdf = __esm({
     "src/timetable-pdf.js"() {
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
       init_periods();
       init_course_list();
-      W = 1754;
+      W2 = 1754;
       H = 1240;
       margin = 52;
       family = '"MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif';
@@ -26990,13 +27838,15 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       }
       const choices = [...new Set(model.events.flatMap((e) => e.weeks.match(/\d+/g) || []).map(Number).filter((n) => n > 0 && n <= 30))];
       const controls3 = h("div", { class: "cal-controls" }, [
-        h("div", { class: "seg" }, [button2("周历", !showList.value && !agenda.value, () => {
-          showList.value = false;
-          agenda.value = false;
-        }), button2("日程", !showList.value && agenda.value, () => {
-          showList.value = false;
-          agenda.value = true;
-        }), button2("列表", showList.value, () => showList.value = true)]),
+        h(SegmentedTabRow, {
+          ariaLabel: "课表视图",
+          tabs: ["周历", "日程", "列表"],
+          modelValue: showList.value ? 2 : agenda.value ? 1 : 0,
+          "onUpdate:modelValue": /* @__PURE__ */ __name((i) => {
+            showList.value = i === 2;
+            agenda.value = i === 1;
+          }, "onUpdate:modelValue")
+        }),
         model.selectedWeek ? h("span", { class: "data-week" }, "第 " + model.selectedWeek + " 教学周") : choices.length ? h(Choice, { label: "按教学周筛选", index: week.value, items: [{ text: "全部教学周" }, ...Array.from({ length: Math.max(20, ...choices) }, (_, i) => ({ text: "第 " + (i + 1) + " 周" }))], onSelect: /* @__PURE__ */ __name((i) => week.value = i, "onSelect") }) : null,
         schedule.setting,
         print(model, week.value, happens),
@@ -27037,6 +27887,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_extras();
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       days3 = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
       tidy = /* @__PURE__ */ __name((value2) => (value2 || "").replace(/\s+/g, " ").trim(), "tidy");
       weekday = /* @__PURE__ */ __name((value2) => {
@@ -27658,11 +28509,12 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   }
   function mount({ root, read: read5, save: save2, scan: scan2, notice }) {
     const style = document.createElement("style");
-    style.textContent = miuix_vue_default + "\n" + panel_default + "\n" + workspace_default + "\n" + dashboard_default;
+    style.textContent = miuix_vue_default + "\n" + overlays_default + "\n" + panel_default + "\n" + workspace_default + "\n" + dashboard_default;
     const target = document.createElement("div");
     target.className = "desktop";
     root.append(style, target);
     const list = shallowRef([]), stored = ref(read5("favorites", [])), category = ref("全部功能"), term2 = ref(""), tip = ref("");
+    const mobileTab = ref(0), catOpen = ref(false);
     const scrollHome = /* @__PURE__ */ __name(() => root.querySelector("main")?.scrollTo(0, 0), "scrollHome");
     const workspace = useWorkspace(() => {
       term2.value = "";
@@ -27688,10 +28540,6 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
         if (signature === lastWarning) return;
         lastWarning = signature;
         missed.value = gaps;
-        nextTick(() => {
-          const dialog = root.querySelector(".menu-gap");
-          if (dialog && !dialog.open) dialog.showModal();
-        });
       }, 750);
     }
     __name(warnOnGap, "warnOnGap");
@@ -27725,10 +28573,28 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       category.value = group;
       term2.value = "";
       tip.value = "";
+      catOpen.value = false;
+      mobileTab.value = group === "全部功能" ? 0 : group === "我的收藏" ? 2 : 3;
       page2.dataset.nyhome = "desk";
       scrollHome();
     }
     __name(choose2, "choose");
+    function mobileGo(i) {
+      if (i === 0) {
+        catOpen.value = false;
+        choose2("全部功能");
+      } else if (i === 1) {
+        const route = list.value.find((r) => /个人课表|学生课表|我的课表/.test(r.title));
+        if (route) {
+          mobileTab.value = 1;
+          go(route);
+        } else mobileTab.value = 0;
+      } else if (i === 2) {
+        catOpen.value = false;
+        choose2("我的收藏");
+      } else catOpen.value = true;
+    }
+    __name(mobileGo, "mobileGo");
     function go(row) {
       if (!row.node.isConnected || row.node.closest(".disabled,[aria-disabled=true],[disabled]") || row.node.matches("[hidden],.hidden,.hide")) {
         refresh();
@@ -27770,28 +28636,47 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       const blocks = groups.map((g) => {
         const groupRows = shown2.filter((r) => r.group === g);
         return groupRows.length ? h("div", { class: "block", key: g }, [
-          title === g ? null : h("h2", g),
+          title === g ? null : h(ke, { text: g, class: "block-title" }),
           h(ae, {}, () => h("div", { class: "grid" }, groupRows.map(card)))
         ]) : null;
       });
+      const navItems = [{ label: "全部" }, { label: "课表" }, { label: "收藏" }, { label: "分类" }];
       return h("section", [
         rail({ icon, rows, favorites, groups, active: inTab ? "" : title, onPick: choose2, opened: workspace.list() }),
-        missed.value.length ? h("dialog", { class: "menu-gap", onCancel: /* @__PURE__ */ __name(() => missed.value = [], "onCancel"), "aria-label": "脚本可能已过时" }, [
-          h("h2", "脚本可能已过时"),
-          h("p", "学校菜单中还有以下入口未能加入工作台。"),
-          h("ul", missed.value.map((x) => h("li", x))),
-          h("div", { class: "actions" }, [
-            action("7 天内不再提醒", () => {
-              save2("menuQuietUntil", Date.now() + 7 * 864e5);
-              root.querySelector(".menu-gap")?.close();
-              missed.value = [];
-            }),
-            action("知道了", () => {
-              root.querySelector(".menu-gap")?.close();
-              missed.value = [];
-            }, "primary")
-          ])
-        ]) : null,
+        h(de, {
+          modelValue: missed.value.length > 0,
+          title: "脚本可能已过时",
+          summary: "学校菜单中还有以下入口未能加入工作台。",
+          "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+            if (!v) missed.value = [];
+          }, "onUpdate:modelValue")
+        }, {
+          default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "menu-gap", dialogLabel: "脚本可能已过时" }, () => [
+            h("ul", missed.value.map((x) => h("li", x))),
+            h("div", { class: "actions" }, [
+              action("7 天内不再提醒", () => {
+                save2("menuQuietUntil", Date.now() + 7 * 864e5);
+                missed.value = [];
+              }),
+              action("知道了", () => {
+                missed.value = [];
+              }, "primary")
+            ])
+          ]), "default")
+        }),
+        h(Fn, {
+          modelValue: catOpen.value,
+          title: "选择功能分类",
+          "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+            if (!v) catOpen.value = false;
+          }, "onUpdate:modelValue")
+        }, {
+          default: /* @__PURE__ */ __name(() => h("div", { class: "nav-cats" }, groups.map((g) => h("button", { type: "button", key: g, class: { active: category.value === g }, onClick: /* @__PURE__ */ __name(() => choose2(g), "onClick") }, [
+            icon(groupIcon(g), 20),
+            h("span", g),
+            h("small", String(rows.filter((r) => r.group === g).length))
+          ]))), "default")
+        }),
         h("article", [
           h("header", { class: "page-heading" }, [
             h("h1", [heading3, inTab ? null : h("small", shown2.length + " 项")]),
@@ -27812,7 +28697,13 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             homePage ? h("div", { class: "dashboard" }, [
               h("div", { class: "frequent" }, [
                 h("div", { class: "week-title" }, [h("b", "常用功能"), h("small", "星标优先")]),
-                h("div", { class: "quick" }, ranked.slice(0, 4).map((r) => h("button", { type: "button", onClick: /* @__PURE__ */ __name(() => go(r), "onClick") }, [icon(itemIcon(r.title, "book"), 24), r.title]))),
+                h("div", { class: "quick" }, ranked.slice(0, 4).map((r) => h(ae, {
+                  key: r.key,
+                  class: "quick-card",
+                  pressFeedback: "sink",
+                  showIndication: true,
+                  onClick: /* @__PURE__ */ __name(() => go(r), "onClick")
+                }, () => h("button", { type: "button" }, [icon(itemIcon(r.title, "book"), 24), r.title])))),
                 ...blocks
               ]),
               home.render()
@@ -27822,6 +28713,15 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               h("p", q ? "没有匹配的功能" : title === "我的收藏" ? "点击功能旁的星标即可收藏" : "当前分类没有入口"),
               action("查看全部功能", () => choose2("全部功能"), "primary")
             ]) : null
+          ]),
+          h("div", { class: "mobile-navbar" }, [
+            h(kn, {
+              modelValue: mobileTab.value === 3 ? -1 : mobileTab.value,
+              items: navItems,
+              "onUpdate:modelValue": mobileGo
+            }, {
+              icon: /* @__PURE__ */ __name(({ index }) => icon(["all", "cal", "star", "list"][index], 22), "icon")
+            })
           ])
         ])
       ]);
@@ -27857,6 +28757,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
       init_miuix_vue();
+      init_overlays();
+      init_miuix_helpers();
       init_panel();
       paths = {
         all: "M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z",
@@ -27993,7 +28895,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   function mountExamView({ host }) {
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
-    style.textContent = miuix_vue_default + "\n" + panel_default + "\n" + business_default + "\n" + calendar_default + "\n" + exam_view_default;
+    style.textContent = miuix_vue_default + "\n" + overlays_default + "\n" + panel_default + "\n" + business_default + "\n" + calendar_default + "\n" + exam_view_default;
     const mount2 = document.createElement("div");
     mount2.className = "desktop app exam-page";
     shadow.append(style, mount2);
@@ -28258,11 +29160,12 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
             ]) : h("div", { class: "exam-main-card" }, [
               h("div", { class: "exam-controls" }, [
                 h("div", { class: "exam-controls-left" }, [
-                  h("div", { class: "seg" }, [
-                    h("button", { type: "button", "aria-pressed": currentView === "calendar", onClick: /* @__PURE__ */ __name(() => setView("calendar"), "onClick") }, "日历"),
-                    h("button", { type: "button", "aria-pressed": currentView === "timeline", onClick: /* @__PURE__ */ __name(() => setView("timeline"), "onClick") }, "时间线"),
-                    h("button", { type: "button", "aria-pressed": currentView === "table", onClick: /* @__PURE__ */ __name(() => setView("table"), "onClick") }, "列表")
-                  ]),
+                  h(SegmentedTabRow, {
+                    ariaLabel: "考试视图",
+                    tabs: ["日历", "时间线", "列表"],
+                    modelValue: currentView === "timeline" ? 1 : currentView === "table" ? 2 : 0,
+                    "onUpdate:modelValue": /* @__PURE__ */ __name((i) => setView(["calendar", "timeline", "table"][i]), "onUpdate:modelValue")
+                  }),
                   h("input", { class: "exam-keyword", type: "search", placeholder: "筛选课程、考场或考试批次", "aria-label": "筛选考试", value: query.value, onInput: /* @__PURE__ */ __name((e) => query.value = e.target.value, "onInput") })
                 ])
               ]),
@@ -28304,6 +29207,8 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_panel();
       init_calendar();
       init_exam_view();
+      init_overlays();
+      init_miuix_helpers();
       init_periods();
       init_special_heading();
       clean6 = /* @__PURE__ */ __name((value2) => String(value2 == null ? "" : value2).replace(/\s+/g, " ").trim(), "clean");
@@ -28330,7 +29235,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   var study_view_default;
   var init_study_view = __esm({
     "src/study-view.css"() {
-      study_view_default = '.study-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.study-info-card{background:var(--ny-surface);border-radius:20px;padding:16px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;box-shadow:none}\n.info-item{display:flex;flex-direction:column;gap:2px}\n.info-item small{font-size:12px;color:var(--ny-sub)}\n.info-item b{font-size:15px;font-weight:600;color:var(--ny-text)}\n.study-page{container:study / inline-size}\n.study-summary-grid{display:grid;grid-template-columns:minmax(260px,1.5fr) repeat(3,minmax(150px,1fr));gap:14px}\n.sum-card{background:var(--ny-surface);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:none}\n.sum-card small{color:var(--ny-sub);font-size:13px}\n.sum-card>b{font-size:26px;font-weight:650}\n.sum-card>span{font-size:12px;color:var(--ny-sub)}\n.primary-sum{background:var(--ny-tint)}\n.sum-numbers{display:flex;align-items:baseline;gap:8px}\n.sum-numbers b{font-size:32px;color:var(--ny-blue);font-weight:700}\n.sum-numbers span{color:var(--ny-sub);font-size:15px}\n.big-progress{height:8px;border-radius:6px;background:color-mix(in srgb,var(--ny-blue) 16%,transparent);overflow:hidden;margin:4px 0}\n.big-progress i{display:block;height:100%;background:var(--ny-blue);border-radius:6px}\n.sum-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--ny-sub)}\n.sum-foot em{font-style:normal;color:var(--ny-blue);font-weight:600}\n.num-ok{color:var(--ny-success)}.num-blue{color:var(--ny-blue)}.num-warn{color:var(--ny-warning)}\n.study-tabs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n:is(.study-tabs-row,.study-filter-bar) .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control)}\n:is(.study-tabs-row,.study-filter-bar) .seg button{border:0;border-radius:10px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:550;cursor:pointer}\n:is(.study-tabs-row,.study-filter-bar) .seg button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 2px 8px #10264c14}\n.tab-actions{display:flex;gap:8px}\n.study-panel{background:var(--ny-surface);border-radius:20px;padding:18px 22px;box-shadow:none}\n.study-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--ny-line);font-size:12px;color:var(--ny-body)}\n.study-legend span{display:inline-flex;align-items:center;gap:6px}\n.study-legend .hint{margin-left:auto;color:var(--ny-sub)}\n.study-legend .legend-dot{display:inline-block;flex:none;width:9px;height:9px;padding:0;border-radius:50%}\n.study-tree{display:flex;flex-direction:column;gap:10px}\n.study-tree-nodes{display:flex;flex-direction:column;gap:10px}\n.study-tree-nodes.is-nested{margin-left:22px;padding-left:16px;border-left:2px solid var(--ny-line)}\n.study-node-box{border-radius:16px;background:var(--ny-subtle);border:1px solid var(--ny-line);overflow:hidden}\n.study-node-box.tone-ok{border-color:color-mix(in srgb,var(--ny-success) 28%,var(--ny-line))}\n.study-node-box.tone-warn{border-color:color-mix(in srgb,var(--ny-warning) 38%,var(--ny-line))}\n.node-row{display:flex;align-items:center;gap:12px;padding:14px 16px}\n.study-toggle.m-icon-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:12px;padding:0;background:var(--ny-control);color:var(--ny-body)}\n.study-toggle.m-icon-button:hover,.study-toggle.m-icon-button[aria-expanded=true]{background:var(--ny-tint);color:var(--ny-blue)}\n.study-toggle svg{display:block;width:17px;height:17px;color:inherit;transition:transform .18s ease}\n.study-toggle[aria-expanded=true] svg{transform:rotate(90deg)}\n.study-toggle:focus-visible,.more-btn:focus-visible{outline:2px solid var(--ny-blue);outline-offset:2px}\n@media(prefers-reduced-motion:reduce){.study-toggle svg{transition:none}}\n.leaf-dot{width:8px;height:8px;border-radius:50%;background:var(--ny-blue);margin:0 13px;flex:none}\n.node-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}\n.node-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.node-title strong{font-size:16px;color:var(--ny-text);font-weight:600}\n.relation{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--ny-control);color:var(--ny-body);font-weight:500}\n.xf-state{font-size:11px;padding:2px 8px;border-radius:7px;background:var(--ny-tint);color:var(--ny-blue)}\n.tone-warn>.node-row .xf-state{background:var(--ny-warning-bg);color:var(--ny-warning)}\n.node-credits{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px;font-variant-numeric:tabular-nums}\n.node-credits b{color:var(--ny-body);font-weight:550;white-space:nowrap}\n.node-credits em{font-style:normal;color:var(--ny-warning);font-weight:550;white-space:nowrap}\n.progress-track{height:6px;flex:1 1 160px;min-width:16px;max-width:180px;border-radius:4px;background:var(--ny-line);overflow:hidden}\n.progress-track i{display:block;height:100%;background:var(--ny-blue);border-radius:4px}\n.node-note{margin:0;color:var(--ny-sub)}\n.more-btn{border:0;border-radius:11px;padding:8px 13px;background:var(--ny-tint);color:var(--ny-blue);font:inherit;font-size:13px;font-weight:550;cursor:pointer;white-space:nowrap;flex:none}\n.node-course-panel{padding:0 14px 14px 54px}\n.study-table-scroll{overflow-x:auto;border-radius:14px;background:var(--ny-surface)}\n.study-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}\n.study-table th{background:var(--ny-header);color:var(--ny-body);font-weight:600;padding:11px 12px;white-space:nowrap}\n.study-table th.narrow{white-space:nowrap}\n.study-table td{padding:11px 12px;border-top:1px solid var(--ny-line);color:var(--ny-text);white-space:nowrap}\n.study-table td.name{font-weight:550;white-space:normal;min-width:150px}\n.status-badge{display:inline-block;border:0;border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;font-weight:550;cursor:pointer;white-space:nowrap}\n.tone-done{background:var(--ny-success-bg);color:var(--ny-success)}\n.tone-doing{background:var(--ny-tint);color:var(--ny-blue)}\n.tone-todo{background:var(--ny-control);color:var(--ny-sub)}\n.tone-fail{background:var(--ny-danger-bg);color:var(--ny-danger)}\n.tone-replace{background:var(--ny-purple-bg);color:var(--ny-purple)}\n.code-link,.link-btn{border:0;background:none;color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0}\n.degree-tag{font-size:10px;margin-left:6px;padding:1px 5px;border-radius:5px;background:var(--ny-warning-bg);color:var(--ny-warning);vertical-align:middle}\n.study-list-view{display:flex;flex-direction:column;gap:14px}\n.study-chart-card{background:var(--ny-surface);border-radius:20px;padding:18px 22px;box-shadow:none}\n.study-chart-card h3{margin:0 0 10px;font-size:16px}\n.study-chart{width:100%;height:300px}\n.study-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}\n.small-seg button{padding:6px 12px!important;font-size:13px!important}\n.study-filter-bar select,.study-filter-bar input{border:1px solid var(--ny-line);border-radius:11px;padding:8px 12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:13px}\n.study-filter-bar input{min-width:160px;flex:1;max-width:260px}\n.study-filter-bar .count{margin-left:auto;color:var(--ny-sub);font-size:13px}\n.study-empty{text-align:center;color:var(--ny-sub);padding:28px 0;margin:0}\n.mod-path{max-width:260px;white-space:normal!important;font-size:12px;color:var(--ny-sub)!important}\n:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 4px!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.study-workspace,.study-list-view,.study-panel,.study-tree,.study-tree-nodes,.study-node-box,.node-info,.node-course-panel,.study-table-scroll{min-width:0;max-width:100%}\n.study-panel,.sum-card,.study-info-card,.study-chart-card{box-sizing:border-box}\n.study-table-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}\n.tab-actions .m-button,.study-tabs-row button{font-family:inherit;font-size:14px}\n.status-badge.tone-extra{background:var(--ny-purple-bg);color:var(--ny-purple)}\n.study-node-box.is-special{background:var(--ny-surface)}\n.cert-title{margin:0 0 12px;font-size:17px}\n.cert-group+.cert-group{margin-top:16px}\n.cert-group h4{margin:0 0 8px;font-size:14px;color:var(--ny-body)}\n\n@container study (max-width:759px){\n .study-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:720px){\n :host{max-width:100%!important;padding:14px 12px 4px!important}\n .study-info-card{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 16px;gap:12px 14px}\n .info-item b{font-size:14px;overflow-wrap:anywhere}\n .study-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n .primary-sum,.sum-card:last-child{grid-column:1/-1}\n .sum-card{padding:14px;border-radius:16px;gap:5px}\n .sum-card>b{font-size:22px}\n .sum-numbers b{font-size:28px}\n .study-tabs-row{gap:10px}\n :is(.study-tabs-row,.study-filter-bar) .seg{max-width:100%;overflow-x:auto}\n :is(.study-tabs-row,.study-filter-bar) .seg button{padding:8px 12px;font-size:13px;white-space:nowrap}\n .tab-actions{display:flex;gap:8px}\n .study-panel{padding:14px 12px;border-radius:18px}\n .study-legend{gap:10px 14px}\n .study-legend .hint{margin-left:0;width:100%;line-height:1.5}\n .node-row{gap:8px;padding:12px}\n .node-info{flex:1 1 calc(100% - 42px);container-type:inline-size}\n .node-title strong{font-size:15px;overflow-wrap:anywhere}\n .node-credits{gap:6px;font-size:12px}\n .more-btn{margin-left:42px;max-width:calc(100% - 42px);white-space:normal;text-align:left;line-height:1.4}\n .node-course-panel{padding:0 8px 10px}\n .study-tree-nodes.is-nested{margin-left:6px;padding-left:8px}\n .study-filter-bar{gap:8px}\n .study-filter-bar .seg{width:100%;overflow-x:auto}\n .study-filter-bar .seg button{flex:1;padding:6px 8px!important}\n .study-filter-bar select{flex:1 1 calc(50% - 4px);min-width:0;max-width:100%;padding:7px 8px}\n .study-filter-bar input{flex:1 1 100%;max-width:100%;min-width:0}\n .study-filter-bar .count{margin-left:0}\n}\n@media(max-width:720px){\n .sum-card>span{line-height:1.35}\n .study-summary-grid{grid-auto-flow:row}\n}\n\n.tab-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.tab-actions .m-button{background:var(--ny-surface);color:var(--ny-text);border-radius:14px}\nspan.status-badge{cursor:default}\n.status-badge.tone-plain{background:var(--ny-control);color:var(--ny-sub)}\n.big-progress.tone-ok i,.study-node-box.tone-ok>.node-row :is(.progress-track i,.leaf-dot){background:var(--ny-success)}\n.study-node-box.tone-ok>.node-row .xf-state{background:var(--ny-success-bg);color:var(--ny-success)}\n.study-node-box.tone-warn>.node-row :is(.progress-track i,.leaf-dot){background:var(--ny-warning)}\n.study-tree-nodes.is-nested{margin-right:10px;margin-bottom:10px}\n.study-filter-bar .seg{flex-wrap:wrap}\n.study-table td.mod-path{min-width:155px;overflow-wrap:anywhere}\n.study-chart{overflow:hidden}\n@media(max-width:720px){\n .study-tree-nodes.is-nested{margin:0 3px 6px;padding-left:5px}\n .node-row{align-items:flex-start;flex-wrap:wrap}\n .sum-card:last-child{display:grid;grid-template-columns:1fr auto;align-items:center}\n .sum-card:last-child b{grid-column:2;grid-row:1/3}\n .sum-card:last-child span{grid-column:1}\n .study-filter-bar .seg button{white-space:nowrap}\n}\n@container(max-width:174px){\n .node-credits{flex-wrap:wrap}\n .node-credits em{width:100%}\n .progress-track{flex-basis:30px}\n}\n.study-workspace .page-heading{margin:0}\n.study-workspace .page-heading h1{display:flex;gap:10px;font-weight:650}\n.study-workspace .page-heading h1 svg{color:var(--ny-blue);flex:none}\n';
+      study_view_default = '.study-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.study-info-card{background:var(--ny-surface);border-radius:20px;padding:16px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;box-shadow:none}\n.info-item{display:flex;flex-direction:column;gap:2px}\n.info-item small{font-size:12px;color:var(--ny-sub)}\n.info-item b{font-size:15px;font-weight:600;color:var(--ny-text)}\n.study-page{container:study / inline-size}\n.study-summary-grid{display:grid;grid-template-columns:minmax(260px,1.5fr) repeat(3,minmax(150px,1fr));gap:14px}\n.sum-card{background:var(--ny-surface);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;box-shadow:none}\n.sum-card small{color:var(--ny-sub);font-size:13px}\n.sum-card>b{font-size:26px;font-weight:650}\n.sum-card>span{font-size:12px;color:var(--ny-sub)}\n.primary-sum{background:var(--ny-tint)}\n.sum-numbers{display:flex;align-items:baseline;gap:8px}\n.sum-numbers b{font-size:32px;color:var(--ny-blue);font-weight:700}\n.sum-numbers span{color:var(--ny-sub);font-size:15px}\n.big-progress{height:8px;border-radius:6px;background:color-mix(in srgb,var(--ny-blue) 16%,transparent);overflow:hidden;margin:4px 0}\n.big-progress .m-progress__linear-fill{background:var(--ny-blue)}\n.sum-foot{display:flex;justify-content:space-between;font-size:12px;color:var(--ny-sub)}\n.sum-foot em{font-style:normal;color:var(--ny-blue);font-weight:600}\n.num-ok{color:var(--ny-success)}.num-blue{color:var(--ny-blue)}.num-warn{color:var(--ny-warning)}\n.study-tabs-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}\n:is(.study-tabs-row,.study-filter-bar) .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control)}\n:is(.study-tabs-row,.study-filter-bar) .seg:not(.ny-tab-row) button{border:0;border-radius:10px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:550;cursor:pointer}\n:is(.study-tabs-row,.study-filter-bar) .seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 2px 8px #10264c14}\n.tab-actions{display:flex;gap:8px}\n.study-panel{background:var(--ny-surface);border-radius:20px;padding:18px 22px;box-shadow:none}\n.study-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid var(--ny-line);font-size:12px;color:var(--ny-body)}\n.study-legend span{display:inline-flex;align-items:center;gap:6px}\n.study-legend .hint{margin-left:auto;color:var(--ny-sub)}\n.study-legend .legend-dot{display:inline-block;flex:none;width:9px;height:9px;padding:0;border-radius:50%}\n.study-tree{display:flex;flex-direction:column;gap:10px}\n.study-tree-nodes{display:flex;flex-direction:column;gap:10px}\n.study-tree-nodes.is-nested{margin-left:22px;padding-left:16px;border-left:2px solid var(--ny-line)}\n.study-node-box{border-radius:16px;background:var(--ny-subtle);border:1px solid var(--ny-line);overflow:hidden}\n.study-node-box.tone-ok{border-color:color-mix(in srgb,var(--ny-success) 28%,var(--ny-line))}\n.study-node-box.tone-warn{border-color:color-mix(in srgb,var(--ny-warning) 38%,var(--ny-line))}\n.node-row{display:flex;align-items:center;gap:12px;padding:14px 16px}\n.study-toggle.m-icon-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:12px;padding:0;background:var(--ny-control);color:var(--ny-body)}\n.study-toggle.m-icon-button:hover,.study-toggle.m-icon-button[aria-expanded=true]{background:var(--ny-tint);color:var(--ny-blue)}\n.study-toggle svg{display:block;width:17px;height:17px;color:inherit;transition:transform .18s ease}\n.study-toggle[aria-expanded=true] svg{transform:rotate(90deg)}\n.study-toggle:focus-visible,.more-btn:focus-visible{outline:2px solid var(--ny-blue);outline-offset:2px}\n@media(prefers-reduced-motion:reduce){.study-toggle svg{transition:none}}\n.leaf-dot{width:8px;height:8px;border-radius:50%;background:var(--ny-blue);margin:0 13px;flex:none}\n.node-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}\n.node-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}\n.node-title strong{font-size:16px;color:var(--ny-text);font-weight:600}\n.relation{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--ny-control);color:var(--ny-body);font-weight:500}\n.xf-state{font-size:11px;padding:2px 8px;border-radius:7px;background:var(--ny-tint);color:var(--ny-blue)}\n.tone-warn>.node-row .xf-state{background:var(--ny-warning-bg);color:var(--ny-warning)}\n.node-credits{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px;font-variant-numeric:tabular-nums}\n.node-credits b{color:var(--ny-body);font-weight:550;white-space:nowrap}\n.node-credits em{font-style:normal;color:var(--ny-warning);font-weight:550;white-space:nowrap}\n.progress-track{height:6px;flex:1 1 160px;min-width:16px;max-width:180px;border-radius:4px;background:var(--ny-line);overflow:hidden}\n.progress-track .m-progress__linear-fill{background:var(--ny-blue)}\n.node-note{margin:0;color:var(--ny-sub)}\n.more-btn{border:0;border-radius:11px;padding:8px 13px;background:var(--ny-tint);color:var(--ny-blue);font:inherit;font-size:13px;font-weight:550;cursor:pointer;white-space:nowrap;flex:none}\n.node-course-panel{padding:0 14px 14px 54px}\n.study-table-scroll{overflow-x:auto;border-radius:14px;background:var(--ny-surface)}\n.study-table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}\n.study-table th{background:var(--ny-header);color:var(--ny-body);font-weight:600;padding:11px 12px;white-space:nowrap}\n.study-table th.narrow{white-space:nowrap}\n.study-table td{padding:11px 12px;border-top:1px solid var(--ny-line);color:var(--ny-text);white-space:nowrap}\n.study-table td.name{font-weight:550;white-space:normal;min-width:150px}\n.status-badge{display:inline-block;border:0;border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;font-weight:550;cursor:pointer;white-space:nowrap}\n.tone-done{background:var(--ny-success-bg);color:var(--ny-success)}\n.tone-doing{background:var(--ny-tint);color:var(--ny-blue)}\n.tone-todo{background:var(--ny-control);color:var(--ny-sub)}\n.tone-fail{background:var(--ny-danger-bg);color:var(--ny-danger)}\n.tone-replace{background:var(--ny-purple-bg);color:var(--ny-purple)}\n.code-link,.link-btn{border:0;background:none;color:var(--ny-blue);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:0}\n.degree-tag{font-size:10px;margin-left:6px;padding:1px 5px;border-radius:5px;background:var(--ny-warning-bg);color:var(--ny-warning);vertical-align:middle}\n.study-list-view{display:flex;flex-direction:column;gap:14px}\n.study-chart-card{background:var(--ny-surface);border-radius:20px;padding:18px 22px;box-shadow:none}\n.study-chart-card h3{margin:0 0 10px;font-size:16px}\n.study-chart{width:100%;height:300px}\n.study-filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}\n.small-seg button{padding:6px 12px!important;font-size:13px!important}\n.study-filter-bar select,.study-filter-bar input{border:1px solid var(--ny-line);border-radius:11px;padding:8px 12px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:13px}\n.study-filter-bar input{min-width:160px;flex:1;max-width:260px}\n.study-filter-bar .count{margin-left:auto;color:var(--ny-sub);font-size:13px}\n.study-empty{text-align:center;color:var(--ny-sub);padding:28px 0;margin:0}\n.mod-path{max-width:260px;white-space:normal!important;font-size:12px;color:var(--ny-sub)!important}\n:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 4px!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}\n.study-workspace,.study-list-view,.study-panel,.study-tree,.study-tree-nodes,.study-node-box,.node-info,.node-course-panel,.study-table-scroll{min-width:0;max-width:100%}\n.study-panel,.sum-card,.study-info-card,.study-chart-card{box-sizing:border-box}\n.study-table-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}\n.tab-actions .m-button,.study-tabs-row button{font-family:inherit;font-size:14px}\n.status-badge.tone-extra{background:var(--ny-purple-bg);color:var(--ny-purple)}\n.study-node-box.is-special{background:var(--ny-surface)}\n.cert-title{margin:0 0 12px;font-size:17px}\n.cert-group+.cert-group{margin-top:16px}\n.cert-group h4{margin:0 0 8px;font-size:14px;color:var(--ny-body)}\n\n@container study (max-width:759px){\n .study-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}\n}\n@media(max-width:720px){\n :host{max-width:100%!important;padding:14px 12px 4px!important}\n .study-info-card{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px 16px;gap:12px 14px}\n .info-item b{font-size:14px;overflow-wrap:anywhere}\n .study-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}\n .primary-sum,.sum-card:last-child{grid-column:1/-1}\n .sum-card{padding:14px;border-radius:16px;gap:5px}\n .sum-card>b{font-size:22px}\n .sum-numbers b{font-size:28px}\n .study-tabs-row{gap:10px}\n :is(.study-tabs-row,.study-filter-bar) .seg{max-width:100%;overflow-x:auto}\n :is(.study-tabs-row,.study-filter-bar) .seg:not(.ny-tab-row) button{padding:8px 12px;font-size:13px;white-space:nowrap}\n .tab-actions{display:flex;gap:8px}\n .study-panel{padding:14px 12px;border-radius:18px}\n .study-legend{gap:10px 14px}\n .study-legend .hint{margin-left:0;width:100%;line-height:1.5}\n .node-row{gap:8px;padding:12px}\n .node-info{flex:1 1 calc(100% - 42px);container-type:inline-size}\n .node-title strong{font-size:15px;overflow-wrap:anywhere}\n .node-credits{gap:6px;font-size:12px}\n .more-btn{margin-left:42px;max-width:calc(100% - 42px);white-space:normal;text-align:left;line-height:1.4}\n .node-course-panel{padding:0 8px 10px}\n .study-tree-nodes.is-nested{margin-left:6px;padding-left:8px}\n .study-filter-bar{gap:8px}\n .study-filter-bar .seg{width:100%;overflow-x:auto}\n .study-filter-bar .seg:not(.ny-tab-row) button{flex:1;padding:6px 8px!important}\n .study-filter-bar select{flex:1 1 calc(50% - 4px);min-width:0;max-width:100%;padding:7px 8px}\n .study-filter-bar input{flex:1 1 100%;max-width:100%;min-width:0}\n .study-filter-bar .count{margin-left:0}\n}\n@media(max-width:720px){\n .sum-card>span{line-height:1.35}\n .study-summary-grid{grid-auto-flow:row}\n}\n\n.tab-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}\n.tab-actions .m-button{background:var(--ny-surface);color:var(--ny-text);border-radius:14px}\nspan.status-badge{cursor:default}\n.status-badge.tone-plain{background:var(--ny-control);color:var(--ny-sub)}\n.big-progress.tone-ok .m-progress__linear-fill,.study-node-box.tone-ok>.node-row :is(.progress-track .m-progress__linear-fill,.leaf-dot){background:var(--ny-success)}\n.study-node-box.tone-ok>.node-row .xf-state{background:var(--ny-success-bg);color:var(--ny-success)}\n.study-node-box.tone-warn>.node-row :is(.progress-track .m-progress__linear-fill,.leaf-dot){background:var(--ny-warning)}\n.study-tree-nodes.is-nested{margin-right:10px;margin-bottom:10px}\n.study-filter-bar .seg{flex-wrap:wrap}\n.study-table td.mod-path{min-width:155px;overflow-wrap:anywhere}\n.study-chart{overflow:hidden}\n@media(max-width:720px){\n .study-tree-nodes.is-nested{margin:0 3px 6px;padding-left:5px}\n .node-row{align-items:flex-start;flex-wrap:wrap}\n .sum-card:last-child{display:grid;grid-template-columns:1fr auto;align-items:center}\n .sum-card:last-child b{grid-column:2;grid-row:1/3}\n .sum-card:last-child span{grid-column:1}\n .study-filter-bar .seg:not(.ny-tab-row) button{white-space:nowrap}\n}\n@container(max-width:174px){\n .node-credits{flex-wrap:wrap}\n .node-credits em{width:100%}\n .progress-track{flex-basis:30px}\n}\n.study-workspace .page-heading{margin:0}\n.study-workspace .page-heading h1{display:flex;gap:10px;font-weight:650}\n.study-workspace .page-heading h1 svg{color:var(--ny-blue);flex:none}\n';
     }
   });
 
@@ -28543,7 +29448,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
   function mountStudyView({ host }) {
     const shadow = host.attachShadow({ mode: "open" });
     const style = document.createElement("style");
-    style.textContent = [miuix_vue_default, panel_default, business_default, study_view_default].join("\n");
+    style.textContent = [miuix_vue_default, overlays_default, panel_default, business_default, study_view_default].join("\n");
     const mount2 = document.createElement("div");
     mount2.className = "desktop app study-page";
     shadow.append(style, mount2);
@@ -28673,17 +29578,15 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
               node.requirements ? h("small", { class: "node-note" }, node.requirements) : null,
               node.hasCredits ? h("div", { class: "node-credits" }, [
                 node.missing > 0 ? h("em", `还差 ${node.missing} 学分`) : null,
-                node.req > 0 ? h(
-                  "div",
-                  {
-                    class: "progress-track",
-                    role: "progressbar",
-                    "aria-label": `${node.label}学分进度`,
-                    "aria-valuenow": pct,
-                    "aria-valuetext": `已获 ${node.got} 学分，要求 ${node.req} 学分`
-                  },
-                  h("i", { style: { width: pct + "%" } })
-                ) : null,
+                node.req > 0 ? h(kt, {
+                  class: "progress-track",
+                  type: "linear",
+                  size: 6,
+                  progress: pct / 100,
+                  "aria-label": `${node.label}学分进度`,
+                  "aria-valuenow": pct,
+                  "aria-valuetext": `已获 ${node.got} 学分，要求 ${node.req} 学分`
+                }) : null,
                 h("b", { title: "已获学分 / 要求学分" }, ratio)
               ]) : node.kind === "other" ? h("small", { class: "node-note" }, "培养方案外修读或认定的课程") : node.kind === "examCert" ? h("small", { class: "node-note" }, "外语、计算机等等级考试成绩") : node.kind === "cert" ? h("small", { class: "node-note" }, "职业资格证书获取情况") : h("small", { class: "node-note" }, node.hasChildren ? "包含多个培养子模块" : "培养环节")
             ]),
@@ -28740,7 +29643,7 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
                 h("div", { class: "sum-card primary-sum" }, [
                   h("small", s.req ? "培养方案学分进度" : "培养方案获得学分"),
                   h("div", { class: "sum-numbers" }, [h("b", String(s.got)), h("span", s.req ? `/ ${s.req} 学分` : "学分")]),
-                  s.req ? h("div", { class: ["big-progress", { "tone-ok": s.got >= s.req }] }, h("i", { style: { width: pct + "%" } })) : null,
+                  s.req ? h(kt, { class: ["big-progress", { "tone-ok": s.got >= s.req }], type: "linear", size: 8, progress: pct / 100 }) : null,
                   h("div", { class: "sum-foot" }, s.req ? [
                     h("span", `总学分进度 ${pct}%`),
                     s.missing > 0 ? h("em", `还差 ${s.missing} 学分`) : null
@@ -28751,10 +29654,12 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
                 h("div", { class: "sum-card" }, [h("small", "未修 / 未过"), h("b", { class: s.todo ? "num-warn" : "num-ok" }, s.todo + " 门"), h("span", "含可选课程")])
               ]),
               h("div", { class: "study-tabs-row" }, [
-                h("div", { class: "seg" }, [
-                  h("button", { type: "button", "aria-pressed": tab.value === "tree", onClick: /* @__PURE__ */ __name(() => tab.value = "tree", "onClick") }, "培养方案树"),
-                  h("button", { type: "button", "aria-pressed": tab.value === "table", onClick: /* @__PURE__ */ __name(() => tab.value = "table", "onClick") }, `课程明细${listCourses.value.length ? ` (${listCourses.value.length})` : ""}`)
-                ]),
+                h(SegmentedTabRow, {
+                  ariaLabel: "学业视图",
+                  tabs: ["培养方案树", `课程明细${listCourses.value.length ? ` (${listCourses.value.length})` : ""}`],
+                  modelValue: tab.value === "tree" ? 0 : 1,
+                  "onUpdate:modelValue": /* @__PURE__ */ __name((i) => tab.value = i ? "table" : "tree", "onUpdate:modelValue")
+                }),
                 tab.value === "tree" ? h("div", { class: "tab-actions" }, [
                   h(Y, { onClick: /* @__PURE__ */ __name(() => setAll(true), "onClick") }, () => "全部展开"),
                   h(Y, { onClick: /* @__PURE__ */ __name(() => setAll(false), "onClick") }, () => "全部收起")
@@ -28770,12 +29675,13 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
                 win().echarts?.init && modules.value.length ? h("div", { class: "study-chart-card" }, [h("h3", "各培养模块学分对比"), h("div", { class: "study-chart", style: { height: Math.max(240, modules.value.length * 56 + 56) + "px" }, onVnodeMounted: renderChart, onVnodeBeforeUnmount: disposeChart })]) : null,
                 h("div", { class: "study-panel" }, [
                   h("div", { class: "study-filter-bar" }, [
-                    h("div", { class: "seg small-seg" }, [
-                      h("button", { type: "button", "aria-pressed": statusFilter.value === "all", onClick: /* @__PURE__ */ __name(() => statusFilter.value = "all", "onClick") }, "全部"),
-                      h("button", { type: "button", "aria-pressed": statusFilter.value === "done", onClick: /* @__PURE__ */ __name(() => statusFilter.value = "done", "onClick") }, "已通过"),
-                      h("button", { type: "button", "aria-pressed": statusFilter.value === "todo", onClick: /* @__PURE__ */ __name(() => statusFilter.value = "todo", "onClick") }, "未完成"),
-                      h("button", { type: "button", "aria-pressed": statusFilter.value === "doing", onClick: /* @__PURE__ */ __name(() => statusFilter.value = "doing", "onClick") }, "在修")
-                    ]),
+                    h(SegmentedTabRow, {
+                      class: "small-seg",
+                      ariaLabel: "课程状态",
+                      tabs: ["全部", "已通过", "未完成", "在修"],
+                      modelValue: ["all", "done", "todo", "doing"].indexOf(statusFilter.value),
+                      "onUpdate:modelValue": /* @__PURE__ */ __name((i) => statusFilter.value = ["all", "done", "todo", "doing"][i], "onUpdate:modelValue")
+                    }),
                     selectFilter("type", "课程性质", typeFilter),
                     selectFilter("year", "建议学年", yearFilter),
                     selectFilter("term", "建议学期", termFilter),
@@ -28803,9 +29709,11 @@ html[data-nybiz=week] body [data-ny-course-grid=interactive] .ui-jqgrid-bdiv{hei
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
       init_miuix_vue();
+      init_overlays();
       init_business();
       init_panel();
       init_study_view();
+      init_miuix_helpers();
       init_special_heading();
       clean7 = /* @__PURE__ */ __name((value2) => String(value2 == null ? "" : value2).replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim(), "clean");
       num = /* @__PURE__ */ __name((value2) => {
@@ -29018,6 +29926,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     for (const node of el.querySelectorAll("[data-ny-notice-box]")) node.removeAttribute("data-ny-notice-box");
   }
   function styleNotice(el) {
+    if (el.closest(".m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host")) return false;
     if (!el.matches(noticeRoots)) return false;
     const heading3 = el.querySelector(head);
     const title = label2(el.querySelector(".modal-title,.bootstrap-dialog-title,.ui-dialog-title,.layui-layer-title,.swal2-title,.swal-title,.jconfirm-title,h2,h3,h4") || heading3);
@@ -29147,6 +30056,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     document.head.appendChild(style);
     loadNotices();
     function enhance(el) {
+      if (el.closest(".m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host")) return;
       if (el.parentElement?.closest(selector) || !el.matches(selector)) return;
       const box = el.querySelector(".modal-content,.ui-dialog-content,.layui-layer-content") || el;
       const bar = el.querySelector(".modal-header,.ui-dialog-titlebar,.layui-layer-title,.bootstrap-dialog-header,.modal-title");
@@ -29241,44 +30151,44 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     } catch {
     }
     const node = document.createElement("div");
-    node.className = "desktop ny-disclaimer";
-    const style = document.createElement("style");
-    style.textContent = noticeCSS;
-    root.append(style, node);
+    node.className = "ny-disclaimer";
+    node.style.display = "contents";
+    root.append(node);
     return new Promise((resolve3) => {
       let done = false;
+      const open = ref(true);
       const app = createApp({ render() {
-        return h("dialog", {
-          class: "usage-notice",
-          "aria-labelledby": "usage-title",
-          "aria-describedby": "usage-summary",
-          onCancel: /* @__PURE__ */ __name((e) => e.preventDefault(), "onCancel")
-        }, [
-          h("div", { class: "usage-symbol", "aria-hidden": "true" }, "!"),
-          h("h2", { id: "usage-title" }, "使用提示与免责声明"),
-          h("p", { id: "usage-summary" }, "本脚本由第三方开发，仅用于改善页面显示与操作体验，不能替代学校原版教务系统。"),
-          h("p", "学校页面变化、网络延迟或脚本解析错误，可能导致显示与实际结果不一致，出现选课未成功、漏选、多选或误退等情况。"),
-          h("div", { class: "usage-check" }, [
-            h("strong", "选课后请到原版教务系统核对"),
-            h("p", "在 Tampermonkey 中停用本脚本，刷新页面，核对已选课程、教学班、志愿顺序和提交状态。最终结果以学校系统记录为准。")
-          ]),
-          h("p", { class: "usage-liability" }, "请自行判断并承担使用风险。在法律允许的范围内，作者对使用本脚本造成的误操作及其后果不承担责任。"),
-          h(Y, { type: "primary", onClick: accept }, () => "我已知晓")
-        ]);
+        return h(de, {
+          modelValue: open.value,
+          title: "使用提示与免责声明",
+          closeOnClickModal: false,
+          "onUpdate:modelValue": /* @__PURE__ */ __name((v) => {
+            if (!v) accept();
+          }, "onUpdate:modelValue")
+        }, {
+          default: /* @__PURE__ */ __name(() => h(DialogBody, { className: "usage-notice", dialogLabel: "使用提示与免责声明" }, () => [
+            h("div", { class: "usage-symbol", "aria-hidden": "true" }, "!"),
+            h("p", "本脚本由第三方开发，仅用于改善页面显示与操作体验，不能替代学校原版教务系统。"),
+            h("p", "学校页面变化、网络延迟或脚本解析错误，可能导致显示与实际结果不一致，出现选课未成功、漏选、多选或误退等情况。"),
+            h("div", { class: "usage-check" }, [
+              h("strong", "选课后请到原版教务系统核对"),
+              h("p", "在 Tampermonkey 中停用本脚本，刷新页面，核对已选课程、教学班、志愿顺序和提交状态。最终结果以学校系统记录为准。")
+            ]),
+            h("p", { class: "usage-liability" }, "请自行判断并承担使用风险。在法律允许的范围内，作者对使用本脚本造成的误操作及其后果不承担责任。"),
+            h(Y, { type: "primary", onClick: accept }, () => "我已知晓")
+          ]), "default")
+        });
       } });
       function accept() {
         if (done) return;
         done = true;
-        const dialog = node.querySelector("dialog");
-        if (dialog.open) dialog.close();
+        open.value = false;
         app.unmount();
         node.remove();
-        style.remove();
         resolve3();
       }
       __name(accept, "accept");
       app.mount(node);
-      node.querySelector("dialog").showModal();
       save2(key3, true);
       try {
         if (typeof GM_getValue !== "function") localStorage.setItem(key3, "1");
@@ -29286,15 +30196,15 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       }
     });
   }
-  var key3, noticeCSS;
+  var key3;
   var init_disclaimer = __esm({
     "src/disclaimer.js"() {
       init_site();
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       key3 = "njupt:usageNotice:1";
       __name(usageNotice, "usageNotice");
-      noticeCSS = '.desktop.ny-disclaimer{display:contents}.usage-notice{box-sizing:border-box;width:min(465px,calc(100vw - 30px));max-height:calc(100dvh - 36px);overflow:auto;overscroll-behavior:contain;margin:auto;background:var(--ny-surface);color:var(--ny-text);padding:26px;border:0;border-radius:26px;box-shadow:0 24px 84px #14243833;font:15px/1.65 MiSans,"Microsoft YaHei",system-ui,sans-serif;text-align:left}.usage-notice::backdrop{background:var(--ny-overlay);backdrop-filter:blur(4px)}.usage-symbol{display:grid;place-items:center;border-radius:16px;width:44px;height:44px;background:var(--ny-warning-bg);color:var(--ny-warning);font:700 25px/1 system-ui;margin:0 auto 14px}.usage-notice h2{color:inherit;text-align:center;font-size:21px;font-weight:650;margin:0 0 14px}.usage-notice p{color:var(--ny-body);line-height:1.65;margin:10px 0;font-size:14px}.usage-check{border-radius:16px;background:var(--ny-tint);padding:13px 16px;margin:16px 0 12px;color:var(--ny-blue)}.usage-check p{color:var(--ny-body);margin:4px 0 0}.usage-notice .usage-liability{font-size:13px;color:var(--ny-sub);margin-bottom:19px}.usage-notice .m-button{width:100%;height:46px;min-height:46px;display:flex;border-radius:15px;background:var(--ny-primary);color:white;font-size:16px}@media(max-width:480px){.usage-notice{padding:20px}.usage-notice h2{font-size:20px}}';
     }
   });
 
@@ -30223,13 +31133,20 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
     ]);
   }
   function gradeSwitch(mode, change) {
-    return h("div", { class: "grade-switch", role: "group", "aria-label": "成绩显示方式" }, [["table", "列表"], ["cards", "卡片"]].map(([key4, label3]) => h(Y, { type: "default", "aria-pressed": mode === key4, onClick: /* @__PURE__ */ __name(() => change(key4), "onClick") }, () => label3)));
+    return h(SegmentedTabRow, {
+      class: "grade-switch",
+      ariaLabel: "成绩显示方式",
+      tabs: ["列表", "卡片"],
+      modelValue: mode === "cards" ? 1 : 0,
+      "onUpdate:modelValue": /* @__PURE__ */ __name((i) => change(i ? "cards" : "table"), "onUpdate:modelValue")
+    });
   }
   var compact4, value, number3;
   var init_grade2 = __esm({
     "src/grade.js"() {
       init_vue_runtime_esm_bundler();
       init_miuix_vue2();
+      init_miuix_helpers();
       compact4 = /* @__PURE__ */ __name((s) => String(s ?? "").normalize("NFKC").replace(/\s+/g, ""), "compact");
       value = /* @__PURE__ */ __name((n) => (n?.textContent || "").trim().replace(/\s+/g, " "), "value");
       number3 = /* @__PURE__ */ __name((s) => {
@@ -30912,7 +31829,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
   }
   function mountBusiness({ root, topLevel: topLevel2 }) {
     const style = document.createElement("style");
-    style.textContent = miuix_vue_default + "\n" + panel_default + "\n" + business_default + "\n" + calendar_default + "\n" + workspace_default + "\n" + choices_default + "\n" + grade_default;
+    style.textContent = miuix_vue_default + "\n" + overlays_default + "\n" + panel_default + "\n" + business_default + "\n" + calendar_default + "\n" + workspace_default + "\n" + choices_default + "\n" + grade_default;
     const target = document.createElement("div");
     target.className = "desktop app" + (topLevel2 ? "" : " frame");
     root.append(style, target);
@@ -31180,6 +32097,7 @@ html[data-nymx=on] body [data-ny-notice=loading][data-ny-notice-box]::before{
       init_panel2();
       init_business();
       init_grade();
+      init_overlays();
       init_evaluation2();
       init_evaluation_review();
       init_query_dialogs2();
@@ -33542,6 +34460,7 @@ html[data-nymx=on] .m-snackbar-host { z-index: 1250; }
 
   // src/main.js
   init_miuix_vue();
+  init_overlays();
 
   // src/school.css
   var school_default = '@media screen {\nhtml[data-nymx=on] [data-nyapps]{background:var(--ny-surface);border-radius:20px!important;box-shadow:none!important}\nhtml[data-nymx=on] [data-nyapps] :is(h2,h3,h4,h5,.title,.panel-title){font-weight:600;color:var(--ny-text)}\nhtml[data-nymx=on] [data-nyapps] li a{border-radius:16px!important}\nhtml[data-nymx=on] [data-nyapps] li a:is(:hover,:focus-visible){background-color:var(--ny-tint)!important;color:var(--ny-blue)!important;text-decoration:none}\nhtml[data-nymx=on] [data-nyapps] li a img{border-radius:30%}\nhtml[data-nymx=on] body:is(.body-container,.body_main,.body_main_content,.body-content,.body_box,.body_jw,.body-main,.body_container),\nhtml[data-nymx=on][data-nyhome] body {background:var(--ny-bg)!important;color:var(--ny-text)}\nhtml[data-nymx=on] :is(body,.btn,.form-control,.ui-jqgrid,.ui-widget,.modal-content,.navbar,.panel,.dropdown-menu,.form-group,.table){\n font-family:"MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif!important\n}\nhtml[data-nymx=on] :is(.panel,.modal-content,.ui-dialog,.popover,.bootstrap-dialog .modal-content,.sl_mod,.searchbox,.tab-content.panel-body){\n background-color:var(--ny-surface);border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none!important\n}\nhtml[data-nymx=on] :is(.panel-default,.panel-info,.panel-primary)>.panel-heading,\nhtml[data-nymx=on] :is(.modal-header,.ui-dialog-titlebar,.sl_mod .sl_title){\n background:var(--ny-surface)!important;border-color:var(--ny-line)!important;color:var(--ny-text)!important;border-radius:18px 18px 0 0!important\n}\nhtml[data-nymx=on] :is(.panel-title,.modal-title,.panel-heading h3,.ui-dialog-title){font-weight:600;color:var(--ny-text)!important}\nhtml[data-nymx=on] :is(.panel-footer,.modal-footer){border-radius:0 0 18px 18px;background:var(--ny-surface);border-color:var(--ny-line)}\nhtml[data-nymx=on] :is(.navbar-default,.navbar_index,.navbar-nav,.navbar-header,.navbar-collapse,.navbar-static-top,.top2){\n border-color:transparent!important;box-shadow:none!important\n}\nhtml[data-nymx=on][data-nyhome] body>.navbar.navbar-default:first-of-type{\n background:linear-gradient(108deg,#165ded,#3482ff 62%,#55a1ff)!important;color:#fff!important\n}\nhtml[data-nymx=on][data-nyhome] body>.navbar.navbar-default:first-of-type :is(.navbar-brand,.navbar-brand span,.navbar-brand a){color:white!important;font-weight:600}\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li:is(.dropdown,:has(.dropdown-menu))>a{\n color:var(--ny-text)!important;background:var(--ny-surface)!important;font-weight:500;border-radius:14px!important\n}\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li:is(.open,:hover)>a.dropdown-toggle,\nhtml[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li.dropdown>a:focus{\n color:var(--ny-blue)!important;background:var(--ny-tint)!important\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav,.btn-group) .dropdown-menu{\n background:var(--ny-surface)!important;padding:7px;border:1px solid var(--ny-line)!important;border-radius:16px!important;box-shadow:0 10px 40px #0000002e!important\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.disabled,.active)>a{\n border-radius:11px;color:var(--ny-text);padding:9px 14px;background-color:transparent\n}\nhtml[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.disabled)>a:is(:hover,:focus){\n background:var(--ny-tint)!important;color:var(--ny-blue)!important\n}\nhtml[data-nymx=on][data-nyhome] :is(.index_grxx,.index_wdyy,.index_rctx,.index_xl,.index_gg,.index_kbcx,.index_news,.index_card,.index-box,.index_box,.index_panel,.index-panel,.content-box,.con-box,.index_zx,.index_xx,.index_kb,.index_tzgg,.index_ks,.index_xxts,.index_wdyy ul li a:hover,.index_wdyy .title,.index_content .panel){\n border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none\n}\nhtml[data-nymx=on][data-nyhome] :is(.index_wdyy,.index_grxx,.index-box,.index_box,.index_card,.index_panel,.index-panel,.index_content,.panel) a:hover{color:var(--ny-blue)}\nhtml[data-nymx=on][data-nyhome] :is(.footer,.footer_jw,.footer_index){background:var(--ny-rail)!important;color:var(--ny-sub)!important}\nhtml[data-nymx=on][data-nyhome] :is(.footer,.footer_jw,.footer_index) :is(p,a,span){color:var(--ny-sub)!important}\nhtml[data-nymx=on] :is(.btn,.ui-button,.pagination>li>a,.pagination>li>span){border-radius:11px!important;box-shadow:none!important;text-shadow:none!important}\nhtml[data-nymx=on] :is(.btn-primary,.pagination>.active>a,.pagination>.active>span){\n background:var(--ny-primary)!important;color:white!important;border-color:var(--ny-primary)!important\n}\nhtml[data-nymx=on] .btn-primary:not(:disabled):hover{filter:brightness(.95)}\nhtml[data-nymx=on] .btn-default:not(.active,.disabled,:disabled){\n color:var(--ny-body)!important;border-color:var(--ny-line)!important;background:var(--ny-control)!important\n}\nhtml[data-nymx=on] .btn-default:not(.disabled,:disabled):hover{color:var(--ny-blue)!important;background:var(--ny-tint)!important}\nhtml[data-nymx=on] :is(.form-control,.chosen-container-single .chosen-single,.select2-selection,.input-group-addon,.chosen-container-multi .chosen-choices){\n border-radius:10px!important;box-shadow:none!important\n}\nhtml[data-nymx=on] :is(.form-control,.select2-selection,.chosen-single):not(:disabled,[readonly],.error,.is-invalid,.has-error *){\n border-color:var(--ny-line);background-color:var(--ny-subtle)\n}\nhtml[data-nymx=on] .form-control:not(.has-error *):focus{border-color:var(--ny-primary);box-shadow:inset 0 0 0 1px var(--ny-primary)!important}\nhtml[data-nymx=on] input:is([type=checkbox],[type=radio]){accent-color:var(--ny-blue)}\nhtml[data-nymx=on] :is(.ui-jqgrid,.ui-jqgrid .ui-jqgrid-pager,.ui-jqgrid .ui-jqgrid-hdiv,.table-bordered,.table-bordered>tbody>tr>td,.table-bordered>thead>tr>th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid tr.jqgrow td){border-color:var(--ny-line)!important}\nhtml[data-nymx=on] :is(.table,.ui-jqgrid-htable)>thead>tr>th:not([style*="background"],.danger,.warning,.success),\nhtml[data-nymx=on] :is(.ui-jqgrid .ui-jqgrid-hdiv,.ui-jqgrid .ui-jqgrid-pager){\n background:var(--ny-header)!important;color:var(--ny-body)!important;font-weight:500\n}\nhtml[data-nymx=on] :is(.ui-jqgrid tr.ui-state-highlight,.ui-jqgrid tr.ui-state-hover){background:var(--ny-tint)!important;color:var(--ny-blue)!important}\nhtml[data-nymx=on] :is(#table1,#kbtable,.timetable,.kbtable) .kbcontent{border-radius:10px;line-height:1.55}\nhtml[data-nymx=on] .nav-tabs>li>a{border-radius:11px 11px 0 0}\nhtml[data-nymx=on] .nav-tabs>li.active>a{color:var(--ny-blue);font-weight:600}\n}\n';
@@ -33604,9 +34523,10 @@ html[data-nymx=on] .m-snackbar-host { z-index: 1250; }
     const retake = !home && /重修报名|\/cxbm\//i.test(document.title + " " + location.pathname);
     page2.toggleAttribute("data-ny-retake", retake);
     const style = document.createElement("style");
-    style.textContent = theme_default + "\n" + miuix_vue_default + "\n" + school_default + "\n" + pages_default;
+    style.textContent = theme_default + "\n" + miuix_vue_default + "\n" + overlays_default + "\n" + school_default + "\n" + pages_default;
     (document.head || page2).appendChild(style);
     page2.setAttribute("data-nymx", "on");
+    (init_miuix_helpers(), __toCommonJS(miuix_helpers_exports)).installSnackbarHost();
     const kind = specialPage(path);
     if (kind) return mountSpecial(kind, page2, style);
     const host = document.createElement("div");

@@ -1,4 +1,4 @@
-:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+﻿:host{display:block!important;width:100%!important;max-width:1272px!important;margin:0 auto!important;padding:24px 24px 0!important;box-sizing:border-box!important;font-family:MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
 .exam-workspace{display:flex;flex-direction:column;gap:16px;color:var(--ny-text);font:14px/1.55 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;min-width:0;max-width:100%}
 .exam-head-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .exam-sub{margin:0;color:var(--ny-sub);font-size:14px}
@@ -8,8 +8,8 @@
 .exam-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .exam-controls-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;flex:1}
 .exam-controls .seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--ny-control);flex:none}
-.exam-controls .seg button{border:0;border-radius:11px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
-.exam-controls .seg button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 1px 6px #19386314}
+.exam-controls .seg:not(.ny-tab-row) button{border:0;border-radius:11px;padding:8px 16px;background:transparent;color:var(--ny-body);font:inherit;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.exam-controls .seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);color:var(--ny-blue);box-shadow:0 1px 6px #19386314}
 .exam-keyword{flex:1 1 190px;max-width:340px;min-width:140px;min-height:40px;padding:0 14px;border-radius:13px;border:0;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:14px;box-sizing:border-box}
 .exam-keyword::placeholder{color:var(--ny-sub)}
 .exam-keyword:focus{outline:2px solid var(--ny-blue)}
@@ -91,7 +91,7 @@
  .exam-controls{gap:10px;margin-bottom:12px}
  .exam-controls-left{gap:10px;width:100%}
  .exam-controls .seg{width:100%}
- .exam-controls .seg button{flex:1;padding:8px 10px}
+ .exam-controls .seg:not(.ny-tab-row) button{flex:1;padding:8px 10px}
  .exam-keyword{max-width:none;width:100%;flex-basis:100%}
  .month-stepper strong{min-width:104px;font-size:16px}
  .month-count{margin-left:0}

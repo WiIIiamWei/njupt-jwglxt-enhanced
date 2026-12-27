@@ -3,9 +3,11 @@ import {dashboard} from './week.js'
 import dashboardCSS from './dashboard.css'
 import {remember,resume,matches,useWorkspace,rail,groupIcon} from './workspace.js'
 import workspaceCSS from './workspace.css'
-import {createApp,h,ref,shallowRef,nextTick} from 'vue'
-import {MiuixButton as Button,MiuixCard as Card,MiuixSearchBar as Search} from 'miuix-vue'
+import {createApp,h,ref,shallowRef} from 'vue'
+import {MiuixButton as Button,MiuixCard as Card,MiuixSearchBar as Search,MiuixDialog,MiuixSmallTitle,MiuixNavigationBar,MiuixBottomSheet} from 'miuix-vue'
 import theme from 'miuix-vue/style.css'
+import overlays from './overlays.css'
+import {DialogBody} from './miuix-helpers.js'
 import css from './panel.css'
 
 const paths={
@@ -36,11 +38,12 @@ const action=(label,act,type='default')=>h(Button,{type,onClick:act},()=>label)
 export {icon,action,Button,Card,Search,theme,css}
 export function mount({root,read,save,scan,notice}){
   const style=document.createElement('style')
-  style.textContent=theme+'\n'+css+'\n'+workspaceCSS+'\n'+dashboardCSS
+  style.textContent=theme+'\n'+overlays+'\n'+css+'\n'+workspaceCSS+'\n'+dashboardCSS
   const target=document.createElement('div')
   target.className='desktop'
   root.append(style,target)
   const list=shallowRef([]),stored=ref(read('favorites',[])),category=ref('全部功能'),term=ref(''),tip=ref('')
+  const mobileTab=ref(0),catOpen=ref(false)
   const scrollHome=()=>root.querySelector('main')?.scrollTo(0,0)
   const workspace=useWorkspace(()=>{term.value=''})
   const home=dashboard(root,list,go)
@@ -61,7 +64,6 @@ export function mount({root,read,save,scan,notice}){
       if(signature===lastWarning)return
       lastWarning=signature
       missed.value=gaps
-      nextTick(()=>{const dialog=root.querySelector('.menu-gap');if(dialog&&!dialog.open)dialog.showModal()})
     },750)
   }
   const page=document.documentElement
@@ -93,8 +95,20 @@ export function mount({root,read,save,scan,notice}){
     category.value=group
     term.value=''
     tip.value=''
+    catOpen.value=false
+    mobileTab.value=group==='全部功能'?0:group==='我的收藏'?2:3
     page.dataset.nyhome='desk'
     scrollHome()
+  }
+  function mobileGo(i){
+    if(i===0){catOpen.value=false;choose('全部功能')}
+    else if(i===1){
+      const route=list.value.find(r=>/个人课表|学生课表|我的课表/.test(r.title))
+      if(route){mobileTab.value=1;go(route)}
+      else mobileTab.value=0
+    }
+    else if(i===2){catOpen.value=false;choose('我的收藏')}
+    else catOpen.value=true
   }
   function go(row){
     if(!row.node.isConnected || row.node.closest('.disabled,[aria-disabled=true],[disabled]')||row.node.matches('[hidden],.hidden,.hide')){
@@ -135,21 +149,36 @@ export function mount({root,read,save,scan,notice}){
     const blocks=groups.map(g=>{
       const groupRows=shown.filter(r=>r.group===g)
       return groupRows.length?h('div',{class:'block',key:g},[
-        title===g?null:h('h2',g),
+        title===g?null:h(MiuixSmallTitle,{text:g,class:'block-title'}),
         h(Card,{},()=>h('div',{class:'grid'},groupRows.map(card)))
       ]):null
     })
+    const navItems=[{label:'全部'},{label:'课表'},{label:'收藏'},{label:'分类'}]
     return h('section',[
       rail({icon,rows,favorites,groups,active:inTab?'':title,onPick:choose,opened:workspace.list()}),
-      missed.value.length?h('dialog',{class:'menu-gap',onCancel:()=>missed.value=[],'aria-label':'脚本可能已过时'},[
-        h('h2','脚本可能已过时'),
-        h('p','学校菜单中还有以下入口未能加入工作台。'),
-        h('ul',missed.value.map(x=>h('li',x))),
-        h('div',{class:'actions'},[
-          action('7 天内不再提醒',()=>{save('menuQuietUntil',Date.now()+7*86400000);root.querySelector('.menu-gap')?.close();missed.value=[]}),
-          action('知道了',()=>{root.querySelector('.menu-gap')?.close();missed.value=[]},'primary')
+      h(MiuixDialog,{
+        modelValue:missed.value.length>0,
+        title:'脚本可能已过时',
+        summary:'学校菜单中还有以下入口未能加入工作台。',
+        'onUpdate:modelValue':v=>{if(!v)missed.value=[]}
+      },{
+        default:()=>h(DialogBody,{className:'menu-gap',dialogLabel:'脚本可能已过时'},()=>[
+          h('ul',missed.value.map(x=>h('li',x))),
+          h('div',{class:'actions'},[
+            action('7 天内不再提醒',()=>{save('menuQuietUntil',Date.now()+7*86400000);missed.value=[]}),
+            action('知道了',()=>{missed.value=[]},'primary')
+          ])
         ])
-      ]):null,
+      }),
+      h(MiuixBottomSheet,{
+        modelValue:catOpen.value,
+        title:'选择功能分类',
+        'onUpdate:modelValue':v=>{if(!v)catOpen.value=false}
+      },{
+        default:()=>h('div',{class:'nav-cats'},groups.map(g=>h('button',{type:'button',key:g,class:{active:category.value===g},onClick:()=>choose(g)},[
+          icon(groupIcon(g),20),h('span',g),h('small',String(rows.filter(r=>r.group===g).length))
+        ])))
+      }),
       h('article',[
         h('header',{class:'page-heading'},[
           h('h1',[heading,inTab?null:h('small',shown.length+' 项')]),
@@ -163,7 +192,9 @@ export function mount({root,read,save,scan,notice}){
           homePage?h('div',{class:'dashboard'},[
             h('div',{class:'frequent'},[
               h('div',{class:'week-title'},[h('b','常用功能'),h('small','星标优先')]),
-              h('div',{class:'quick'},ranked.slice(0,4).map(r=>h('button',{type:'button',onClick:()=>go(r)},[icon(itemIcon(r.title,'book'),24),r.title]))),
+              h('div',{class:'quick'},ranked.slice(0,4).map(r=>h(Card,{
+                key:r.key,class:'quick-card',pressFeedback:'sink',showIndication:true,onClick:()=>go(r)
+              },()=>h('button',{type:'button'},[icon(itemIcon(r.title,'book'),24),r.title])))),
               ...blocks
             ]),
             home.render()
@@ -173,6 +204,15 @@ export function mount({root,read,save,scan,notice}){
             h('p',q?'没有匹配的功能':title==='我的收藏'?'点击功能旁的星标即可收藏':'当前分类没有入口'),
             action('查看全部功能',()=>choose('全部功能'),'primary')
           ]):null,
+        ]),
+        h('div',{class:'mobile-navbar'},[
+          h(MiuixNavigationBar,{
+            modelValue:mobileTab.value===3?-1:mobileTab.value,
+            items:navItems,
+            'onUpdate:modelValue':mobileGo
+          },{
+            icon:({index})=>icon(['all','cal','star','list'][index],22)
+          })
         ])
       ])
     ])

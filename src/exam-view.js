@@ -5,6 +5,8 @@ import businessCSS from './business.css'
 import panelCSS from './panel.css'
 import calendarCSS from './calendar.css'
 import examCSS from './exam-view.css'
+import overlays from './overlays.css'
+import {SegmentedTabRow} from './miuix-helpers.js'
 import {courseStyle} from './periods.js'
 import {specialHeading} from './special-heading.js'
 
@@ -88,7 +90,7 @@ function renderPager({pager,pageInfo,page,multiple}){
 export function mountExamView({host}){
   const shadow=host.attachShadow({mode:'open'})
   const style=document.createElement('style')
-  style.textContent=theme+'\n'+panelCSS+'\n'+businessCSS+'\n'+calendarCSS+'\n'+examCSS
+  style.textContent=theme+'\n'+overlays+'\n'+panelCSS+'\n'+businessCSS+'\n'+calendarCSS+'\n'+examCSS
   const mount=document.createElement('div')
   mount.className='desktop app exam-page'
   shadow.append(style,mount)
@@ -311,11 +313,12 @@ export function mountExamView({host}){
           ]):h('div',{class:'exam-main-card'},[
             h('div',{class:'exam-controls'},[
               h('div',{class:'exam-controls-left'},[
-                h('div',{class:'seg'},[
-                  h('button',{type:'button','aria-pressed':currentView==='calendar',onClick:()=>setView('calendar')},'日历'),
-                  h('button',{type:'button','aria-pressed':currentView==='timeline',onClick:()=>setView('timeline')},'时间线'),
-                  h('button',{type:'button','aria-pressed':currentView==='table',onClick:()=>setView('table')},'列表')
-                ]),
+                h(SegmentedTabRow,{
+                  ariaLabel:'考试视图',
+                  tabs:['日历','时间线','列表'],
+                  modelValue:currentView==='timeline'?1:currentView==='table'?2:0,
+                  'onUpdate:modelValue':i=>setView(['calendar','timeline','table'][i])
+                }),
                 h('input',{class:'exam-keyword',type:'search',placeholder:'筛选课程、考场或考试批次','aria-label':'筛选考试',value:query.value,onInput:e=>query.value=e.target.value})
               ])
             ]),

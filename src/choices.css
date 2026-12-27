@@ -2,7 +2,8 @@
 .mi-choice{display:inline-flex;max-width:100%;vertical-align:middle;position:relative;align-items:center}
 .mi-choice>.m-button{background:var(--ny-control)!important;border:0;color:var(--ny-text)!important;min-height:39px;padding:8px 13px!important;font-size:14px;font-weight:500;border-radius:14px!important;gap:14px;display:flex;align-items:center;justify-content:space-between;max-width:100%}
 .mi-choice>.m-button>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mi-choice>.m-button svg{color:var(--ny-sub);flex:none}
+.mi-choice>.m-button>.mi-caret{display:inline-flex;align-items:center;justify-content:center;overflow:visible;flex:none}
+.mi-choice>.m-button .mi-caret svg{display:block;width:11px;height:16px;color:var(--ny-sub);flex:none}
 .mi-choice>.m-button:not(:disabled):hover,.mi-choice>.m-button[aria-expanded=true]{background:var(--ny-tint)!important;color:var(--ny-blue)!important}
 .mi-choice>.m-button:disabled{opacity:.52}
 .mi-options{box-sizing:border-box;margin:0;position:fixed;inset:auto;z-index:2147483600;background:var(--ny-surface);color:var(--ny-text);border:0;padding:7px;box-shadow:0 12px 45px #10295128;border-radius:19px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
@@ -11,6 +12,9 @@
 .mi-options button[data-focus=true],.mi-options button:hover{background:var(--ny-control)}
 .mi-options button[aria-selected=true]{color:var(--ny-blue);background:var(--ny-tint);font-weight:600}
 .mi-options button:disabled{color:var(--ny-sub);cursor:default}
+.mi-options .mi-option-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mi-options .mi-check{display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ny-blue)}
+.mi-options .mi-check svg{display:block;width:16px;height:16px}
 :host([data-ny-query-field])>span,:host([data-ny-query-fill])>span{display:block;width:100%}
 :host([data-ny-query-field]) .mi-choice,:host([data-ny-query-fill]) .mi-choice,
 :host([data-ny-query-field]) .mi-choice>.m-button,:host([data-ny-query-fill]) .mi-choice>.m-button{width:100%}

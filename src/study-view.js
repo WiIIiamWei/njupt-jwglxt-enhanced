@@ -1,9 +1,11 @@
 import {createApp,h,ref,shallowRef,computed,onBeforeUnmount,watch} from 'vue'
-import {MiuixButton as Button,MiuixIconButton,IconArrowRight} from 'miuix-vue'
+import {MiuixButton as Button,MiuixIconButton,MiuixProgressIndicator,IconArrowRight} from 'miuix-vue'
 import theme from 'miuix-vue/style.css'
+import overlays from './overlays.css'
 import businessCSS from './business.css'
 import panelCSS from './panel.css'
 import studyCSS from './study-view.css'
+import {SegmentedTabRow} from './miuix-helpers.js'
 import {specialHeading} from './special-heading.js'
 
 const clean=value=>String(value==null?'':value).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/gi,' ').replace(/\s+/g,' ').trim()
@@ -203,7 +205,7 @@ function courseTable(courses,list=false){
 export function mountStudyView({host}){
   const shadow=host.attachShadow({mode:'open'})
   const style=document.createElement('style')
-  style.textContent=[theme,panelCSS,businessCSS,studyCSS].join('\n')
+  style.textContent=[theme,overlays,panelCSS,businessCSS,studyCSS].join('\n')
   const mount=document.createElement('div')
   mount.className='desktop app study-page'
   shadow.append(style,mount)
@@ -303,9 +305,8 @@ export function mountStudyView({host}){
             node.requirements?h('small',{class:'node-note'},node.requirements):null,
             node.hasCredits?h('div',{class:'node-credits'},[
               node.missing>0?h('em',`还差 ${node.missing} 学分`):null,
-              node.req>0?h('div',{class:'progress-track',role:'progressbar','aria-label':`${node.label}学分进度`,
-                'aria-valuenow':pct,'aria-valuetext':`已获 ${node.got} 学分，要求 ${node.req} 学分`},
-                h('i',{style:{width:pct+'%'}})):null,
+              node.req>0?h(MiuixProgressIndicator,{class:'progress-track',type:'linear',size:6,progress:pct/100,
+                'aria-label':`${node.label}学分进度`,'aria-valuenow':pct,'aria-valuetext':`已获 ${node.got} 学分，要求 ${node.req} 学分`}):null,
               h('b',{title:'已获学分 / 要求学分'},ratio)
             ]):node.kind==='other'?h('small',{class:'node-note'},'培养方案外修读或认定的课程'):node.kind==='examCert'?h('small',{class:'node-note'},'外语、计算机等等级考试成绩'):node.kind==='cert'?h('small',{class:'node-note'},'职业资格证书获取情况'):h('small',{class:'node-note'},node.hasChildren?'包含多个培养子模块':'培养环节')
           ]),
@@ -363,7 +364,7 @@ export function mountStudyView({host}){
             h('div',{class:'sum-card primary-sum'},[
               h('small',s.req?'培养方案学分进度':'培养方案获得学分'),
               h('div',{class:'sum-numbers'},[h('b',String(s.got)),h('span',s.req?`/ ${s.req} 学分`:'学分')]),
-              s.req?h('div',{class:['big-progress',{'tone-ok':s.got>=s.req}]},h('i',{style:{width:pct+'%'}})):null,
+              s.req?h(MiuixProgressIndicator,{class:['big-progress',{'tone-ok':s.got>=s.req}],type:'linear',size:8,progress:pct/100}):null,
               h('div',{class:'sum-foot'},s.req?[
                 h('span',`总学分进度 ${pct}%`),
                 s.missing>0?h('em',`还差 ${s.missing} 学分`):null
@@ -374,10 +375,12 @@ export function mountStudyView({host}){
             h('div',{class:'sum-card'},[h('small','未修 / 未过'),h('b',{class:s.todo?'num-warn':'num-ok'},s.todo+' 门'),h('span','含可选课程')])
           ]),
           h('div',{class:'study-tabs-row'},[
-            h('div',{class:'seg'},[
-              h('button',{type:'button','aria-pressed':tab.value==='tree',onClick:()=>tab.value='tree'},'培养方案树'),
-              h('button',{type:'button','aria-pressed':tab.value==='table',onClick:()=>tab.value='table'},`课程明细${listCourses.value.length?` (${listCourses.value.length})`:''}`)
-            ]),
+            h(SegmentedTabRow,{
+              ariaLabel:'学业视图',
+              tabs:['培养方案树',`课程明细${listCourses.value.length?` (${listCourses.value.length})`:''}`],
+              modelValue:tab.value==='tree'?0:1,
+              'onUpdate:modelValue':i=>tab.value=i?'table':'tree'
+            }),
             tab.value==='tree'?h('div',{class:'tab-actions'},[
               h(Button,{onClick:()=>setAll(true)},()=>'全部展开'),
               h(Button,{onClick:()=>setAll(false)},()=>'全部收起')
@@ -394,12 +397,13 @@ export function mountStudyView({host}){
             win().echarts?.init&&modules.value.length?h('div',{class:'study-chart-card'},[h('h3','各培养模块学分对比'),h('div',{class:'study-chart',style:{height:Math.max(240,modules.value.length*56+56)+'px'},onVnodeMounted:renderChart,onVnodeBeforeUnmount:disposeChart})]):null,
             h('div',{class:'study-panel'},[
               h('div',{class:'study-filter-bar'},[
-                h('div',{class:'seg small-seg'},[
-                  h('button',{type:'button','aria-pressed':statusFilter.value==='all',onClick:()=>statusFilter.value='all'},'全部'),
-                  h('button',{type:'button','aria-pressed':statusFilter.value==='done',onClick:()=>statusFilter.value='done'},'已通过'),
-                  h('button',{type:'button','aria-pressed':statusFilter.value==='todo',onClick:()=>statusFilter.value='todo'},'未完成'),
-                  h('button',{type:'button','aria-pressed':statusFilter.value==='doing',onClick:()=>statusFilter.value='doing'},'在修')
-                ]),
+                h(SegmentedTabRow,{
+                  class:'small-seg',
+                  ariaLabel:'课程状态',
+                  tabs:['全部','已通过','未完成','在修'],
+                  modelValue:['all','done','todo','doing'].indexOf(statusFilter.value),
+                  'onUpdate:modelValue':i=>statusFilter.value=['all','done','todo','doing'][i]
+                }),
                 selectFilter('type','课程性质',typeFilter),selectFilter('year','建议学年',yearFilter),selectFilter('term','建议学期',termFilter),
                 h('input',{type:'search','aria-label':'搜索课程、课程号或模块',placeholder:'搜索课程、课程号或模块',value:keyword.value,onInput:e=>keyword.value=e.target.value}),
                 h('span',{class:'count'},`${filtered.value.length} 门`)

@@ -1,5 +1,5 @@
 import {h,ref} from 'vue'
-import {MiuixButton as Button} from 'miuix-vue'
+import {MiuixButton as Button,MiuixDialog} from 'miuix-vue'
 const day=86400000
 function parseMonday(value){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return null
@@ -56,17 +56,25 @@ export function semesterStart(refresh){
     }},editing.value?'取消':value.value?'修改开学日':'设置开学日')
   }
   function editor(){
-    if(!editing.value)return null
-    return h('div',{class:'semester-editor'},[
-      h('label',[
-        h('b','本学期第一天'),
-        h('input',{type:'date',value:draft.value,'aria-label':'本学期第一天',required:true,
-          'aria-invalid':!!error.value,onInput:e=>{draft.value=e.target.value;error.value=draft.value&&parseMonday(draft.value)===null?'开学日必须是星期一。':''}})
-      ]),
-      error.value?h('p',{role:'alert'},error.value):h('small',preview()||'选择第一教学周的星期一，按北京时间计算。'),
-      h('div',[h(Button,{type:'primary',disabled:!draft.value||parseMonday(draft.value)===null,onClick:()=>save()},()=>'保存开学日'),
-        value.value?h(Button,{onClick:()=>save(true)},()=>'恢复自动识别'):null])
-    ])
+    return h(MiuixDialog,{
+      modelValue:editing.value,
+      title:'设置开学第一天',
+      summary:'选择第一教学周的星期一，按北京时间计算。',
+      'onUpdate:modelValue':v=>{if(!v){editing.value=false;error.value=''}}
+    },{
+      default:()=>h('div',{class:'semester-dialog'},[
+        h('label',[
+          h('b','本学期第一天'),
+          h('input',{type:'date',value:draft.value,'aria-label':'本学期第一天',required:true,
+            'aria-invalid':!!error.value,onInput:e=>{draft.value=e.target.value;error.value=draft.value&&parseMonday(draft.value)===null?'开学日必须是星期一。':''}})
+        ]),
+        error.value?h('p',{role:'alert'},error.value):h('p',{class:'semester-preview'},preview()||'选择第一教学周的星期一，按北京时间计算。'),
+        h('div',{class:'semester-actions'},[
+          h(Button,{type:'primary',disabled:!draft.value||parseMonday(draft.value)===null,onClick:()=>save()},()=>'保存开学日'),
+          value.value?h(Button,{onClick:()=>save(true)},()=>'恢复自动识别'):null
+        ])
+      ])
+    })
   }
   return {calculate,button,editor,value}
 }

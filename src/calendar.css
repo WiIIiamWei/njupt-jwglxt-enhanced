@@ -1,11 +1,11 @@
-.calendar-body{padding:20px 22px 22px}
+﻿.calendar-body{padding:20px 22px 22px}
 .cal-controls,.day-filter,.seg{display:flex;align-items:center;gap:6px}
 .cal-controls{gap:14px;flex-wrap:wrap}
 .cal-stat{margin-left:auto;color:var(--ny-sub);font-size:14px}
-.seg,.cal-controls select{background:var(--ny-control);border-radius:14px;padding:4px}
+.seg:not(.ny-tab-row),.cal-controls select{background:var(--ny-control);border-radius:14px;padding:4px}
 .cal-controls select{border:0;padding:10px 14px;color:var(--ny-body);font:inherit;font-size:14px}
-.seg button,.day-filter button{padding:8px 16px;font-weight:500;font-size:14px;border-radius:11px;white-space:nowrap;color:var(--ny-body)}
-.seg button[aria-pressed=true]{background:var(--ny-surface);box-shadow:0 1px 6px #19386314;color:var(--ny-blue)}
+.seg:not(.ny-tab-row) button,.day-filter button{padding:8px 16px;font-weight:500;font-size:14px;border-radius:11px;white-space:nowrap;color:var(--ny-body)}
+.seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);box-shadow:0 1px 6px #19386314;color:var(--ny-blue)}
 .day-filter{overflow:auto;scrollbar-width:thin;margin:14px 0 12px;padding-bottom:4px}
 .day-filter button[aria-pressed=true]{background:var(--ny-primary);color:white}
 .week-scroll{overflow-x:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scrollbar-width:thin}
@@ -37,7 +37,7 @@ button.course:is(:hover,[aria-expanded=true]){box-shadow:inset 0 0 0 2px var(--a
 .agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
 .agenda h3{font-size:16px;margin:6px 0 10px}
 .agenda button.course{margin-bottom:9px}
-@media(max-width:700px){.calendar-body{padding:13px}.cal-stat{margin-left:0}.cal-controls{gap:8px}.day-filter button,.seg button{padding:8px 12px}.agenda{grid-template-columns:1fr}}
+@media(max-width:700px){.calendar-body{padding:13px}.cal-stat{margin-left:0}.cal-controls{gap:8px}.day-filter button,.seg:not(.ny-tab-row) button{padding:8px 12px}.agenda{grid-template-columns:1fr}}
 @media print{.ny-output{display:none!important}}
 .day-part{display:flex;align-items:center;gap:14px;color:var(--ny-body);font-size:14px;letter-spacing:2px}
 .day-part strong{padding-inline:9px}
@@ -87,7 +87,7 @@ button.course{padding:10px 11px;gap:2px}
 .ny-print{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
 .ny-print .m-button.m-button--primary{background:var(--ny-primary);color:white;min-height:40px;flex:none;white-space:nowrap}
 .ny-print [role=alert]{color:var(--ny-danger);font-size:13px}
-@media(max-width:620px){.cal-controls{gap:8px}.cal-controls .seg button{padding-inline:11px}}
+@media(max-width:620px){.cal-controls{gap:8px}.cal-controls .seg:not(.ny-tab-row) button{padding-inline:11px}}
 .agenda-list{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .day-table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;font-size:14px;line-height:1.5}
 .day-col{width:11%}.time-col{width:17%}

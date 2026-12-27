@@ -13,6 +13,7 @@ import {createApp,ref,shallowRef,h} from 'vue'
 import {icon,action,Card,Search,theme,css} from './panel.js'
 import local from './business.css'
 import gradeStyles from './grade.css'
+import overlays from './overlays.css'
 import {evaluationPage} from './evaluation.js'
 import {evaluationReview} from './evaluation-review.js'
 import {queryDialogs} from './query-dialogs.js'
@@ -97,7 +98,7 @@ function jump(node){
 }
 export function mountBusiness({root,topLevel}){
   const style=document.createElement('style')
-  style.textContent=theme+'\n'+css+'\n'+local+'\n'+calendarCSS+'\n'+workspaceCSS+'\n'+choicesCSS+'\n'+gradeStyles
+  style.textContent=theme+'\n'+overlays+'\n'+css+'\n'+local+'\n'+calendarCSS+'\n'+workspaceCSS+'\n'+choicesCSS+'\n'+gradeStyles
   const target=document.createElement('div')
   target.className='desktop app'+(topLevel?'':' frame')
   root.append(style,target)

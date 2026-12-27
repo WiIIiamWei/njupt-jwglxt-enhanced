@@ -1,5 +1,5 @@
 import {createApp,h,ref,nextTick,onBeforeUnmount} from 'vue'
-import {MiuixButton,MiuixCard} from 'miuix-vue'
+import {MiuixButton,MiuixCard,IconArrowUpDown,IconCheck} from 'miuix-vue'
 import theme from 'miuix-vue/style.css'
 import choices from './choices.css'
 import {datePickers} from './shell.js'
@@ -52,9 +52,9 @@ export const Choice={
     document.addEventListener('scroll',resize,true)
     onBeforeUnmount(()=>{document.removeEventListener('pointerdown',outside,true);window.removeEventListener('resize',resize);document.removeEventListener('scroll',resize,true)})
     return ()=>h('span',{class:'mi-choice',ref:box,onKeydown:keys},[
-      h(MiuixButton,{disabled:props.disabled,'aria-label':props.label,'aria-haspopup':'listbox','aria-expanded':open.value,onClick:toggle},()=>[h('span',props.items[props.index]?.text||'请选择'),h('svg',{viewBox:'0 0 16 16',width:16,height:16,fill:'none',stroke:'currentColor','stroke-width':1.9},h('path',{d:'M4 6l4 4 4-4'}))]),
+      h(MiuixButton,{disabled:props.disabled,'aria-label':props.label,'aria-haspopup':'listbox','aria-expanded':open.value,onClick:toggle},()=>[h('span',props.items[props.index]?.text||'请选择'),h('span',{class:'mi-caret','aria-hidden':'true'},h(IconArrowUpDown))]),
       open.value?h('div',{popover:'manual',class:'mi-options',ref:popup,role:'listbox','aria-label':props.label},[
-        h(MiuixCard,{},()=>props.items.map((item,i)=>h('button',{type:'button',role:'option',tabindex:-1,disabled:item.disabled,'aria-selected':props.index===i,'data-focus':pointer.value===i,onClick:()=>select(i)},[item.text,h('span',i===props.index?'✓':'')])))
+        h(MiuixCard,{},()=>props.items.map((item,i)=>h('button',{type:'button',role:'option',tabindex:-1,disabled:item.disabled,'aria-selected':props.index===i,'data-focus':pointer.value===i,onClick:()=>select(i)},[h('span',{class:'mi-option-label'},item.text),i===props.index?h('span',{class:'mi-check','aria-hidden':'true'},h(IconCheck)):null])))
       ]):null
     ])
   }
