@@ -1,14 +1,14 @@
 const fs=require('node:fs'),assert=require('node:assert/strict')
-const {chromium}=require(process.env.PW_PATH||'playwright')
+const {chromium,firefox}=require(process.env.PW_PATH||'playwright')
 const src=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const evalFixture=require('./evaluation-fixture.cjs').markup
 const gm=`window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:k==='menuQuietUntil'?Date.now()+1e9:d;window.GM_setValue=()=>{};`
 
-;(async()=>{
- const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+async function runSuite(label,browserType,launchOptions){
+ const browser=await browserType.launch({headless:true,...launchOptions})
  const errors=[]
  const newPage=async(html,path,{clock,viewport={width:1440,height:900}}={})=>{
-  const p=await browser.newPage({viewport,hasTouch:true})
+  const p=await browser.newPage({viewport})
   p.setDefaultTimeout(4500)
   p.on('pageerror',e=>errors.push(e.message))
   await p.route('**/*',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:html}))
@@ -59,7 +59,7 @@ const gm=`window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:k==='menuQuie
   await bar.getByRole('button',{name:'收起筛选'}).click()
   assert.equal(await p.locator('#g6').isVisible(),false)
   await p.close()
-  console.log('PASS T05 query collapse, condition chips and native form events')
+  console.log(`PASS [${label}] T05 query collapse, condition chips and native form events`)
 
   // B. Home dashboard live/upcoming class badges and back-to-today
   const mk=(name,weeks='1-16周')=>'<div class="kbcontent"><span class="title">'+name+'</span><br>'+weeks+'<br><font title="上课地点">教二 307</font><br><font title="授课教师">陈老师</font></div>'
@@ -87,8 +87,18 @@ const gm=`window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:k==='menuQuie
   assert.equal(await h.locator('.week-course').filter({hasText:'正在上的课'}).count(),0)
   await h.locator('.week-total').getByRole('button',{name:'回到今天'}).click()
   await live.locator('.class-badge.tone-live').waitFor()
+  await h.evaluate(()=>{window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:d})
+  await h.evaluate(()=>document.querySelector('.navbar-nav').insertAdjacentHTML('beforeend','<li><span role="link" data-route="unknown">新业务入口</span></li>'))
+  const dialog=h.getByRole('dialog',{name:'脚本可能已过时'})
+  await dialog.waitFor()
+  assert.equal(await h.locator('.m-dialog__content').count(),1)
+  assert.match(await dialog.innerText(),/新业务入口/)
+  await h.getByRole('button',{name:'知道了',exact:true}).click()
+  await dialog.waitFor({state:'detached'})
+  await h.emulateMedia({colorScheme:'dark'})
+  assert.equal(await h.locator('.weekly .m-card').first().evaluate(n=>getComputedStyle(n).backgroundColor),'rgb(36, 36, 36)')
   await h.close()
-  console.log('PASS T05 dashboard live/upcoming badges and back-to-today')
+  console.log(`PASS [${label}] T05 dashboard live/upcoming badges, back-to-today, MiuixDialog and dark rendering`)
 
   // C. Evaluation sticky progress card and optional auto-scroll switch
   const e=await newPage(evalFixture,'/xspjgl/xspj_cxXspjIndex.html')
@@ -113,12 +123,12 @@ const gm=`window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:k==='menuQuie
   assert.match(await progressHost.evaluate(el=>el.shadowRoot.textContent),/已完成 3 \/ 5 题/)
   assert.deepEqual(await e.evaluate(()=>window.actions),[])
   await e.close()
-  console.log('PASS T05 evaluation sticky progress, switch and auto-scroll to next unanswered')
+  console.log(`PASS [${label}] T05 evaluation sticky progress, switch and auto-scroll to next unanswered`)
 
   // D. Copy button + snackbar + floating back-to-top button
   const booksHTML='<!doctype html><html lang="zh"><head><meta charset="utf-8"><title>教材预订</title><style>body{margin:0;font:14px system-ui;min-height:2200px}</style></head><body><div class="ui-jqgrid"><div class="ui-jqgrid-view"><table class="ui-jqgrid-htable"><thead><tr class="ui-jqgrid-labels"><th>教材名称</th><th>ISBN</th></tr></thead></table><table class="ui-jqgrid-btable"><tbody><tr class="jqgrow"><td>数据结构</td><td>978-7-04-058987-0</td></tr><tr class="jqgrow"><td>通信原理</td><td>978-7-115-55847-3</td></tr></tbody></table></div></div><div style="height:1800px"></div></body></html>'
   const b=await newPage(booksHTML,'/jczy/jczy_cxJczyIndex.html')
-  await b.context().grantPermissions(['clipboard-read','clipboard-write'])
+  await b.context().grantPermissions(['clipboard-read','clipboard-write']).catch(()=>{})
   await b.locator('#njupt-miuix h1').waitFor()
   const record=b.locator('.record').first()
   await record.waitFor()
@@ -132,9 +142,38 @@ const gm=`window.GM_getValue=(k,d)=>k==='njupt:usageNotice:1'?true:k==='menuQuie
   await b.locator('#ny-fab-host').getByRole('button',{name:'回到顶部'}).click()
   await b.waitForFunction(()=>window.scrollY<40,null,{timeout:3000})
   await b.close()
-  console.log('PASS T05 copy snackbar and floating back-to-top button')
+  console.log(`PASS [${label}] T05 copy snackbar and floating back-to-top button`)
+
+  // E. T04 component smoke: MiuixTabRow and MiuixBottomSheet
+  const weekHTML='<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人课表查询</title></head><body><form class="form-horizontal">学年<select aria-label="学年"><option>2026-2027</option></select>学期<select aria-label="学期"><option>第二学期</option></select></form>'+table+'</body></html>'
+  const w=await newPage(weekHTML,'/kbcx/xskbcx_cxXskbcxIndex.html')
+  await w.locator('#njupt-miuix h1').waitFor()
+  const tabs=w.locator('.ny-tab-row .m-tab-row__item')
+  await tabs.first().waitFor()
+  assert.equal(await tabs.count(),3)
+  await w.getByRole('button',{name:'日程',exact:true}).click()
+  await w.locator('.agenda').waitFor()
+  await w.getByRole('button',{name:'列表',exact:true}).click()
+  await w.locator('.course-list').waitFor()
+  await w.locator('.clock-options').click()
+  const sheet=w.locator('.m-bottom-sheet__sheet')
+  await sheet.waitFor()
+  assert.match(await sheet.innerText(),/校区作息时间校正/)
+  await w.locator('.m-bottom-sheet__backdrop').click({position:{x:8,y:8}})
+  await sheet.waitFor({state:'detached'})
+  await w.close()
+  console.log(`PASS [${label}] T04 tab row and bottom sheet smoke`)
 
   assert.deepEqual(errors,[])
-  console.log('PASS T05 UX enhancements')
+  console.log(`PASS [${label}] T05 UX enhancements`)
  }finally{await browser.close()}
+}
+
+;(async()=>{
+ await runSuite('chrome',chromium,{
+  executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)
+ })
+ if(process.env.TEST_FIREFOX==='1'||process.env.FIREFOX_PATH){
+  await runSuite('firefox',firefox,{executablePath:process.env.FIREFOX_PATH||undefined})
+ }
 })().catch(e=>{console.error(e);process.exitCode=1})

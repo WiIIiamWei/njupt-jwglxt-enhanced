@@ -1,5 +1,6 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
 const {spawn}=require('node:child_process')
+const firefox=require('./firefox-bin.cjs')
 const {schoolMarkup:markup}=require('./mobile-edge-fixture.cjs')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const runner='<!doctype html><html><body style="margin:0"><iframe width="583" height="1305" style="border:none" src="/course"></iframe></body></html>'
@@ -41,8 +42,8 @@ function test(){
     }catch(err){return report({error:String(err)})}
   })
 }
-let browser
-function done(){clearTimeout(timer);server.closeAllConnections();server.close();browser?.kill()}
+let browser,profile
+function done(){clearTimeout(timer);server.closeAllConnections();server.close();browser?.kill();if(profile)try{fs.rmSync(profile,{recursive:true,force:true})}catch{}}
 const server=http.createServer((req,res)=>{
  if(req.url.startsWith('/result?')){
   const data=JSON.parse(new URL(req.url,'http://localhost').searchParams.get('data'))
@@ -57,7 +58,7 @@ const server=http.createServer((req,res)=>{
 })
 const timer=setTimeout(()=>{process.exitCode=1;console.error('Firefox timeout');done()},17000)
 server.listen(0,'127.0.0.1',()=>{
- const profile=fs.mkdtempSync(path.resolve('fx-test-'))
- browser=spawn('/usr/bin/firefox',['--headless','--width','900','--height','1450','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/'],{stdio:'inherit'})
+ profile=fs.mkdtempSync(path.resolve('fx-test-'))
+ browser=spawn(firefox,['--headless','--width','900','--height','1450','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/'],{stdio:'inherit'})
  browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}})
 })
