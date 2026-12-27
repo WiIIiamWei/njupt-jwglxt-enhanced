@@ -23,8 +23,8 @@
 .month-pills button{border:0;border-radius:10px;padding:6px 11px;background:var(--ny-control);color:var(--ny-body);font:inherit;font-size:12px;cursor:pointer}
 .month-pills button[aria-pressed=true]{background:var(--ny-tint);color:var(--ny-blue);font-weight:600}
 .month-count{margin-left:auto;color:var(--ny-sub);font-size:13px}
-.exam-month-scroll{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;touch-action:pan-x pan-y pinch-zoom}
-.exam-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;min-width:744px}
+.exam-month-scroll{container-type:inline-size}
+.exam-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .weekday-head{text-align:center;font-weight:600;font-size:13px;color:var(--ny-body);padding:4px 0 8px}
 .exam-day{min-height:114px;border-radius:14px;background:var(--ny-subtle);border:1px solid var(--ny-line);padding:8px;display:flex;flex-direction:column;gap:5px;min-width:0;box-sizing:border-box}
 .exam-day.blank{background:transparent;border-color:transparent}
@@ -95,13 +95,31 @@
  .exam-keyword{max-width:none;width:100%;flex-basis:100%}
  .month-stepper strong{min-width:104px;font-size:16px}
  .month-count{margin-left:0}
- .exam-month-grid{min-width:680px}
  .timeline-group{grid-template-columns:86px minmax(0,1fr)}
  .timeline-rail{padding-right:16px}
  .rail-date b{font-size:15px}
  .rail-date span{font-size:11px}
  .timeline-body{padding-left:14px}
  .exam-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+/* Keep the whole week in view, even beside a desktop navigation rail.
+   Narrow cells show the start time. Tapping one reveals the full details. */
+@container (max-width:744px){
+ .exam-month-grid{gap:4px}
+ .exam-day{min-height:78px;padding:5px 3px;border-radius:10px;gap:3px}
+ .day-top{justify-content:center;white-space:nowrap}
+ .day-top :is(em,small),.mini-course :is(b,small){display:none}
+ .is-today .day-top{color:var(--ny-blue);font-weight:700}
+ .mini-course{padding:5px 2px;align-items:center;justify-content:center;min-height:34px;gap:2px}
+ .mini-course::before{content:attr(data-start);font-size:12px;font-weight:650;font-variant-numeric:tabular-nums}
+ .mini-course span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+}
+@container (max-width:500px){
+ .exam-month-grid{gap:2px}
+ .exam-day{padding:4px 1px;min-height:68px}
+ .mini-course{padding-inline:0}
+ .mini-course span{display:none}
+ .mini-course::before{font-size:clamp(10px,3.2cqw,12px);white-space:nowrap}
 }
 .exam-detail{--accent:hsl(var(--course-hue) 70% 52%)}
 .exam-cal-head+.exam-detail{margin-bottom:14px}

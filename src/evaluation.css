@@ -76,7 +76,7 @@
  }
  html[data-ny-shell][data-nybiz=evaluate] body .ui-jqgrid[data-ny-eval-grid] [data-ny-pager]{padding:8px 0!important;font-size:13px}
  html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] [data-ny-pager] :is(.ui-pager-control,.ui-pg-table,.ui-pg-table>tbody){
-   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important
+   display:block!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important
  }
  html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] [data-ny-pager] .ui-pg-table>tbody>tr{
    display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 3px;height:auto!important
@@ -86,9 +86,6 @@
  }
  html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] [data-ny-pager] td:has(>.ui-separator:only-child),
  html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] [data-ny-pager] tr>td:empty:not([data-ny-page-button]){display:none!important}
- html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body [data-ny-eval-grid] [data-ny-pager] .ui-pg-button[data-ny-page-button]{
-   display:grid;place-items:center;width:30px!important;min-width:30px!important;height:32px!important
- }
  html[data-ny-shell][data-nybiz=evaluate] body [data-ny-eval-grid] [data-ny-pager] .ui-paging-info{text-align:center}
  html[data-ny-shell][data-nybiz=evaluate][data-nymx=on] body :is([data-ny-eval-questions]>.panel,#panel_content,#ajaxForm1,.xspj-body,.panel-pjdx,.panel-pjdx>.panel-body){
    box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:100%!important;min-height:0!important;

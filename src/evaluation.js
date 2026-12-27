@@ -254,10 +254,7 @@ export function evaluationPage(){
     progressArea=null
   }
   function mountProgress(area){
-    if(progressHost&&progressArea===area&&progressHost.isConnected){
-      computeProgress()
-      return
-    }
+    if(progressHost&&progressArea===area&&progressHost.isConnected)return
     destroyProgress()
     progressArea=area
     progressHost=document.createElement('div')
@@ -268,7 +265,6 @@ export function evaluationPage(){
     const target=document.createElement('div')
     root.append(css,target)
     area.prepend(progressHost)
-    computeProgress()
     progressApp=createApp({render(){
       const {done,total}=progress.value
       const pct=total?Math.round(done/total*100):0
@@ -303,10 +299,11 @@ export function evaluationPage(){
     if(enabled){
       decorateCourseList()
       const area=document.querySelector('[data-ny-eval-questions]')||document.querySelector('.panel-pjdx')?.parentElement
-      if(area)mountProgress(area)
+      let editable=false
       for(const cell of document.querySelectorAll(groupSelector)){
         const next=describe(cell)
         if(!next)continue
+        if(next.options.some(option=>!option.disabled))editable=true
         const item=mounted.get(cell)
         if(!item?.host.isConnected||!item.sync(next)){
           item?.destroy()
@@ -314,7 +311,11 @@ export function evaluationPage(){
         }
         active.add(cell)
       }
-      computeProgress()
+      // Published reviews have the same question tables, but no rating inputs.
+      if(area&&editable){
+        computeProgress()
+        mountProgress(area)
+      }else destroyProgress()
     }else destroyProgress()
     for(const [cell,item] of mounted)if(!active.has(cell)){
       item.destroy()

@@ -132,7 +132,15 @@ export function mountBusiness({root,topLevel}){
   const renderCalendar=calendarView()
   const renderData=createDataView()
   const renderGrades=gradeView()
-  const gradeMode=ref('table')
+  // On a phone the score column sits beyond the first screen of the wide table.
+  const narrow=matchMedia('(max-width:740px)')
+  const gradeMode=ref(narrow.matches?'cards':'table')
+  function fitGrades(){gradeMode.value=narrow.matches?'cards':'table'}
+  function selectGrades(mode){
+    narrow.removeEventListener('change',fitGrades)
+    gradeMode.value=mode
+  }
+  narrow.addEventListener('change',fitGrades)
   const historical=shallowRef(null)
   const busy=ref(false),unavailable=ref(false)
   function readHistory(){
@@ -278,7 +286,7 @@ export function mountBusiness({root,topLevel}){
         evaluationReview(c.groups).map(line=>h('p',line))))
     }
     const graded=!!(r?.gradeFields?.point||r?.gradeFields?.weighted)
-    const extra=graded&&records?gradeSwitch(gradeMode.value,m=>{gradeMode.value=m}):null
+    const extra=graded&&records?gradeSwitch(gradeMode.value,selectGrades):null
     if(kind==='grade'&&r?.summary){
       const scope=r.incomplete?'本页':r.all?'全部学期':'筛选结果'
       if(r.verifying)tools.push(h('div',{class:'grade-summary'},[
@@ -314,7 +322,7 @@ export function mountBusiness({root,topLevel}){
     ])
   }
   refresh()
-  createApp({render}).mount(target)
+  createApp({render,unmounted(){narrow.removeEventListener('change',fitGrades)}}).mount(target)
   function schedule(){
     clearTimeout(timer)
     timer=setTimeout(refresh,100)

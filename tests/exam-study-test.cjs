@@ -133,6 +133,16 @@ async function fits(page){
     for(const name of ['日历','列表','查看原表格']){
       await button(mh,name).click()
       await fits(m)
+      if(name==='日历'){
+        const month=mh.locator('.exam-month-scroll')
+        assert(await month.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+        const exam=month.locator('.mini-course').last()
+        assert(await exam.getAttribute('aria-label'))
+        assert(await exam.evaluate(el=>getComputedStyle(el,'::before').content!=='none'))
+        await exam.click()
+        await mh.locator('.exam-cal-wrap>.exam-detail').waitFor()
+        await button(mh,'收起').click()
+      }
     }
     await m.close()
     console.log('PASS exam calendar, Beijing time, search, timeline, selection, loading, native query, empty result and mobile')

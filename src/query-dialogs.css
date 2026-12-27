@@ -3,6 +3,15 @@
  html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .modal-dialog{
    width:min(840px,94vw)!important
  }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .modal-dialog{
+   top:50%!important;transform:translateY(-50%)!important;margin-block:0!important
+ }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .table-responsive>.row{margin-inline:0!important}
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark,
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark .bigger-120{
+   color:var(--ny-body)!important;line-height:1.5;overflow-wrap:anywhere
+ }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark .red2{color:var(--ny-danger)!important}
  html[data-ny-shell][data-nymx=on] body .modal[data-ny-class-preview] .modal-dialog{
    width:min(1650px,96vw)!important
  }

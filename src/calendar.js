@@ -249,7 +249,12 @@ export function calendarView() {
     const button=(caption,selected,click)=>h('button',{type:'button','aria-pressed':selected,onClick:click},caption)
     const tile=e=>{
       const id=[e.d,e.from,e.full].join('/')
-      return h('button',{type:'button',key:id,class:'course',style:courseStyle(e.title),'aria-expanded':expanded.value===id,title:e.full,onClick:()=>expanded.value=expanded.value===id?'':id},[
+      function toggleDetail(event){
+        const calendar=event.currentTarget.closest('.calendar-body')
+        expanded.value=expanded.value===id?'':id
+        if(expanded.value)requestAnimationFrame(()=>calendar?.querySelector('.course-detail')?.scrollIntoView({block:'nearest',inline:'nearest'}))
+      }
+      return h('button',{type:'button',key:id,class:'course',style:courseStyle(e.title),'aria-expanded':expanded.value===id,title:e.full,onClick:toggleDetail},[
         h('span',{class:'duration'},period(e)),h('b',e.title),
         h('span',{class:'lesson-time'},format(e.from,e.to)),
         e.room||!model.preview?h('span',{class:'location'},[courseIcon('room'),e.room||'未标明']):null,

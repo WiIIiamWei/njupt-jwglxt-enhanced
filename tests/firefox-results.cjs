@@ -1,6 +1,5 @@
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os')
-const {spawn}=require('node:child_process')
-const firefox=require('./firefox-bin.cjs')
+const http=require('node:http'),fs=require('node:fs')
+const startFirefox=require('./firefox-bin.cjs')
 const {page,course}=require('./results-fixture.cjs')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 function test(){
@@ -11,25 +10,29 @@ function test(){
       const offers=document.querySelector('#offers').contentDocument
       const delay=t=>new Promise(done=>setTimeout(done,t))
       const data=()=>grade.querySelector('.ny-output')?.shadowRoot
-      for(let i=0;i<40&&(!data()?.querySelector('.grade-row')||offers.querySelectorAll('.kc_head').length<10);i++)await delay(150)
+      for(let i=0;i<40&&(data()?.querySelectorAll('.record').length!==9||offers.querySelectorAll('.kc_head').length<10);i++)await delay(150)
       const root=grade.querySelector('#njupt-miuix').shadowRoot
+      const cards=data().querySelectorAll('.record').length===9&&data().querySelectorAll('.rowtitle strong.failed').length===2
+      const wrap=[...data().querySelectorAll('.rowtitle strong')].every(n=>{
+        const rect=n.getBoundingClientRect()
+        return rect.left>=0&&rect.right<=grade.documentElement.clientWidth+1&&n.offsetHeight<48&&n.scrollWidth<=n.clientWidth+1
+      })
+      const list=[...root.querySelectorAll('.grade-switch button')].find(n=>n.textContent.trim()==='列表')
+      list.click()
+      for(let i=0;i<40&&data().querySelectorAll('.grade-row').length!==9;i++)await delay(100)
       const rows=[...data().querySelectorAll('.grade-row')]
-      const metrics={rows:rows.length===9,filled:rows[1].style.getPropertyValue('--ny-fill')==='62.5%',red:rows[3].matches('.failed'),
+      const metrics={cards,wrap,rows:rows.length===9,filled:rows[1]?.style.getPropertyValue('--ny-fill')==='62.5%',red:!!rows[3]?.matches('.failed'),
        queried:grade.defaultView.requests===1,all:root.querySelector('.gpa-main strong').textContent==='2.59',
        noCourseGpa:!offers.querySelector('#njupt-miuix').shadowRoot.querySelector('.grade-summary,.gpa-main,.grade-unavailable')&&!offers.querySelector('iframe[name=ny-gpa-source]'),
        loaded:offers.querySelectorAll('.kc_head').length===10&&offers.defaultView.enroll===0,
        overflow:offers.documentElement.scrollWidth<=offers.documentElement.clientWidth+1,
        prerequisite:offers.querySelectorAll('[data-ny-catalog-part=prerequisite]').length===2}
-      root.querySelector('button[aria-pressed=false]').click()
-      await delay(200)
-      metrics.cards=data().querySelectorAll('.record').length===9&&data().querySelectorAll('.rowtitle strong.failed').length===2
-      metrics.wrap=[...data().querySelectorAll('.rowtitle strong')].every(n=>n.offsetHeight<48&&n.scrollWidth<=n.clientWidth+1)
       report(metrics)
     }catch(err){report({error:String(err)})}
   })
 }
 const runner='<!doctype html><html><body style="margin:0"><iframe id="grade" width="390" height="880" src="/grade"></iframe><iframe id="offers" width="390" height="880" src="/offers"></iframe><script>('+test.toString()+')()</script></body></html>'
-let browser,profile
+let browser
 function done(){clearTimeout(timer);server.closeAllConnections();server.close();browser?.kill()}
 const server=http.createServer((req,res)=>{
  if(req.url.startsWith('/result?')){
@@ -45,7 +48,6 @@ const server=http.createServer((req,res)=>{
 })
 const timer=setTimeout(()=>{process.exitCode=1;console.error('Firefox timeout');done()},17000)
 server.listen(0,'127.0.0.1',()=>{
- profile=fs.mkdtempSync(path.join(os.tmpdir(),'fx-test-'))
- browser=spawn(firefox,['--headless','--width','900','--height','1450','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/'],{stdio:'inherit'})
- browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}try{fs.rmSync(profile,{recursive:true,force:true,maxRetries:15,retryDelay:80})}catch{}})
+ browser=startFirefox('http://127.0.0.1:'+server.address().port+'/')
+ browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}})
 })

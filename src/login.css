@@ -53,7 +53,8 @@
   .sl_log_rt .input-group .form-control:first-child {border-top-left-radius:16px;border-bottom-left-radius:16px}
   .sl_log_rt .input-group .form-control:last-child {border-top-right-radius:16px;border-bottom-right-radius:16px}
   .sl_log_rt .input-group-addon {padding:0 4px 0 16px}
-  .sl_log_rt .form-control::placeholder {color:var(--ny-sub)!important;opacity:1}
+  .sl_log_rt .form-control::placeholder {color:color-mix(in srgb,var(--ny-sub) 70%,var(--ny-text))!important;opacity:1}
+  .sl_log_rt .input-group:has(#yhm,#mm) .input-group-addon img {display:block;margin:auto}
   .sl_log_rt .input-group-addon img[src*="/log_ic0"] {filter:invert(1) brightness(6) invert(1);mix-blend-mode:multiply}
   .sl_log_rt .form-control:autofill {
     -webkit-text-fill-color:var(--ny-text);caret-color:var(--ny-primary);filter:none;

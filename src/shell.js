@@ -53,7 +53,12 @@ export function install(host){
     try{
       const shell=body.attachShadow({mode:'open'})
       const local=document.createElement('style')
-      local.textContent=':host{display:block}.wrap{width:100%;margin:0;padding:22px clamp(16px,2.3vw,52px) 45px;box-sizing:border-box}.surface{display:flow-root;min-width:0}.top{margin-bottom:20px}@media(max-width:640px){.wrap{padding:12px}.top{margin-bottom:12px}}@media print{.top{display:none}.wrap{padding:0}}'
+      local.textContent=`:host{display:block}
+        .wrap{width:100%;margin:0;padding:22px clamp(16px,2.3vw,52px) 45px;box-sizing:border-box}
+        .surface{display:flow-root;min-width:0}.top{margin-bottom:20px}
+        @media(max-width:640px){.wrap{padding:12px}.top{margin-bottom:12px}}
+        @media screen{.wrap{padding-bottom:calc(var(--ny-fab-bottom,24px) + 60px)}}
+        @media print{.top{display:none}.wrap{padding:0}}`
       const box=document.createElement('div')
       box.className='wrap'
       const add=(name,cls)=>{

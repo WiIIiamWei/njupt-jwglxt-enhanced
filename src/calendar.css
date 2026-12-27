@@ -8,6 +8,13 @@
 .seg:not(.ny-tab-row) button[aria-pressed=true]{background:var(--ny-surface);box-shadow:0 1px 6px #19386314;color:var(--ny-blue)}
 .day-filter{overflow:auto;scrollbar-width:thin;margin:14px 0 12px;padding-bottom:4px}
 .day-filter button[aria-pressed=true]{background:var(--ny-primary);color:white}
+@media(max-width:620px){
+ .calendar-body .day-filter{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+ .calendar-body .day-filter button{min-width:0;padding-inline:0;font-size:13px;min-height:38px}
+}
+@media(max-width:360px){
+ .calendar-body .day-filter{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 .week-scroll{overflow-x:auto;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scrollbar-width:thin}
 .week-canvas{display:grid;isolation:isolate;gap:0 5px}
 .weekday,.period{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;color:var(--ny-body);font-size:14px;font-weight:600}

@@ -185,6 +185,14 @@ async function runSuite(label,browserType,launchOptions){
     return slider&&slider.getRootNode().activeElement===slider
   },null,{timeout:3000})
   assert.match(await progressHost.evaluate(el=>el.shadowRoot.textContent),/已完成 3 \/ 5 题/)
+  // Published reviews retain their question tables but contain plain text answers.
+  await e.evaluate(()=>{
+    for(const table of document.querySelectorAll('.table-xspj')){
+      table.querySelector('td:last-child').textContent='已评价'
+    }
+  })
+  await progressHost.waitFor({state:'detached'})
+  assert.equal(await bars.count(),0)
   assert.deepEqual(await e.evaluate(()=>window.actions),[])
   await e.close()
   console.log(`PASS [${label}] T05 evaluation sticky progress, switch and auto-scroll to next unanswered`)
@@ -251,7 +259,7 @@ async function runSuite(label,browserType,launchOptions){
    .ui-jqgrid-btable a,.ui-jqgrid-btable a.clj{text-shadow:0 2px 4px #fff;box-shadow:0 2px 6px #fff;filter:drop-shadow(0 2px 4px #fff)}
    .col-md-4{float:left;width:33.333%;padding:0}
   </style></head><body>
-   <div style="text-align:right"><div class="btn-toolbar"><div class="btn-group" id="but_ancd">
+   <div class="sl_add_btn" style="text-align:right"><div class="btn-toolbar"><div class="btn-group" id="but_ancd">
     <button type="button" class="btn btn-default">申请</button>
     <button type="button" class="btn btn-default">修改</button>
     <button type="button" class="btn btn-default">删除</button>
@@ -301,6 +309,21 @@ async function runSuite(label,browserType,launchOptions){
   const tBtns=await g.locator('#but_ancd .btn').evaluateAll(list=>list.map(n=>{const r=n.getBoundingClientRect();return {x:r.x,right:r.right}}))
   for(let i=1;i<tBtns.length;i++)assert(tBtns[i].x-tBtns[i-1].right>=6,`toolbar button gap ${i} too small: ${tBtns[i].x-tBtns[i-1].right}`)
   if(label==='chrome')await g.screenshot({path:'preview-polish-dark.png',animations:'disabled'})
+  await g.setViewportSize({width:390,height:844})
+  await g.evaluate(()=>{
+    const bar=document.querySelector('.sl_add_btn .btn-toolbar')
+    bar.classList.add('scroll-to-fixed-fixed')
+    bar.style.cssText='position:fixed;top:35px;left:30px;width:360px;z-index:1060'
+    bar.insertAdjacentHTML('afterend','<div style="height:124px;display:flex;width:360px;float:right"></div>')
+    document.querySelector('#gbox_tabGrid').insertAdjacentHTML('beforebegin','<div style="height:1200px"></div>')
+    window.scrollTo(0,document.documentElement.scrollHeight)
+  })
+  await g.locator('.ny-fab.shown').waitFor()
+  const toolbar=g.locator('.sl_add_btn .btn-toolbar')
+  assert((await toolbar.boundingBox()).y<0,'the school toolbar must scroll away with its row')
+  assert.equal(await toolbar.evaluate(n=>n.nextElementSibling.offsetHeight),0)
+  const pager=await g.locator('#pager').boundingBox()
+  assert(pager.y+pager.height<=(await g.locator('.ny-fab.shown').boundingBox()).y,'back to top covers pager')
   await g.close()
   console.log(`PASS [${label}] T04/T05 tab row, bottom sheet Escape, nyTab iframe and UI polish (pager/links/toolbar)`)
 

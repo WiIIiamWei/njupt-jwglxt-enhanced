@@ -230,10 +230,15 @@ export function mountExamView({host}){
             const list=byDay.get(date)||[]
             const dayNum=Number(date.slice(8))
             return h('div',{class:['exam-day',{'has-exams':!!list.length,'is-today':date===today}],key:date},[
-              h('div',{class:'day-top'},[h('span',dayNum+' 日'),date===today?h('em','今天'):list.length?h('small',list.length+' 场'):null]),
+              h('div',{class:'day-top','aria-current':date===today?'date':undefined},[h('span',dayNum+' 日'),date===today?h('em','今天'):list.length?h('small',list.length+' 场'):null]),
               ...list.map(item=>h('button',{
                 type:'button',key:item.id,class:'mini-course',style:courseStyle(item.title),'aria-expanded':expanded.value===item.id,
-                onClick:()=>{expanded.value=expanded.value===item.id?'':item.id}
+                'data-start':item.time.start||'待定',
+                'aria-label':[date,item.time.text,item.title,item.room,item.campus].filter(Boolean).join(' '),
+                onClick:()=>{
+                  expanded.value=expanded.value===item.id?'':item.id
+                  if(expanded.value)requestAnimationFrame(()=>shadow.querySelector('.exam-cal-wrap>.exam-detail')?.scrollIntoView({block:'nearest'}))
+                }
               },[
                 h('b',(item.time.start||'待定')+(item.time.end?' – '+item.time.end:'')),
                 h('span',item.title),

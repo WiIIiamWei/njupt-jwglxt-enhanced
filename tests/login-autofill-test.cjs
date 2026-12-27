@@ -381,6 +381,32 @@ async function runSuite(browserType,launchOptions){
     })
     await latePage.goto(school+'/xtgl/login_slogin.html')
     await latePage.addScriptTag({content:script})
+    for(const colorScheme of ['dark','light']){
+      await latePage.emulateMedia({colorScheme})
+      await latePage.setViewportSize({width:390,height:844})
+      const fields=await latePage.evaluate(()=>{
+        const ctx=document.createElement('canvas').getContext('2d')
+        const luminance=color=>{
+          ctx.fillStyle=color
+          ctx.fillRect(0,0,1,1)
+          const [r,g,b]=ctx.getImageData(0,0,1,1).data
+          const linear=x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4
+          return .2126*linear(r/255)+.7152*linear(g/255)+.0722*linear(b/255)
+        }
+        const center=el=>{const r=el.getBoundingClientRect();return r.y+r.height/2}
+        return Array.from(document.querySelectorAll('#yhm,#mm'),input=>{
+          const group=input.closest('.input-group')
+          const a=luminance(getComputedStyle(input,'::placeholder').color)
+          const b=luminance(getComputedStyle(group).backgroundColor)
+          return {offset:Math.abs(center(input)-center(group.querySelector('img'))),contrast:(Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+        })
+      })
+      assert.equal(fields.length,2)
+      for(const field of fields){
+        assert(field.offset<=1,`${colorScheme} login icon offset ${field.offset}px`)
+        assert(field.contrast>=4.5,`${colorScheme} placeholder contrast ${field.contrast}`)
+      }
+    }
     const late=await latePage.evaluate(()=>window.scanAndFillLogin('B23018888','LatePass!9'))
     assert.deepEqual(late.pairs,[{user:'yhm',pass:'mm'}])
     assert.equal(await latePage.locator('#yhm').inputValue(),'B23018888')

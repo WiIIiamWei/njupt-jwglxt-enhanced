@@ -27,6 +27,16 @@ html[data-ny-shell][data-nymx=on] body :is(.btn-toolbar,.btn-group,#but_ancd,[da
 html[data-ny-shell][data-nymx=on] body :is(.btn-toolbar,.btn-group,#but_ancd,[data-ny-block=actions])>:is(.btn,button,a,input[type=button],input[type=submit],input[type=reset]){
  float:none!important;margin:0!important
 }
+/* The school's scrollToFixed plugin otherwise floats actions over the filters
+   and results. Keep the original buttons in flow and collapse its empty spacer. */
+html[data-ny-shell] body .sl_add_btn .btn-toolbar.scroll-to-fixed-fixed{
+ position:static!important;inset:auto!important;width:auto!important;z-index:auto!important
+}
+html[data-ny-shell] body .sl_add_btn .btn-toolbar.scroll-to-fixed-fixed + div:empty:not([id],[class])[style*="height"]{
+ display:none!important
+}
+html[data-ny-shell] body .sl_add_btn :is(.btn-toolbar,.btn-group)::before,
+html[data-ny-shell] body .sl_add_btn :is(.btn-toolbar,.btn-group)::after{content:none!important}
 html[data-ny-shell][data-nymx=on] body :is(.sl_aff_btn,.sl_bar_btn){
  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;
  background:var(--ny-surface)!important;border:0!important;border-radius:18px!important;

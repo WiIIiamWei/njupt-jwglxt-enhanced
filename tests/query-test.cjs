@@ -117,6 +117,17 @@ const source=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
   await p.locator('.grade-row').nth(8).waitFor()
   await mount('detail')
   await p.locator('.ny-preview-host .grade-row').nth(1).waitFor()
+  await p.locator('[data-ny-score-preview] .table-responsive').evaluate(el=>{
+    el.insertAdjacentHTML('afterbegin','<div class="row"><h5 class="dark" style="color:#333"><span class="bigger-120">课程成绩</span></h5></div>')
+  })
+  await p.emulateMedia({colorScheme:'dark'})
+  const heading=p.locator('[data-ny-score-preview] h5.dark .bigger-120')
+  assert.equal((await heading.evaluate(palette))[1],'rgb(217, 217, 217)')
+  assert(await p.locator('[data-ny-score-preview] .modal-dialog').evaluate(el=>{
+    const r=el.getBoundingClientRect()
+    return Math.abs(r.y+r.height/2-innerHeight/2)<=1
+  }))
+  await p.emulateMedia({colorScheme:'light'})
   assert.equal(await p.locator('.ny-preview-host .grade-row.failed').count(),1)
   assert.equal(await p.locator('.ny-preview-host .grade-summary').count(),0)
   assert(!await p.locator('#subtab').isVisible())

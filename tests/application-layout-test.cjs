@@ -47,6 +47,15 @@ async function test(){
  const mobile=await geometry()
  assert(mobile.every(c=>c.gap>=18))
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+ // The live page uses an empty leading panel and sibling body/footer elements.
+ const liveCard=disabled=>'<div class="xm_block"><div class="panel"></div><div class="panel-body"><h4>教学项目</h4>已报信息</div><div class="panel-footer clearfix"><span class="col-xs-6">报名学年:2026-2027</span><span class="col-xs-6">报名学期: 1</span><button type="button" class="btn '+(disabled?'btn-default disabled':'btn-primary btn-xmbm')+'">报 名</button></div></div>'
+ await visit('jxrwxmbm_cxJxrwxmbmIndex','教学项目报名','<div class="row">'+liveCard(false)+liveCard(true)+'</div>')
+ const footers=page.locator('[data-ny-project] .panel-footer')
+ assert.equal(await footers.count(),2)
+ assert(await footers.evaluateAll(nodes=>nodes.every(n=>{
+   const [year,term,button]=Array.from(n.children,el=>el.getBoundingClientRect())
+   return n.parentNode.querySelector('.panel').offsetHeight===0&&year.bottom<=term.top&&year.right+5<=button.left&&year.height<30
+ })))
  await page.setViewportSize({width:1730,height:970})
  await visit('xskcthsq_cxXskcthIndex','校内课程替代申请','<button id="apply" class="btn-primary">申请</button>')
  const side=(id,title,options)=>'<div class="col-md-6"><b>'+title+'</b><div class="cols"><input placeholder="全部开课部门"><input placeholder="全部课程类别"><input placeholder="全部课程归属"><input placeholder="按课程代码或名称模糊查询"></div><div class="form-group"><label class="control-label">类型</label><div class="col-sm-8">'+options.map((option,i)=>'<label class="radio-inline"><input type=radio name="'+id+'" value="'+i+'" '+(i===1?'checked':'')+'><span>'+option+'</span></label>').join('')+'</div><button type=button class="btn-primary">查询</button></div>'+grid('', ['选择','课程号','课程名称','学分','课程性质','开课学期'],[['<input type=checkbox>','001','大学物理（上）','3','必修','第一学期'],['<input type=checkbox>','002','程序设计基础','2','必修','第一学期']])+'</div>'

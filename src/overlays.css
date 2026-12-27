@@ -10,6 +10,7 @@
 .ny-search-wrap{display:contents}
 @media(max-width:740px){
   html[data-nymx=on][data-nyhome=desk]{--m-snackbar-inset-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  html[data-nymx=on][data-ny-shell]{--ny-fab-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:1040px){
   html[data-nymx=on]:is([data-nybiz=course],[data-ny-retake]){--ny-fab-bottom:84px}

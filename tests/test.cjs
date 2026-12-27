@@ -445,6 +445,16 @@ const sample='<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="v
  await check('个人课表查询','week',form+printTable)
  assert.equal(await p.locator('.course').count(),16)
  await savePDF('timetable-sample.pdf')
+ await p.setViewportSize({width:390,height:844})
+ const days=p.locator('.calendar-body .day-filter')
+ assert.equal(await days.locator('button').count(),8)
+ assert(await days.evaluate(n=>n.scrollWidth<=n.clientWidth+1))
+ await p.locator('.week-canvas button.course').last().click()
+ await p.waitForFunction(()=>{
+   const el=document.querySelector('.ny-output')?.shadowRoot?.querySelector('.course-detail')
+   const r=el?.getBoundingClientRect()
+   return r&&r.top>=-1&&r.bottom<=innerHeight+1
+ })
  console.log('PASS full print sample, overlapping lanes, 12th period, and other courses')
  console.log('PASS 12 period schedule, 15 minute break, wheel, list data join and sortable view')
  await p.setViewportSize({width:1190,height:630})

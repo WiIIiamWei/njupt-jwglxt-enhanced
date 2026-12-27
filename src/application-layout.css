@@ -15,6 +15,17 @@ html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] >
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > [data-ny-project-part=last]{
  border-top:1px solid var(--ny-line)!important;background:var(--ny-subtle)!important
 }
+/* The live project card has two Bootstrap half-width spans and a floated button. */
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]>.panel:empty{display:none!important}
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center
+}
+[data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn)::before,
+[data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn)::after{content:none}
+[data-ny-project]>.panel-footer:has(>.btn)>span.col-xs-6{
+ grid-column:1;width:auto!important;min-width:0;padding:0!important;float:none!important;line-height:1.5
+}
+[data-ny-project]>.panel-footer:has(>span.col-xs-6)>.btn{grid-column:2;grid-row:1 / span 2}
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] :is(h3,h4,.panel-title){
  font-size:18px!important;line-height:1.45!important;font-weight:600!important;margin-block:0 8px!important
 }
