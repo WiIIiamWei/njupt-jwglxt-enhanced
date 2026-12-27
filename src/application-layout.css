@@ -1,8 +1,8 @@
 @media screen{
 /* Keep the project summary and its footer on one surface. */
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]{
- background:var(--ny-surface)!important;border-radius:21px!important;border:0!important;overflow:hidden!important;
- box-shadow:0 3px 15px #18365606!important;height:auto!important;min-width:0;
+ background:var(--ny-surface)!important;border-radius:20px!important;border:0!important;overflow:hidden!important;
+ box-shadow:none!important;height:auto!important;min-width:0;
  margin-block:0!important;padding:0!important;box-sizing:border-box;display:flow-root
 }
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] [data-ny-project-part]{
@@ -15,11 +15,28 @@ html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] >
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] > [data-ny-project-part=last]{
  border-top:1px solid var(--ny-line)!important;background:var(--ny-subtle)!important
 }
+/* The live project card has two Bootstrap half-width spans and a floated button. */
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]>.panel:empty{display:none!important}
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center
+}
+[data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn)::before,
+[data-ny-project]>.panel-footer:has(>span.col-xs-6):has(>.btn)::after{content:none}
+[data-ny-project]>.panel-footer:has(>.btn)>span.col-xs-6{
+ grid-column:1;width:auto!important;min-width:0;padding:0!important;float:none!important;line-height:1.5
+}
+[data-ny-project]>.panel-footer:has(>span.col-xs-6)>.btn{grid-column:2;grid-row:1 / span 2}
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-project] :is(h3,h4,.panel-title){
  font-size:18px!important;line-height:1.45!important;font-weight:600!important;margin-block:0 8px!important
 }
 html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]{
- height:auto!important;min-height:0!important;display:flow-root;clear:both
+ height:auto!important;min-height:0!important;clear:both;margin-inline:0!important;
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))!important;gap:16px!important
+}
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]::before,
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]::after{display:none!important}
+html[data-ny-shell][data-nymx=on][data-ny-registration] body [data-ny-projects]>:not(script,style,input){
+ width:100%!important;max-width:none!important;float:none!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important
 }
 html[data-ny-shell][data-nymx=on][data-ny-registration] body :is([data-ny-result-start],[data-ny-project-results]){
  clear:both!important;position:relative!important;top:auto!important;margin-top:22px!important
@@ -62,7 +79,7 @@ html[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]{
  border-radius:50%!important;border:2px solid var(--ny-outline)!important;background:var(--ny-surface)!important;box-shadow:none!important;vertical-align:middle!important
 }
 html[data-ny-shell][data-nymx=on] body input[type=radio][data-ny-app-radio]:checked{
- background:radial-gradient(circle at center,white 0 3.5px,#2778f5 4px)!important;border-color:#2778f5!important;box-shadow:none!important
+ background:radial-gradient(circle at center,white 0 3.5px,var(--ny-primary) 4px)!important;border-color:var(--ny-primary)!important;box-shadow:none!important
 }
 html[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] input[data-ny-app-radio]{margin-inline:8px 6px!important}
 html[data-ny-shell][data-nymx=on] body [data-ny-radio-set=inline] label[data-ny-app-choice=linked]{display:inline-flex;align-items:center;min-height:32px}
@@ -78,7 +95,7 @@ html[data-ny-shell][data-ny-substitution] body .modal[data-ny-dialog=data] .moda
  }
 }
 /* Let controls determine row height, including Chosen, Select2 and Miuix. */
-html[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"]){
+html[data-ny-shell][data-nymx=on][data-ny-grade-change] body [data-ny-query-line=row]:not(.hide,.hidden,[hidden],[style*="display: none"],[style*="display:none"],[data-ny-extra-field]:not([data-ny-extra-shown])){
  display:grid!important;grid-template-columns:minmax(72px,5.5em) minmax(0,1fr);align-items:center!important;
  column-gap:13px;min-height:40px!important;height:auto!important;max-height:none!important;
  width:100%!important;min-width:0;box-sizing:border-box;margin:0 0 9px!important;padding:0!important;float:none!important

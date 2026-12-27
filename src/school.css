@@ -1,5 +1,5 @@
 @media screen {
-html[data-nymx=on] [data-nyapps]{background:var(--ny-surface);border-radius:22px!important;box-shadow:0 4px 20px #2337540a!important}
+html[data-nymx=on] [data-nyapps]{background:var(--ny-surface);border-radius:20px!important;box-shadow:none!important}
 html[data-nymx=on] [data-nyapps] :is(h2,h3,h4,h5,.title,.panel-title){font-weight:600;color:var(--ny-text)}
 html[data-nymx=on] [data-nyapps] li a{border-radius:16px!important}
 html[data-nymx=on] [data-nyapps] li a:is(:hover,:focus-visible){background-color:var(--ny-tint)!important;color:var(--ny-blue)!important;text-decoration:none}
@@ -10,7 +10,7 @@ html[data-nymx=on] :is(body,.btn,.form-control,.ui-jqgrid,.ui-widget,.modal-cont
  font-family:"MiSans","HarmonyOS Sans SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif!important
 }
 html[data-nymx=on] :is(.panel,.modal-content,.ui-dialog,.popover,.bootstrap-dialog .modal-content,.sl_mod,.searchbox,.tab-content.panel-body){
- background-color:var(--ny-surface);border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:0 3px 14px #22365206!important
+ background-color:var(--ny-surface);border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none!important
 }
 html[data-nymx=on] :is(.panel-default,.panel-info,.panel-primary)>.panel-heading,
 html[data-nymx=on] :is(.modal-header,.ui-dialog-titlebar,.sl_mod .sl_title){
@@ -33,7 +33,7 @@ html[data-nymx=on] :is(.navbar-nav,.nav_ul,#cdNav):not(.navbar-right)>li.dropdow
  color:var(--ny-blue)!important;background:var(--ny-tint)!important
 }
 html[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav,.btn-group) .dropdown-menu{
- background:var(--ny-surface)!important;padding:7px;border:1px solid var(--ny-line)!important;border-radius:16px!important;box-shadow:0 10px 35px #2337541c!important
+ background:var(--ny-surface)!important;padding:7px;border:1px solid var(--ny-line)!important;border-radius:16px!important;box-shadow:0 10px 40px #0000002e!important
 }
 html[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.disabled,.active)>a{
  border-radius:11px;color:var(--ny-text);padding:9px 14px;background-color:transparent
@@ -42,7 +42,7 @@ html[data-nymx=on] :is(.navbar,.nav,.navbar-nav,#cdNav) .dropdown-menu>li:not(.d
  background:var(--ny-tint)!important;color:var(--ny-blue)!important
 }
 html[data-nymx=on][data-nyhome] :is(.index_grxx,.index_wdyy,.index_rctx,.index_xl,.index_gg,.index_kbcx,.index_news,.index_card,.index-box,.index_box,.index_panel,.index-panel,.content-box,.con-box,.index_zx,.index_xx,.index_kb,.index_tzgg,.index_ks,.index_xxts,.index_wdyy ul li a:hover,.index_wdyy .title,.index_content .panel){
- border-radius:19px!important;border-color:var(--ny-line)!important;box-shadow:0 3px 16px #1f365908
+ border-radius:18px!important;border-color:var(--ny-line)!important;box-shadow:none
 }
 html[data-nymx=on][data-nyhome] :is(.index_wdyy,.index_grxx,.index-box,.index_box,.index_card,.index_panel,.index-panel,.index_content,.panel) a:hover{color:var(--ny-blue)}
 html[data-nymx=on][data-nyhome] :is(.footer,.footer_jw,.footer_index){background:var(--ny-rail)!important;color:var(--ny-sub)!important}
@@ -51,7 +51,7 @@ html[data-nymx=on] :is(.btn,.ui-button,.pagination>li>a,.pagination>li>span){bor
 html[data-nymx=on] :is(.btn-primary,.pagination>.active>a,.pagination>.active>span){
  background:var(--ny-primary)!important;color:white!important;border-color:var(--ny-primary)!important
 }
-html[data-nymx=on] .btn-primary:not(:disabled):hover{background:#135dd2!important}
+html[data-nymx=on] .btn-primary:not(:disabled):hover{filter:brightness(.95)}
 html[data-nymx=on] .btn-default:not(.active,.disabled,:disabled){
  color:var(--ny-body)!important;border-color:var(--ny-line)!important;background:var(--ny-control)!important
 }
@@ -62,7 +62,7 @@ html[data-nymx=on] :is(.form-control,.chosen-container-single .chosen-single,.se
 html[data-nymx=on] :is(.form-control,.select2-selection,.chosen-single):not(:disabled,[readonly],.error,.is-invalid,.has-error *){
  border-color:var(--ny-line);background-color:var(--ny-subtle)
 }
-html[data-nymx=on] .form-control:not(.has-error *):focus{border-color:var(--ny-blue);box-shadow:0 0 0 2px #3482ff22!important}
+html[data-nymx=on] .form-control:not(.has-error *):focus{border-color:var(--ny-primary);box-shadow:inset 0 0 0 1px var(--ny-primary)!important}
 html[data-nymx=on] input:is([type=checkbox],[type=radio]){accent-color:var(--ny-blue)}
 html[data-nymx=on] :is(.ui-jqgrid,.ui-jqgrid .ui-jqgrid-pager,.ui-jqgrid .ui-jqgrid-hdiv,.table-bordered,.table-bordered>tbody>tr>td,.table-bordered>thead>tr>th,.ui-jqgrid .ui-jqgrid-htable th,.ui-jqgrid tr.jqgrow td){border-color:var(--ny-line)!important}
 html[data-nymx=on] :is(.table,.ui-jqgrid-htable)>thead>tr>th:not([style*="background"],.danger,.warning,.success),

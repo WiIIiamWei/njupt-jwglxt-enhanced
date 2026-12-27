@@ -1,7 +1,8 @@
 import {createApp,h,ref,shallowRef} from 'vue'
-import {MiuixSlider} from 'miuix-vue'
+import {MiuixSlider,MiuixSwitch,MiuixProgressIndicator} from 'miuix-vue'
 import theme from 'miuix-vue/style.css'
 import sliderStyle from './evaluation-slider.css'
+import progressStyle from './evaluation-progress.css'
 import pageStyle from './evaluation.css'
 
 const text=n=>String(n?.textContent||'').replace(/\s+/g,' ').trim()
@@ -35,7 +36,7 @@ function describe(container){
   return {options,name:name||'评价选项',selected:options.findIndex(o=>o.input.checked)}
 }
 
-function mountSlider(container,initial){
+function mountSlider(container,initial,onRated){
   const host=document.createElement('div')
   host.className='ny-eval-scale'
   const root=host.attachShadow({mode:'open'})
@@ -67,8 +68,10 @@ function mountSlider(container,initial){
     if(!next||!sameOptions(next))return
     // A single activation preserves the original form, validation, scoring and
     // delegated handlers. Never infer an answer or click a save/submit button.
-    if(!option.input.checked)option.input.click()
+    let changed=false
+    if(!option.input.checked){option.input.click();changed=true}
     sync(describe(container))
+    if(changed)onRated?.(container)
   }
   function begin(event){
     if(!event.target.closest('.m-slider')||state.value.options.every(o=>o.disabled))return
@@ -202,8 +205,91 @@ function decorateCourseList(){
 export function evaluationPage(){
   let sheet
   const mounted=new Map()
+  const autoKey='njupt:evalAutoNext'
+  let savedAuto=false
+  try{savedAuto=localStorage.getItem(autoKey)==='1'}catch{}
+  const autoNext=ref(savedAuto)
+  const progress=ref({done:0,total:0})
+  let progressHost=null,progressApp=null,progressArea=null
+  function computeProgress(){
+    let total=0,done=0
+    for(const cell of document.querySelectorAll(groupSelector)){
+      const info=describe(cell)
+      if(!info)continue
+      total++
+      if(info.selected>=0)done++
+    }
+    if(progress.value.done!==done||progress.value.total!==total)progress.value={done,total}
+    return {done,total}
+  }
+  function findNext(from){
+    const list=[]
+    for(const cell of document.querySelectorAll(groupSelector)){
+      const info=describe(cell)
+      if(info)list.push({cell,selected:info.selected})
+    }
+    const index=list.findIndex(item=>item.cell===from)
+    const after=index>=0?list.slice(index+1).concat(list.slice(0,index)):list
+    return after.find(item=>item.selected<0)?.cell||null
+  }
+  function jumpTo(cell){
+    if(!cell?.isConnected)return
+    const target=cell.closest('tr,.question,.pj-item,.pjzb-item,[data-evaluation-question]')||cell
+    target.scrollIntoView({block:'center',behavior:'smooth'})
+    target.classList.add('ny-jump')
+    setTimeout(()=>target.classList.remove('ny-jump'),1600)
+    const slider=cell.querySelector('.ny-eval-scale')?.shadowRoot?.querySelector('[role=slider]')
+    if(slider)slider.focus({preventScroll:true})
+  }
+  function onRated(container){
+    computeProgress()
+    if(!autoNext.value)return
+    const next=findNext(container)
+    if(next)jumpTo(next)
+  }
+  function destroyProgress(){
+    if(progressApp){try{progressApp.unmount()}catch{};progressApp=null}
+    progressHost?.remove()
+    progressHost=null
+    progressArea=null
+  }
+  function mountProgress(area){
+    if(progressHost&&progressArea===area&&progressHost.isConnected)return
+    destroyProgress()
+    progressArea=area
+    progressHost=document.createElement('div')
+    progressHost.className='ny-eval-progress-host'
+    const root=progressHost.attachShadow({mode:'open'})
+    const css=document.createElement('style')
+    css.textContent=theme+'\n'+progressStyle
+    const target=document.createElement('div')
+    root.append(css,target)
+    area.prepend(progressHost)
+    progressApp=createApp({render(){
+      const {done,total}=progress.value
+      const pct=total?Math.round(done/total*100):0
+      return h('div',{class:'eval-progress-card'},[
+        h('div',{class:'eval-progress-head'},[
+          h('b','评教进度'),
+          h('small',`已完成 ${done} / ${total} 题${total?` · ${pct}%`:''}`)
+        ]),
+        h(MiuixProgressIndicator,{type:'linear',size:8,progress:total?done/total:0,'aria-label':'评教进度','aria-valuetext':`已完成 ${done} / ${total} 题`}),
+        h('div',{class:'eval-auto-next'},[
+          h('span',[h('b','评分后自动滚至下一未选题'),h('small','仅在你手动评分后生效，不代填、不自动保存或提交')]),
+          h(MiuixSwitch,{modelValue:autoNext.value,'aria-label':'评分后自动滚至下一未选题','onUpdate:modelValue':v=>{
+            autoNext.value=v
+            try{localStorage.setItem(autoKey,v?'1':'0')}catch{}
+          }})
+        ])
+      ])
+    }})
+    progressApp.mount(target)
+  }
   return enabled=>{
-    if(!enabled&&!mounted.size)return
+    if(!enabled&&!mounted.size){
+      destroyProgress()
+      return
+    }
     if(!sheet){
       sheet=document.createElement('style')
       sheet.textContent=pageStyle
@@ -212,17 +298,25 @@ export function evaluationPage(){
     const active=new Set()
     if(enabled){
       decorateCourseList()
+      const area=document.querySelector('[data-ny-eval-questions]')||document.querySelector('.panel-pjdx')?.parentElement
+      let editable=false
       for(const cell of document.querySelectorAll(groupSelector)){
         const next=describe(cell)
         if(!next)continue
+        if(next.options.some(option=>!option.disabled))editable=true
         const item=mounted.get(cell)
         if(!item?.host.isConnected||!item.sync(next)){
           item?.destroy()
-          mounted.set(cell,mountSlider(cell,next))
+          mounted.set(cell,mountSlider(cell,next,onRated))
         }
         active.add(cell)
       }
-    }
+      // Published reviews have the same question tables, but no rating inputs.
+      if(area&&editable){
+        computeProgress()
+        mountProgress(area)
+      }else destroyProgress()
+    }else destroyProgress()
     for(const [cell,item] of mounted)if(!active.has(cell)){
       item.destroy()
       mounted.delete(cell)

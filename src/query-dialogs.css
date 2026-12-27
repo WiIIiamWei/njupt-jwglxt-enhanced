@@ -3,6 +3,15 @@
  html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .modal-dialog{
    width:min(840px,94vw)!important
  }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .modal-dialog{
+   top:50%!important;transform:translateY(-50%)!important;margin-block:0!important
+ }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] .table-responsive>.row{margin-inline:0!important}
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark,
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark .bigger-120{
+   color:var(--ny-body)!important;line-height:1.5;overflow-wrap:anywhere
+ }
+ html[data-ny-shell][data-nymx=on] body .modal[data-ny-score-preview] h5.dark .red2{color:var(--ny-danger)!important}
  html[data-ny-shell][data-nymx=on] body .modal[data-ny-class-preview] .modal-dialog{
    width:min(1650px,96vw)!important
  }
@@ -123,7 +132,7 @@
  }
  html[data-ny-shell] body [data-ny-custom-query] #selectUl label.college_li{background:var(--ny-tint)!important;color:var(--ny-blue)!important}
  html[data-ny-shell] body [data-ny-custom-query] label.college_li span{color:inherit!important;white-space:normal!important}
- html[data-ny-shell] body [data-ny-custom-query] label.college_li:is(:focus-within,:hover,.active,.selected){box-shadow:inset 0 0 0 2px #4284ef!important}
+ html[data-ny-shell] body [data-ny-custom-query] label.college_li:is(:focus-within,:hover,.active,.selected){box-shadow:inset 0 0 0 2px var(--ny-primary)!important}
  @media(max-width:760px){
    html[data-ny-shell][data-nymx=on] body [data-ny-custom-query] .dy-box{grid-template-columns:minmax(0,1fr);gap:10px}
    html[data-ny-shell] body [data-ny-custom-query] .dy-box :is(#selectUl,#unselectUl){height:auto!important;min-height:74px!important;max-height:34dvh}

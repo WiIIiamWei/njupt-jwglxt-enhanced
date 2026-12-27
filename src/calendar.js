@@ -7,6 +7,7 @@ import {readPeriods,scheduleEditor,courseStyle} from './periods.js'
 import {supplementalRows,extrasTable} from './extras.js'
 import { h, ref } from 'vue'
 import { MiuixCard } from 'miuix-vue'
+import {SegmentedTabRow,copyText} from './miuix-helpers.js'
 
 const days = ['周一','周二','周三','周四','周五','周六','周日']
 const tidy = value => (value || '').replace(/\s+/g,' ').trim()
@@ -248,7 +249,12 @@ export function calendarView() {
     const button=(caption,selected,click)=>h('button',{type:'button','aria-pressed':selected,onClick:click},caption)
     const tile=e=>{
       const id=[e.d,e.from,e.full].join('/')
-      return h('button',{type:'button',key:id,class:'course',style:courseStyle(e.title),'aria-expanded':expanded.value===id,title:e.full,onClick:()=>expanded.value=expanded.value===id?'':id},[
+      function toggleDetail(event){
+        const calendar=event.currentTarget.closest('.calendar-body')
+        expanded.value=expanded.value===id?'':id
+        if(expanded.value)requestAnimationFrame(()=>calendar?.querySelector('.course-detail')?.scrollIntoView({block:'nearest',inline:'nearest'}))
+      }
+      return h('button',{type:'button',key:id,class:'course',style:courseStyle(e.title),'aria-expanded':expanded.value===id,title:e.full,onClick:toggleDetail},[
         h('span',{class:'duration'},period(e)),h('b',e.title),
         h('span',{class:'lesson-time'},format(e.from,e.to)),
         e.room||!model.preview?h('span',{class:'location'},[courseIcon('room'),e.room||'未标明']):null,
@@ -288,7 +294,12 @@ export function calendarView() {
     }
     const choices=[...new Set(model.events.flatMap(e=>e.weeks.match(/\d+/g)||[]).map(Number).filter(n=>n>0&&n<=30))]
     const controls=h('div',{class:'cal-controls'},[
-      h('div',{class:'seg'},[button('周历',!showList.value&&!agenda.value,()=>{showList.value=false;agenda.value=false}),button('日程',!showList.value&&agenda.value,()=>{showList.value=false;agenda.value=true}),button('列表',showList.value,()=>showList.value=true)]),
+      h(SegmentedTabRow,{
+        ariaLabel:'课表视图',
+        tabs:['周历','日程','列表'],
+        modelValue:showList.value?2:agenda.value?1:0,
+        'onUpdate:modelValue':i=>{showList.value=i===2;agenda.value=i===1}
+      }),
       model.selectedWeek?h('span',{class:'data-week'},'第 '+model.selectedWeek+' 教学周'):choices.length?h(Choice,{label:'按教学周筛选',index:week.value,items:[{text:'全部教学周'},...Array.from({length:Math.max(20,...choices)},(_,i)=>({text:'第 '+(i+1)+' 周'}))],onSelect:i=>week.value=i}):null,
       schedule.setting,print(model,week.value,happens),
       h('span',{class:'cal-stat'},events.length+' 个课程安排')
@@ -296,6 +307,7 @@ export function calendarView() {
     const detail=current?h('div',{class:'course-detail',style:courseStyle(current.title)},[
       h('b',days[current.d]+'　'+period(current)+'　'+current.title),
       h('div',current.lines.slice(1).join('　')),
+      h('button',{type:'button',class:'copy-course',onClick:()=>copyText([days[current.d],period(current),current.title,...current.lines.slice(1)].filter(Boolean).join(' '),'课程信息')},'复制课程信息'),
       ...current.links.map(el=>h('button',{type:'button',onClick:()=>el.isConnected&&el.click()},tidy(el.textContent)||el.title||'查看课程')),
       h('button',{type:'button',onClick:()=>expanded.value=''},'收起')
     ]):null

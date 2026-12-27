@@ -1,0 +1,14 @@
+:host{display:block;flex:1 0 100%;width:100%;min-width:0}
+.collapse-card{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;padding:12px 14px;border-radius:16px;background:var(--ny-surface);border:1px solid var(--ny-line);font:14px/1.5 MiSans,"HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ny-text);box-sizing:border-box}
+.collapse-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.collapse-head strong{font-size:14px;font-weight:600}
+.collapse-head small{color:var(--ny-sub);font-size:12px}
+.collapse-head .m-button{margin-left:auto;min-height:34px;padding:7px 14px;font-size:13px;border-radius:12px;background:var(--ny-tint);color:var(--ny-blue)}
+.collapse-chips{display:flex;flex-wrap:wrap;gap:7px}
+.collapse-chips .chip{display:inline-flex;align-items:center;gap:6px;border:0;padding:5px 10px;border-radius:999px;background:var(--ny-control);color:var(--ny-text);font:inherit;font-size:12px;font-weight:500;cursor:pointer;max-width:100%;text-align:left}
+.collapse-chips .chip em{font-style:normal;color:var(--ny-sub);flex:none}
+.collapse-chips .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.collapse-chips .chip i{font-style:normal;color:var(--ny-sub);font-size:14px;line-height:1;flex:none}
+.collapse-chips .chip:hover{background:var(--ny-danger-bg);color:var(--ny-danger)}
+.collapse-chips .chip:hover em,.collapse-chips .chip:hover i{color:inherit}
+@media(max-width:560px){.collapse-card{padding:10px 12px}.collapse-head .m-button{width:100%;margin-left:0}}

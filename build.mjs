@@ -9,10 +9,10 @@ const result=await build({
   define:{'process.env.NODE_ENV':'"production"',__VUE_OPTIONS_API__:'true',__VUE_PROD_DEVTOOLS__:'false',__VUE_PROD_HYDRATION_MISMATCH_DETAILS__:'false'},
   plugins:[{name:'shadow-theme',setup(build){
     build.onLoad({filter:/miuix-vue\.css$/},({path})=>{
-      // Apply the library palette in every shadow root, including dialogs mounted later.
-      const contents=read(path).replaceAll(':root',':host')
-        .replace(/\.m-theme-dark(\{[^}]+\})/,'@media screen and (prefers-color-scheme: dark){:host$1}')
-      if(!contents.includes('dark){:host{'))throw Error('miuix-vue dark palette changed')
+      // Apply the library palette both at document :root (for Teleported overlays) and in every shadow root.
+      const contents=read(path).replaceAll(':root',':root,:host')
+        .replace(/\.m-theme-dark(\{[^}]+\})/,'@media screen and (prefers-color-scheme: dark){:root,:host$1}')
+      if(!contents.includes('dark){:root,:host{'))throw Error('miuix-vue dark palette changed')
       return {contents,loader:'text'}
     })
     build.onLoad({filter:/miuix-vue\.js$/},({path})=>{

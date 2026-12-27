@@ -1,5 +1,7 @@
 import {Choice} from './choices.js'
 import {h,ref} from 'vue'
+import {MiuixBottomSheet,MiuixButton} from 'miuix-vue'
+import {DialogBody} from './miuix-helpers.js'
 
 // A page-supplied range always takes precedence over the editable example.
 const sample=[
@@ -79,16 +81,25 @@ export function scheduleEditor(){
       overrides.value=next
       editing.value=false
     }
-    const editor=editing.value?h('div',{class:'time-editor'},[
-      h('p','按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。'),
-      ...draft.value.map((t,i)=>h('div',{class:'time-row'},[
-        h('b','第 '+(i+1)+' 节'),
-        h(Choice,{label:'第'+(i+1)+'节分段',index:t.section,items:parts.map(text=>({text})),onSelect:i=>t.section=i}),
-        ...['start','end'].map((k,n)=>h('input',{type:'time','aria-label':'第'+(i+1)+'节'+(n?'下课':'上课'),value:t[k],onInput:e=>t[k]=e.target.value}))
-      ])),message.value?h('p',{role:'alert'},message.value):null,
-      h('button',{type:'button',onClick:()=>save(false)},'保存时间'),
-      h('button',{type:'button',onClick:()=>save(true)},'清除本地校正')
-    ]):null
+    const editor=h(MiuixBottomSheet,{
+      modelValue:editing.value,
+      title:'校区作息时间校正',
+      'onUpdate:modelValue':v=>{if(!v)editing.value=false}
+    },{
+      default:()=>h(DialogBody,{className:'time-sheet',dialogLabel:'校区作息时间校正',onDismiss:()=>{editing.value=false}},()=>[
+        h('p',{class:'time-sheet-tip'},'按校区实际作息校正。仅改动的节次保存在本机，未改动的节次优先使用教务课表。'),
+        h('div',{class:'time-sheet-list'},draft.value.map((t,i)=>h('div',{class:'time-row',key:i},[
+          h('b','第 '+(i+1)+' 节'),
+          h(Choice,{label:'第'+(i+1)+'节分段',index:t.section,items:parts.map(text=>({text})),onSelect:j=>t.section=j}),
+          h('div',{class:'time-inputs'},['start','end'].map((k,n)=>h('input',{type:'time','aria-label':'第'+(i+1)+'节'+(n?'下课':'上课'),value:t[k],onInput:e=>t[k]=e.target.value})))
+        ]))),
+        message.value?h('p',{role:'alert'},message.value):null,
+        h('div',{class:'time-sheet-actions'},[
+          h(MiuixButton,{type:'primary',onClick:()=>save(false)},()=>'保存时间'),
+          h(MiuixButton,{onClick:()=>save(true)},()=>'清除本地校正')
+        ])
+      ])
+    })
     return {timeline,format,setting,editor,parts}
   }
 }

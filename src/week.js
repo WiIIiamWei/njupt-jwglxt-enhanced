@@ -5,12 +5,23 @@ import {semesterStart} from './semester.js'
 import {h,ref,shallowRef} from 'vue'
 import {MiuixCard as Card,MiuixButton as Button} from 'miuix-vue'
 import {parseTimetable} from './calendar.js'
-import {courseStyle,scheduleEditor} from './periods.js'
+import {courseStyle,scheduleEditor,timeTokens} from './periods.js'
 import {courseIcon} from './course-fields.js'
 
 const days=['周一','周二','周三','周四','周五','周六','周日']
 const dayMs=86400000
 const chinaDay=()=>Math.floor((Date.now()+8*3600000)/dayMs)
+const chinaMinutes=()=>Math.floor((Date.now()+8*3600000)%dayMs/60000)
+const clockMinutes=text=>Number(text.slice(0,2))*60+Number(text.slice(3))
+function courseStatus(e,active,now){
+  if(e.d!==active)return null
+  const tokens=timeTokens(e.time)
+  if(tokens.length<2)return null
+  const start=clockMinutes(tokens[0]),end=clockMinutes(tokens[1])
+  if(now>=start&&now<end)return {label:'正在上课',tone:'live'}
+  if(now<start&&start-now<=120)return {label:'即将开始 · '+(start-now)+' 分钟后',tone:'soon'}
+  return null
+}
 const monday=day=>day-((day+3)%7)
 const dateText=n=>{
   const date=new Date(n*dayMs)
@@ -92,7 +103,7 @@ function sourceURL(items){
   return schoolSite?new URL('kbcx/xskbcx_cxXskbcxIndex.html',siteRoot).href:null
 }
 export function dashboard(root,items,go){
-  const today=ref(chinaDay()),selected=ref(-1),snapshot=shallowRef(null),photo=ref('')
+  const today=ref(chinaDay()),nowMinute=ref(chinaMinutes()),selected=ref(-1),snapshot=shallowRef(null),photo=ref('')
   const state=ref('正在读取教学周…'),schedule=scheduleEditor()
   const manual=semesterStart(refresh)
   let pending=0,frame,frameObserver,lastSource='',weekBase=null,delayed,stale=false
@@ -102,6 +113,7 @@ export function dashboard(root,items,go){
     if(window!==window.top||!root.host.isConnected)return
     const current=chinaDay()
     today.value=current
+    nowMinute.value=chinaMinutes()
     const first=monday(current)
     const profile=document.querySelector('.index_grxx img,.profile img,img#userPhoto,img#photo,img#js_headPhoto,.user-photo img,img[src*="getPic"],img[src*="getStudent"]')||document.querySelector('.user-info img,.navbar-right img.avatar,.navbar-right .dropdown-toggle img,.navbar-user img,img[alt*="头像"]')
     const src=profile?.getAttribute('src')||profile?.currentSrc
@@ -208,6 +220,7 @@ export function dashboard(root,items,go){
       delayed=setTimeout(()=>{refresh();clock()},dayMs-((Date.now()+8*3600000)%dayMs)+1000)
     }
     clock()
+    setInterval(()=>{nowMinute.value=chinaMinutes()},30000)
   }
 
   const render=()=>{
@@ -222,14 +235,25 @@ export function dashboard(root,items,go){
         h('div',{class:'today-label'},[h('strong',view.week?'第 '+view.week+' 教学周':'教学周待确认'),h('span',dateText(today.value)+' · '+days[active])]),
         manual.value.value?h('small',{class:'start-note'},'开学日 '+manual.value.value):null,
         h('div',{class:'week-pick'},days.map((day,i)=>h('button',{class:[{today:active===i}],type:'button','aria-pressed':selected.value===i,onClick:()=>selected.value=selected.value===i?-1:i},[day,h('b',String(new Date((view.first+i)*dayMs).getUTCDate())),h('i',{class:view.rows.some(e=>e.d===i)?'has':'blank'})]))),
-        h('div',{class:'week-total'},[h('span',selected.value<0?'本周安排':days[selected.value]+'安排'),h('small',list.length+' 次课'),selected.value>=0?h('button',{type:'button',onClick:()=>selected.value=-1},'显示整周'):null]),
+        h('div',{class:'week-total'},[
+          h('span',selected.value<0?'本周安排':days[selected.value]+'安排'),
+          h('small',list.length+' 次课'),
+          selected.value>=0&&selected.value!==active?h('button',{type:'button',onClick:()=>selected.value=active},'回到今天'):null,
+          selected.value>=0?h('button',{type:'button',onClick:()=>selected.value=-1},'显示整周'):null
+        ]),
         state.value||!list.length?h('p',{class:'week-empty'},state.value||'当天没有排课'):null,
         ...days.flatMap((d,i)=>{
           const day=list.filter(e=>e.d===i)
-          return day.length?[h('div',{class:'week-day'},[d,'　',dateText(view.first+i),i===active?h('small','今天'):null]),...day.map(e=>h('div',{class:'week-course',style:courseStyle(e.title)},[
-            h('div',{class:'when'},[h('b',e.from===e.to?'第 '+e.from+' 节':e.from+'–'+e.to+' 节'),h('small',e.time)]),
-            h('div',{class:'what'},[h('b',e.title),h('div',[courseIcon('room'),e.room||'地点待定',courseIcon('teacher'),e.teacher||'教师待定'])])
-          ]))]:[]
+          return day.length?[h('div',{class:'week-day'},[d,'　',dateText(view.first+i),i===active?h('small','今天'):null]),...day.map(e=>{
+            const status=courseStatus(e,active,nowMinute.value)
+            return h('div',{class:'week-course',style:courseStyle(e.title)},[
+              h('div',{class:'when'},[h('b',e.from===e.to?'第 '+e.from+' 节':e.from+'–'+e.to+' 节'),h('small',e.time)]),
+              h('div',{class:'what'},[
+                h('span',{class:'what-head'},[h('b',e.title),status?h('span',{class:['class-badge','tone-'+status.tone]},status.label):null]),
+                h('div',[courseIcon('room'),e.room||'地点待定',courseIcon('teacher'),e.teacher||'教师待定'])
+              ])
+            ])
+          })]:[]
         })
       ]))
     ])

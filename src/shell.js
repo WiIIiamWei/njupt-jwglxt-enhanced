@@ -1,8 +1,8 @@
 import sheet from './surface.css'
 const page=document.documentElement
 export const datePickers='.ui-datepicker,.ui-datepicker-calendar,.datepicker,.layui-laydate,.ui-timepicker-table,.daterangepicker'
-const modal='.modal,.ui-dialog,.modal-backdrop,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.popover,.dropdown-menu,.datepicker,.select2-container--open,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[role=dialog],dialog,.toast,.alert,.tooltip,.layui-laydate,.ui-datepicker,.dropdown-backdrop'
-const ignore='script,style,link,meta,noscript,template,input[type=hidden]'
+const modal='.modal,.ui-dialog,.modal-backdrop,.ui-widget-overlay,.layui-layer,.layui-layer-shade,.bootbox,.popover,.dropdown-menu,.datepicker,.select2-container--open,.sweet-alert,.sweet-overlay,.swal2-container,.swal-overlay,.jconfirm,[role=alertdialog],[role=dialog],dialog,.toast,.alert,.tooltip,.layui-laydate,.ui-datepicker,.dropdown-backdrop,.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host,#ny-snackbar-host,#ny-fab-host'
+const ignore='script,style,link,meta,noscript,template,input[type=hidden],#ny-snackbar-host,#ny-fab-host'
 const ignoredBar='.navbar-brand,.navbar-header,.footer,.footer_jw,.footer_index,.navbar-default:not(:has(.btn,.nav-tabs,input,select,.dropdown-menu,.navbar-right)),.copyright,.page-header>h1:only-child'
 const selectors={
   query:'.searchbox,.searchBox,.sl_mod,.query,.formbox,.filter,.search-form,.search-area,.form-inline,.form-horizontal,.query-form,form:has(select,input:not([type=hidden]),textarea)',
@@ -44,7 +44,7 @@ export function install(host){
     return ''
   }
   function assign(n){
-    if(n.nodeType!==1||n.matches(ignore))return
+    if(n.nodeType!==1||n.matches('script,style,link,meta,noscript,template,input[type=hidden]'))return
     const slot=slotFor(n)
     if(slot && n.slot!==slot)n.slot=slot
     else if(!slot && n.hasAttribute('slot'))n.removeAttribute('slot')
@@ -53,7 +53,12 @@ export function install(host){
     try{
       const shell=body.attachShadow({mode:'open'})
       const local=document.createElement('style')
-      local.textContent=':host{display:block}.wrap{width:100%;margin:0;padding:22px clamp(16px,2.3vw,52px) 45px;box-sizing:border-box}.surface{display:flow-root;min-width:0}.top{margin-bottom:20px}@media(max-width:640px){.wrap{padding:12px}.top{margin-bottom:12px}}@media print{.top{display:none}.wrap{padding:0}}'
+      local.textContent=`:host{display:block}
+        .wrap{width:100%;margin:0;padding:22px clamp(16px,2.3vw,52px) 45px;box-sizing:border-box}
+        .surface{display:flow-root;min-width:0}.top{margin-bottom:20px}
+        @media(max-width:640px){.wrap{padding:12px}.top{margin-bottom:12px}}
+        @media screen{.wrap{padding-bottom:calc(var(--ny-fab-bottom,24px) + 60px)}}
+        @media print{.top{display:none}.wrap{padding:0}}`
       const box=document.createElement('div')
       box.className='wrap'
       const add=(name,cls)=>{

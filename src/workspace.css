@@ -42,11 +42,8 @@
 .app .page-heading{padding:0;flex-wrap:wrap}
 .desktop .page-heading h1{font-size:19px;white-space:normal}
 .desktop .page-heading>.m-search-bar,.desktop .page-heading .direct{min-width:165px;flex:1;margin:0}
-.desktop:not(.app) .shared-rail{height:auto;flex:none;width:100%;padding:9px 10px 0}
+.desktop:not(.app) .shared-rail{display:none!important}
 .desktop:not(.app) section{flex-direction:column}
-.desktop:not(.app) .shared-rail .brand{display:none}
-.desktop:not(.app) .shared-rail nav{display:flex;gap:5px;min-height:45px}
-.desktop:not(.app) .shared-rail .navitem{white-space:nowrap;width:auto;flex:none}
 .desktop .shared-rail.direct-rail{position:fixed;left:8px;top:65px;width:min(300px,95vw);padding:12px 8px}
 .desktop .shared-rail.direct-rail nav{display:block}
 .desktop .direct-rail .navitem{width:100%}

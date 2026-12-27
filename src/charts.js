@@ -1,6 +1,6 @@
 // Use ECharts' public configuration API. Leave data, actions and event handlers
 // in the existing instance so zooming, brushing and exports keep working.
-const palette=['#377df5','#20ba98','#9172f1','#f4a243','#ef7399','#41acd8','#a0c85b','#5161b5']
+const palette=['#3482ff','#0eb88a','#8a63f2','#f59e0b','#ec5b86','#2eb2d8','#84cc16','#5c6bc0']
 const family='"MiSans","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif'
 function axisOptions(secondary,line){
   return {

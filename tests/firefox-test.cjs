@@ -1,5 +1,5 @@
-const http=require('node:http'),fs=require('node:fs'),path=require('node:path')
-const {spawn}=require('node:child_process')
+const http=require('node:http'),fs=require('node:fs')
+const startFirefox=require('./firefox-bin.cjs')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const groups=['报名申请','信息维护','选课选教材','信息查询','教学评价']
 const nav='<ul class="navbar-nav">'+groups.map((name,i)=>'<li class="dropdown"><a class="dropdown-toggle">'+name+'</a><ul class="dropdown-menu">'+Array.from({length:i<2?6:5},(_,j)=>'<li><a href="#" data-order="'+i+'-'+j+'">'+name+' '+(j+1)+'</a></li>').join('')+'</ul></li>').join('')+'</ul>'
@@ -20,7 +20,6 @@ const server=http.createServer((req,res)=>{
 const timer=setTimeout(()=>{process.exitCode=1;console.error('Firefox timeout');done()},17000)
 function done(){clearTimeout(timer);server.closeAllConnections();server.close();if(browser)browser.kill()}
 server.listen(0,'127.0.0.1',()=>{
- const profile=fs.mkdtempSync(path.resolve('fx-test-'))
- browser=spawn('/usr/bin/firefox',['--headless','--width','1100','--height','620','--no-remote','--profile',profile,'http://127.0.0.1:'+server.address().port+'/xtgl/index_initMenu.html'],{stdio:'inherit'})
+ browser=startFirefox('http://127.0.0.1:'+server.address().port+'/xtgl/index_initMenu.html',1100,620)
  browser.once('exit',()=>{if(server.listening){process.exitCode=1;done()}})
 })

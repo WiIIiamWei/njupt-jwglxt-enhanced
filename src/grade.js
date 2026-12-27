@@ -1,5 +1,6 @@
 import {h,ref} from 'vue'
-import {MiuixButton as Button,MiuixCard as Card} from 'miuix-vue'
+import {MiuixCard as Card} from 'miuix-vue'
+import {SegmentedTabRow} from './miuix-helpers.js'
 
 const compact=s=>String(s??'').normalize('NFKC').replace(/\s+/g,'')
 const value=n=>(n?.textContent||'').trim().replace(/\s+/g,' ')
@@ -177,6 +178,11 @@ export function gradeSummary(summary,scope,extra){
   ])
 }
 export function gradeSwitch(mode,change){
-  return h('div',{class:'grade-switch',role:'group','aria-label':'成绩显示方式'},[['table','列表'],['cards','卡片']].map(([key,label])=>
-    h(Button,{type:'default','aria-pressed':mode===key,onClick:()=>change(key)},()=>label)))
+  return h(SegmentedTabRow,{
+    class:'grade-switch',
+    ariaLabel:'成绩显示方式',
+    tabs:['列表','卡片'],
+    modelValue:mode==='cards'?1:0,
+    'onUpdate:modelValue':i=>change(i?'cards':'table')
+  })
 }

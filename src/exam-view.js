@@ -5,6 +5,8 @@ import businessCSS from './business.css'
 import panelCSS from './panel.css'
 import calendarCSS from './calendar.css'
 import examCSS from './exam-view.css'
+import overlays from './overlays.css'
+import {SegmentedTabRow,copyText} from './miuix-helpers.js'
 import {courseStyle} from './periods.js'
 import {specialHeading} from './special-heading.js'
 
@@ -88,7 +90,7 @@ function renderPager({pager,pageInfo,page,multiple}){
 export function mountExamView({host}){
   const shadow=host.attachShadow({mode:'open'})
   const style=document.createElement('style')
-  style.textContent=theme+'\n'+panelCSS+'\n'+businessCSS+'\n'+calendarCSS+'\n'+examCSS
+  style.textContent=theme+'\n'+overlays+'\n'+panelCSS+'\n'+businessCSS+'\n'+calendarCSS+'\n'+examCSS
   const mount=document.createElement('div')
   mount.className='desktop app exam-page'
   shadow.append(style,mount)
@@ -157,10 +159,12 @@ export function mountExamView({host}){
       ['考试名称',item.examName],['课程代码',item.code],['重修标记',item.retake],
       ['开课学院',item.dept],['教学班',item.klass],['备注',item.remark]
     ].filter(([,v])=>v)
+    const copyTextValue=[item.title,item.time.text,item.room,item.campus,item.examName,item.seat?'座位 '+item.seat:'',item.code?'课程代码 '+item.code:'',item.klass].filter(Boolean).join(' ')
     return h('div',{class:'exam-detail',style:courseStyle(item.title)},[
       h('h3',item.title),
       h('div',{class:'exam-detail-grid'},rows.map(([k,v])=>h('div',{key:k},[h('span',k),h('b',v)]))),
       h('div',{class:'exam-detail-actions'},[
+        h('button',{type:'button',onClick:()=>copyText(copyTextValue,'考试安排')},'复制考试信息'),
         hasCheckbox?h('button',{type:'button',onClick:()=>{item.row.querySelector('input[type=checkbox]').click();refresh()}},checked?'取消原表勾选':'在原表勾选此场'):null,
         h('button',{type:'button',onClick:()=>showOriginalBlock(item.row)},'在原表中查看'),
         h('button',{type:'button',onClick:()=>{expanded.value=''}},'收起')
@@ -226,10 +230,15 @@ export function mountExamView({host}){
             const list=byDay.get(date)||[]
             const dayNum=Number(date.slice(8))
             return h('div',{class:['exam-day',{'has-exams':!!list.length,'is-today':date===today}],key:date},[
-              h('div',{class:'day-top'},[h('span',dayNum+' 日'),date===today?h('em','今天'):list.length?h('small',list.length+' 场'):null]),
+              h('div',{class:'day-top','aria-current':date===today?'date':undefined},[h('span',dayNum+' 日'),date===today?h('em','今天'):list.length?h('small',list.length+' 场'):null]),
               ...list.map(item=>h('button',{
                 type:'button',key:item.id,class:'mini-course',style:courseStyle(item.title),'aria-expanded':expanded.value===item.id,
-                onClick:()=>{expanded.value=expanded.value===item.id?'':item.id}
+                'data-start':item.time.start||'待定',
+                'aria-label':[date,item.time.text,item.title,item.room,item.campus].filter(Boolean).join(' '),
+                onClick:()=>{
+                  expanded.value=expanded.value===item.id?'':item.id
+                  if(expanded.value)requestAnimationFrame(()=>shadow.querySelector('.exam-cal-wrap>.exam-detail')?.scrollIntoView({block:'nearest'}))
+                }
               },[
                 h('b',(item.time.start||'待定')+(item.time.end?' – '+item.time.end:'')),
                 h('span',item.title),
@@ -311,11 +320,12 @@ export function mountExamView({host}){
           ]):h('div',{class:'exam-main-card'},[
             h('div',{class:'exam-controls'},[
               h('div',{class:'exam-controls-left'},[
-                h('div',{class:'seg'},[
-                  h('button',{type:'button','aria-pressed':currentView==='calendar',onClick:()=>setView('calendar')},'日历'),
-                  h('button',{type:'button','aria-pressed':currentView==='timeline',onClick:()=>setView('timeline')},'时间线'),
-                  h('button',{type:'button','aria-pressed':currentView==='table',onClick:()=>setView('table')},'列表')
-                ]),
+                h(SegmentedTabRow,{
+                  ariaLabel:'考试视图',
+                  tabs:['日历','时间线','列表'],
+                  modelValue:currentView==='timeline'?1:currentView==='table'?2:0,
+                  'onUpdate:modelValue':i=>setView(['calendar','timeline','table'][i])
+                }),
                 h('input',{class:'exam-keyword',type:'search',placeholder:'筛选课程、考场或考试批次','aria-label':'筛选考试',value:query.value,onInput:e=>query.value=e.target.value})
               ])
             ]),

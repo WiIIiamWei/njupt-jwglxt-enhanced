@@ -34,6 +34,7 @@ function clearNotice(el){
 }
 
 export function styleNotice(el){
+  if(el.closest('.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host'))return false
   if(!el.matches(noticeRoots))return false
   const heading=el.querySelector(head)
   const title=label(el.querySelector('.modal-title,.bootstrap-dialog-title,.ui-dialog-title,.layui-layer-title,.swal2-title,.swal-title,.jconfirm-title,h2,h3,h4')||heading)

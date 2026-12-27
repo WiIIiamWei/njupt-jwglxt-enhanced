@@ -13,7 +13,9 @@ import {createApp,ref,shallowRef,h} from 'vue'
 import {icon,action,Card,Search,theme,css} from './panel.js'
 import local from './business.css'
 import gradeStyles from './grade.css'
+import overlays from './overlays.css'
 import {evaluationPage} from './evaluation.js'
+import {copyText} from './miuix-helpers.js'
 import {evaluationReview} from './evaluation-review.js'
 import {queryDialogs} from './query-dialogs.js'
 import {gradeCards,gradeView,gradeSummary,gradeSwitch,prepareGrades} from './grade.js'
@@ -97,7 +99,7 @@ function jump(node){
 }
 export function mountBusiness({root,topLevel}){
   const style=document.createElement('style')
-  style.textContent=theme+'\n'+css+'\n'+local+'\n'+calendarCSS+'\n'+workspaceCSS+'\n'+choicesCSS+'\n'+gradeStyles
+  style.textContent=theme+'\n'+overlays+'\n'+css+'\n'+local+'\n'+calendarCSS+'\n'+workspaceCSS+'\n'+choicesCSS+'\n'+gradeStyles
   const target=document.createElement('div')
   target.className='desktop app'+(topLevel?'':' frame')
   root.append(style,target)
@@ -130,7 +132,15 @@ export function mountBusiness({root,topLevel}){
   const renderCalendar=calendarView()
   const renderData=createDataView()
   const renderGrades=gradeView()
-  const gradeMode=ref('table')
+  // On a phone the score column sits beyond the first screen of the wide table.
+  const narrow=matchMedia('(max-width:740px)')
+  const gradeMode=ref(narrow.matches?'cards':'table')
+  function fitGrades(){gradeMode.value=narrow.matches?'cards':'table'}
+  function selectGrades(mode){
+    narrow.removeEventListener('change',fitGrades)
+    gradeMode.value=mode
+  }
+  narrow.addEventListener('change',fitGrades)
   const historical=shallowRef(null)
   const busy=ref(false),unavailable=ref(false)
   function readHistory(){
@@ -253,6 +263,14 @@ export function mountBusiness({root,topLevel}){
     const records=r?.cards?r.records.filter(x=>x.content.toLowerCase().includes(term.value.trim().toLowerCase())):null
     const tools=[]
     if(!calendar&&view.value.nativeCount)tools.push(print(null))
+    if(r&&r.rows?.length&&/^(books|roster|request|profile|query|plan)$/.test(kind)){
+      const copyCols=r.cols.filter(col=>/ISBN|课程号|课程代码|教材编号|教学班/i.test(col.name))
+      if(copyCols.length)tools.push(action('复制本页'+copyCols.map(col=>col.name).join('/'),()=>{
+        const sourceRows=records?records.map(item=>item.node):r.rows
+        const lines=sourceRows.map(row=>copyCols.map(col=>text(row.cells[col.index])).filter(Boolean).join('  ')).filter(Boolean)
+        copyText(lines.join('\n'),copyCols.map(col=>col.name).join('/'))
+      }))
+    }
     if(!records && view.value.sections?.length>1)tools.push(h('div',{class:'days'},view.value.sections.map(({label,table})=>h('button',{onClick:()=>jump(table)},label))))
     if(c.line)tools.push(h('span',{class:'progress'},c.line))
     if(c.first)tools.push(action(c.button,()=>{
@@ -268,7 +286,7 @@ export function mountBusiness({root,topLevel}){
         evaluationReview(c.groups).map(line=>h('p',line))))
     }
     const graded=!!(r?.gradeFields?.point||r?.gradeFields?.weighted)
-    const extra=graded&&records?gradeSwitch(gradeMode.value,m=>{gradeMode.value=m}):null
+    const extra=graded&&records?gradeSwitch(gradeMode.value,selectGrades):null
     if(kind==='grade'&&r?.summary){
       const scope=r.incomplete?'本页':r.all?'全部学期':'筛选结果'
       if(r.verifying)tools.push(h('div',{class:'grade-summary'},[
@@ -291,14 +309,20 @@ export function mountBusiness({root,topLevel}){
           const result=values.find(v=>v.col===r.score)?.value
           return h(Card,{},()=>h('div',{class:'record'},[
             h('div',{class:'rowtitle'},[h('b',title||'—'),result?h('strong',[h('small',r.score.name),result]):null]),
-            h('dl',values.filter(v=>v.col!==r.title && v.col!==r.score && v.value).flatMap(v=>[h('dt',v.name),h('dd',v.value)]))
+            h('dl',values.filter(v=>v.col!==r.title && v.col!==r.score && v.value).flatMap(v=>{
+              const canCopy=/课程号|课程代码|ISBN|教学班/i.test(v.name)
+              return [h('dt',v.name),h('dd',{class:canCopy?'copyable':undefined},[
+                v.value,
+                canCopy?h('button',{type:'button',class:'copy-btn','aria-label':'复制'+v.name,title:'复制'+v.name,onClick:()=>copyText(v.value,v.name)},'复制'):null
+              ])]
+            }))
           ]))
         }))
       ])]):null
     ])
   }
   refresh()
-  createApp({render}).mount(target)
+  createApp({render,unmounted(){narrow.removeEventListener('change',fitGrades)}}).mount(target)
   function schedule(){
     clearTimeout(timer)
     timer=setTimeout(refresh,100)

@@ -119,7 +119,7 @@ async function fits(page){
     await load.waitFor({state:'visible'})
     const pos=await load.boundingBox()
     assert(pos&&Math.abs(pos.x+pos.width/2-720)<2&&Math.abs(pos.y+pos.height/2-450)<2,JSON.stringify(pos))
-    assert.equal(await load.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(34, 36, 42)')
+    assert.equal(await load.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(36, 36, 36)')
     await e.getByText('补考',{exact:true}).waitFor()
     assert.equal(await p.evaluate(()=>window.searches),1)
     await p.locator('#cx_xnm').selectOption('2024')
@@ -133,6 +133,16 @@ async function fits(page){
     for(const name of ['日历','列表','查看原表格']){
       await button(mh,name).click()
       await fits(m)
+      if(name==='日历'){
+        const month=mh.locator('.exam-month-scroll')
+        assert(await month.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+        const exam=month.locator('.mini-course').last()
+        assert(await exam.getAttribute('aria-label'))
+        assert(await exam.evaluate(el=>getComputedStyle(el,'::before').content!=='none'))
+        await exam.click()
+        await mh.locator('.exam-cal-wrap>.exam-detail').waitFor()
+        await button(mh,'收起').click()
+      }
     }
     await m.close()
     console.log('PASS exam calendar, Beijing time, search, timeline, selection, loading, native query, empty result and mobile')

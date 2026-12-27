@@ -53,6 +53,7 @@ export function installDialogs(){
   document.head.appendChild(style)
   loadNotices()
   function enhance(el){
+    if(el.closest('.m-dialog__backdrop,.m-bottom-sheet__backdrop,.m-dropdown-preference__layer,.m-snackbar-host'))return
     if(el.parentElement?.closest(selector)||!el.matches(selector))return
     const box=el.querySelector('.modal-content,.ui-dialog-content,.layui-layer-content')||el
     const bar=el.querySelector('.modal-header,.ui-dialog-titlebar,.layui-layer-title,.bootstrap-dialog-header,.modal-title')
