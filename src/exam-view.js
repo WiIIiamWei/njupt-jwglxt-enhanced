@@ -5,6 +5,8 @@ import businessCSS from './business.css'
 import panelCSS from './panel.css'
 import calendarCSS from './calendar.css'
 import examCSS from './exam-view.css'
+import {calendarAction} from './ics-dialog.js'
+import {examExport} from './exam-ics.js'
 import {courseStyle} from './periods.js'
 import {specialHeading} from './special-heading.js'
 
@@ -92,6 +94,7 @@ export function mountExamView({host}){
   const mount=document.createElement('div')
   mount.className='desktop app exam-page'
   shadow.append(style,mount)
+  const exportICS=calendarAction()
   const heading=specialHeading(host,'cal')
 
   const mobile=matchMedia('(max-width: 720px)')
@@ -303,6 +306,7 @@ export function mountExamView({host}){
             h('div',{class:'exam-top-actions'},[
               h(Button,{onClick:()=>document.querySelector('#searchForm')?.scrollIntoView({block:'center'})},()=>'查询条件'),
               document.querySelector('#btn_dc')?h(Button,{onClick:()=>document.querySelector('#btn_dc')?.click()},()=>'导出'):null,
+              exportICS(()=>examExport(data.value,filtered,termLabel.value,beijingNow()),data.value.multiple?'导出本页 ICS':'导出日历 ICS'),
               h(Button,{onClick:showOriginalBlock},()=>originalOpen?'收起原表格':'查看原表格')
             ])
           ]),

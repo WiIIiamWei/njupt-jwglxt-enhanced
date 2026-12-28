@@ -1,6 +1,6 @@
 # 南邮教务 · Miuix
 
-南京邮电大学教务系统的非官方 Tampermonkey 脚本。首页显示本周课表和常用功能，支持按周次查看课程、导出单页 PDF、查询成绩、查看选课信息、筛选空闲教室和填写学生评价。
+南京邮电大学教务系统的非官方 Tampermonkey 脚本。首页显示本周课表和常用功能，支持按周次查看课程、导出单页 PDF、将课表和考试导出为 ICS 日历、查询成绩、查看选课信息、筛选空闲教室和填写学生评价。
 
 **[安装用户脚本](https://raw.githubusercontent.com/WiIIiamWei/njupt-jwglxt-enhanced/main/dist/njupt-miuix.user.js)**　·　[下载发行版](https://github.com/WiIIiamWei/njupt-jwglxt-enhanced/releases/latest)　·　[使用说明](docs/guide.md)　·　[反馈问题](https://github.com/WiIIiamWei/njupt-jwglxt-enhanced/issues)
 
@@ -24,6 +24,7 @@
 | ![按日期和节次显示教师与教室](docs/images/calendar.png) | ![成绩列表，标注未计入绩点的课程](docs/images/grades.png) |
 
 - **课表**支持周历、日程、列表、单双周、手动校正开学日与节次时间。首页按北京时间匹配学校提供的教学周日期。
+- **[日历导出](docs/guide.md#7161-课表与考试日历)** 在个人课表或考试信息查询页点击「导出日历 ICS」，核对日期、范围和提醒后下载。文件在浏览器本地生成，调课或考试时间变更后需重新导出。
 - **成绩**支持卡片、排序和学分加权统计。全校任选课不计入均分，绩点为零的全校任选课显示满格蓝底。重修与补考的统计口径可能与学校不同。
 - **自主选课**保留原站的查询、志愿排序与选退课操作。选课页面不显示绩点，也不额外查询成绩。宽屏并排显示可选和已选课程，手机上可打开底部抽屉。
 - **学生评价**按原表单的选项顺序生成 Miuix 选择条，支持拖动、点击文字和键盘操作。「一键检查」可提示漏评和整份表单选择相同的情况。可查看[桌面预览](docs/images/evaluation.png)和[手机预览](docs/images/evaluation-mobile.png)。

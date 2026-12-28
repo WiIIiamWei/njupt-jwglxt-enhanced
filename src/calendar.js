@@ -1,3 +1,5 @@
+import {calendarAction} from './ics-dialog.js'
+import {timetableExport} from './timetable-ics.js'
 import {weeklyGrid} from './weekly-grid.js'
 import {pdfAction} from './timetable-pdf.js'
 import {courseListView,schoolSchedule} from './course-list.js'
@@ -104,7 +106,7 @@ function entries(cell,start,end,d) {
       }
       const selected=pattern=>labeledLines.find(([label])=>pattern.test(label))?.[1]
       const details=labeledLines.filter(([label])=>!(/^(?:上课地点|场地|教室|教师|任课教师|上课时间|时间|节次|周次|节\/周)$/.test(label)))
-      output.push({title:course,full,lines,weeks,details,
+      output.push({title:course,full,lines,weeks,rawWeeks:listed,details,
         room:selected(/^(?:上课地点|场地|教室)$/)||named('.cdmc,.room,.location,[data-room]','data-room')||room,
         teacher:selected(/^(?:教师|任课教师)$/)||named('.xm,.teacher,.jsxm,.jsmc,[data-teacher]','data-teacher')||teacher,
         from,to:Math.max(from,to),d,links,cell})
@@ -215,7 +217,7 @@ export function calendarView() {
   const chosen=ref(-1),week=ref(0),agenda=ref(matchMedia('(max-width: 720px)').matches)
   const expanded=ref(''),showList=ref(false),listView=courseListView()
   let previousTable,previousWeek
-  const print=pdfAction()
+  const print=pdfAction(),exportICS=calendarAction()
   const readSchedule=scheduleEditor()
   return (model,filter)=>{
     if(previousTable!==model.table){previousTable=model.table;showList.value=!!model.fromList}
@@ -290,7 +292,7 @@ export function calendarView() {
     const controls=h('div',{class:'cal-controls'},[
       h('div',{class:'seg'},[button('周历',!showList.value&&!agenda.value,()=>{showList.value=false;agenda.value=false}),button('日程',!showList.value&&agenda.value,()=>{showList.value=false;agenda.value=true}),button('列表',showList.value,()=>showList.value=true)]),
       model.selectedWeek?h('span',{class:'data-week'},'第 '+model.selectedWeek+' 教学周'):choices.length?h(Choice,{label:'按教学周筛选',index:week.value,items:[{text:'全部教学周'},...Array.from({length:Math.max(20,...choices)},(_,i)=>({text:'第 '+(i+1)+' 周'}))],onSelect:i=>week.value=i}):null,
-      schedule.setting,print(model,week.value,happens),
+      schedule.setting,print(model,week.value,happens),exportICS(()=>timetableExport(model,timeline)),
       h('span',{class:'cal-stat'},events.length+' 个课程安排')
     ])
     const detail=current?h('div',{class:'course-detail',style:courseStyle(current.title)},[
