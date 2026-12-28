@@ -10,7 +10,7 @@ const button='button,a.btn,a[class*="layui-layer-btn"],input[type=button],input[
 const closeSelector='.close,.ny-dismiss,.ui-dialog-titlebar-close,.swal2-close,.layui-layer-close,.jconfirm-closeIcon,.bootstrap-dialog-close-button button'
 const negative=/^(?:取消|返回|关闭|否|放弃|不再提醒|稍后|cancel|no|close)$/i
 const label=n=>(n?.value||n?.textContent||n?.title||'').replace(/\s/g,'')
-const loadingText=/^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|数据加载中)[.…，,]*(?:请稍[候后][.…]*)?$/
+const loadingText=/^(?:正在请求数据|(?:页面)?正在加载(?:数据)?中?|正在(?:处理|提交|保存)中?|(?:(?:数据)?加载|处理|提交|保存)中)[.…，,]*(?:请稍[候后][.…]*)?$/
 export const loadingRoots='.blockUI.blockMsg,.loadmask-msg,.loading,#loading,[role=status]'
 export function styleLoading(el){
   const busy=el.matches(loadingRoots)&&!el.closest(noticeRoots)&&

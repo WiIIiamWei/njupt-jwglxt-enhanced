@@ -3,24 +3,41 @@ html[data-ny-shell][data-nymx=on][data-nybiz] body>:is(.container,.container-flu
  max-width:none!important;margin-inline:0!important;width:100%!important;box-sizing:border-box!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid,
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-view,.ui-jqgrid-bdiv,.ui-jqgrid-pager,.ui-jqgrid-toppager,.ui-jqgrid-sdiv){
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.ui-jqgrid-view,.ui-jqgrid-bdiv:not(.frozen-bdiv),.ui-jqgrid-pager,.ui-jqgrid-toppager,.ui-jqgrid-sdiv){
  width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important
 }
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-hdiv{max-width:100%!important;overflow:hidden!important}
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-bdiv{overflow-x:auto!important;scrollbar-width:thin}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-hdiv:not(.frozen-div){max-width:100%!important;overflow:hidden!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-bdiv:not(.frozen-bdiv){overflow-x:auto!important;scrollbar-width:thin}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.frozen-div,.frozen-bdiv){overflow:hidden!important;z-index:4}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .frozen-div{border-right:1px solid var(--ny-line)!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .frozen-bdiv{border-right:1px solid var(--ny-line)!important;height:auto!important;max-height:none!important}
+html[data-ny-shell][data-nymx=on]:not([data-nybiz=evaluate]) body .ui-jqgrid:not(.modal *,.ui-dialog *,[role=dialog] *,[data-ny-eval-grid]) .ui-jqgrid-bdiv:not(.frozen-bdiv){
+ height:auto!important;max-height:none!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .mCSB_scrollTools{
+ display:none!important;visibility:hidden!important;pointer-events:none!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid :is(.mCustomScrollBox,.mCSB_container){
+ position:static!important;left:0!important;top:0!important;width:auto!important;height:auto!important;
+ max-height:none!important;margin:0!important;overflow:visible!important
+}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-view:not([data-ny-replaced]):not(:has(.ui-jqgrid-bdiv)){overflow-x:auto!important}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table:is(.ui-jqgrid-btable,.ui-jqgrid-htable,.ui-jqgrid-ftable){
  border-spacing:0!important;border-collapse:separate!important;border:0!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table:is(.ui-jqgrid-btable,.ui-jqgrid-htable,.ui-jqgrid-ftable) tr>:is(td,th){
- box-sizing:border-box!important;padding-inline:10px!important
+ box-sizing:border-box!important;padding-inline:8px!important
 }
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid table.ui-jqgrid-htable th div.ui-jqgrid-sortable{
  position:relative!important;display:flex;align-items:center;justify-content:center;gap:3px;
  padding:12px 0!important;margin:0!important;width:100%!important;min-height:42px!important;box-sizing:border-box
 }
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-resize{position:absolute;right:0;top:0;float:none!important}
-html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th{position:relative!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .ui-jqgrid-resize{
+ position:absolute!important;right:0!important;top:0!important;width:10px!important;height:100%!important;
+ margin:0!important;float:none!important;z-index:5!important;cursor:col-resize!important;touch-action:none
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-resize-mark{background-color:var(--ny-blue)!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable th:not(.tablehead-first-fixed,.tablehead-second-fixed,.tablehead-third-fixed,.tablehead-last-fixed){position:relative!important}
 html[data-ny-shell][data-nymx=on] body .ui-jqgrid .ui-jqgrid-htable .s-ico{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 html[data-ny-shell][data-nymx=on][data-nybiz] body table:not(.ui-pg-table):not(.navtable) tr>:is(th,td):not(.ui-pg-button),
 html[data-ny-shell][data-nymx=on][data-nybiz] body table:not(.ui-pg-table) tr>:is(th,td)>:is(.ui-jqgrid-sortable,.cell,.text-right,.text-left){
@@ -32,7 +49,7 @@ html[data-ny-shell][data-nymx=on] body .ui-jqgrid [data-ny-pager]{
  border:0!important;border-top:1px solid var(--ny-line)!important;padding:10px 15px!important;
  height:auto!important;min-height:58px!important;background:var(--ny-surface)!important;color:var(--ny-body)!important;border-radius:0 0 20px 20px!important;overflow-x:auto!important
 }
-html[data-ny-shell] body [data-ny-pager] :is(.ui-pager-control,.ui-pg-table){width:auto!important;height:auto!important;table-layout:auto!important;border-spacing:0!important}
+html[data-ny-shell] body [data-ny-pager] :is(.ui-pager-control,.ui-pg-table){width:auto!important;height:auto!important;table-layout:auto!important;border:0!important;border-spacing:0!important}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table{width:100%!important}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
 html[data-ny-shell] body [data-ny-pager] .ui-pager-control>.ui-pg-table>tbody>tr>td{flex:1 1 0;width:auto!important;min-width:0}

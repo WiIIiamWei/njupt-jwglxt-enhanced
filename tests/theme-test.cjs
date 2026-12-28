@@ -1,6 +1,6 @@
 const fs=require('node:fs')
 const assert=require('node:assert/strict')
-const {chromium}=require(process.env.PW_PATH||'playwright')
+const {chromium,firefox}=require(process.env.PW_PATH||'playwright')
 const script=fs.readFileSync('../dist/njupt-miuix.user.js','utf8')
 const school='http://jwglxt.njupt.edu.cn'
 const vpn='https://vpn.njupt.edu.cn:8443/http/webvpn35f994eca13c99939dc072124de9e7e8d058298921ede2bb096b0d45fab5cbe1'
@@ -30,6 +30,38 @@ const query=`<!doctype html><meta charset="utf-8"><title>报名申请</title>
     <tbody><tr class="danger"><td><a href="#details">课程替代</a></td><td>未通过</td></tr></tbody></table>
   <script>
     document.querySelector('#search_go').onclick=()=>document.querySelector('#load_tabGrid').style.display='block'
+  </script>`
+const books=`<!doctype html><meta charset="utf-8"><title>教材预订</title>
+  <style>
+    .widget-backdrop,.widget-backdrop-loading{position:absolute!important;inset:0;text-align:center}
+    .widget-backdrop{background:#fdfdfd;z-index:1045}
+    .widget-backdrop.in{filter:blur(10px);opacity:.6!important}
+    .widget-backdrop-loading{z-index:1046}
+    .widget-backdrop-loading .msg{font:bold 24px serif;color:#333;text-shadow:1px 0 1px #333}
+  </style>
+  <div class="panel" style="padding:20px">
+    <p>教材名称：通信原理</p><button class="btn btn-primary">预订</button> <button class="btn btn-default">退订</button>
+  </div>
+  <div class="modal bootbox-confirm" style="display:none;z-index:1050"><div class="modal-dialog"><div class="modal-content">
+    <div class="modal-body"></div><div class="modal-footer"><button id="no">取消</button><button id="yes">确定</button></div>
+  </div></div></div>
+  <template id="busy">
+    <div class="widget-backdrop in"></div><div class="widget-backdrop-loading">
+      <div class="image" style="margin-top:40vh"><i class="icon-spinner"></i></div><div class="msg">正在处理中....</div>
+    </div>
+  </template>
+  <script>
+    const modal=document.querySelector('.modal')
+    for(const button of document.querySelectorAll('.panel button'))button.onclick=()=>{
+      modal.querySelector('.modal-body').textContent='确定'+button.textContent+'勾选的教材吗？'
+      modal.style.display='block'
+    }
+    document.querySelector('#no').onclick=()=>modal.style.display='none'
+    document.querySelector('#yes').onclick=()=>{
+      modal.style.display='none'
+      document.body.append(document.querySelector('#busy').content.cloneNode(true))
+      window.firstPaint=[...document.querySelectorAll('.widget-backdrop,.widget-backdrop-loading')].map(el=>getComputedStyle(el).filter)
+    }
   </script>`
 const popup=`<div class="ui-datepicker"><table class="ui-datepicker-calendar">
   <thead><tr><th>一</th><th>二</th></tr></thead><tbody>
@@ -78,6 +110,34 @@ async function verifyLogin(page){
   }
 }
 
+async function verifyProcessing(page){
+  await page.goto(school+'/jcydgl/xsjcyd_cxJcydIndex.html')
+  const mask=page.locator('.widget-backdrop'),message=page.locator('.widget-backdrop-loading .msg')
+  const order=page.getByRole('button',{name:'预订',exact:true})
+  await order.click()
+  await page.locator('#no').click()
+  assert.equal(await mask.count(),0)
+  for(const dark of [true,false]){
+    await page.setViewportSize({width:dark?1200:360,height:640})
+    await page.emulateMedia({colorScheme:dark?'dark':'light',reducedMotion:dark?'no-preference':'reduce'})
+    const button=dark?order:page.getByRole('button',{name:'退订',exact:true})
+    const rect=await button.boundingBox()
+    await button.click()
+    await page.locator('#yes').click()
+    assert.deepEqual(await page.evaluate(()=>window.firstPaint),['opacity(0)','opacity(0)'])
+    await mask.evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)))
+    assert.equal(await mask.evaluate(el=>getComputedStyle(el).filter),'none')
+    assert.equal(await background(mask),dark?'rgba(2, 5, 10, 0.6)':'rgba(22, 41, 67, 0.333)')
+    assert.equal(await background(message),dark?'rgb(34, 36, 42)':'rgb(255, 255, 255)')
+    assert.equal(await spinner(message),dark?'ny-spin':'none')
+    assert.equal(await message.innerText(),'正在处理中....')
+    await page.mouse.click(rect.x+rect.width/2,rect.y+rect.height/2)
+    assert(await page.locator('.modal').isHidden(),'the processing mask must still block a second order')
+    await page.screenshot({path:dark?'books-dark.png':'books-light.png'})
+    await page.locator('.widget-backdrop,.widget-backdrop-loading').evaluateAll(nodes=>nodes.forEach(n=>n.remove()))
+  }
+}
+
 async function verifyQuery(page){
   await page.goto(school+'/request')
   const loading=page.locator('#load_tabGrid')
@@ -107,6 +167,15 @@ async function verifyQuery(page){
   await busy.evaluate(n=>n.textContent='查询完成')
   await busy.waitFor({state:'detached'})
   assert.equal(await page.locator('.blockMsg').textContent(),'查询完成')
+  for(const [layer,notice,text] of [['blockUI blockOverlay','blockUI blockMsg','正在保存中...'],['loadmask','loadmask-msg','正在提交，请稍候...']]){
+    await page.evaluate(([layer,notice,text])=>{
+      document.body.insertAdjacentHTML('beforeend',`<div id="cover" class="${layer}" style="background:white"></div>
+        <div id="message" class="${notice}" style="background:white">${text}</div>`)
+    },[layer,notice,text])
+    assert.equal(await background(page.locator('#cover')),'rgba(2, 5, 10, 0.6)')
+    assert.equal(await background(page.locator('#message')),'rgb(34, 36, 42)')
+    await page.locator('#cover,#message').evaluateAll(nodes=>nodes.forEach(n=>n.remove()))
+  }
   await page.evaluate(html=>document.body.insertAdjacentHTML('beforeend',html),popup)
   await page.locator('.table[data-ny-layout]').waitFor({state:'attached'})
   assert.equal(await page.locator('.ui-datepicker-calendar[data-ny-layout],.ui-datepicker-calendar[data-ny-block]').count(),0)
@@ -128,7 +197,7 @@ async function verifyQuery(page){
 }
 
 ;(async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
+  const browser=process.argv.includes('--firefox')?await firefox.launch():await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(fs.existsSync('/usr/bin/chromium')?'/usr/bin/chromium':undefined)})
   try{
     const page=await browser.newPage({viewport:{width:320,height:620},colorScheme:'dark'})
     page.setDefaultTimeout(3500)
@@ -136,13 +205,15 @@ async function verifyQuery(page){
     page.on('pageerror',e=>errors.push(e.message))
     await page.route('**/*',r=>{
       if(r.request().resourceType()!=='document')return r.abort()
-      const body=r.request().url().endsWith('/login_slogin.html')?login:query
+      const url=r.request().url()
+      const body=url.endsWith('/login_slogin.html')?login:url.endsWith('/xsjcyd_cxJcydIndex.html')?books:query
       return r.fulfill({contentType:'text/html',body})
     })
     await page.addInitScript({content:'window.GM_getValue=(key,d)=>key==="njupt:usageNotice:1"?true:d;\n'+script})
     await verifyLogin(page)
     await verifyQuery(page)
+    await verifyProcessing(page)
     assert.deepEqual(errors,[])
-    console.log('PASS login, emblem, repeated queries, reduced motion, date picker, selected options and dialog reuse')
+    console.log('PASS',browser.version(),'login, themes, repeated queries, dialogs, textbook confirmations, loading masks and reduced motion')
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

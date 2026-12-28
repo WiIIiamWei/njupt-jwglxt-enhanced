@@ -26,7 +26,7 @@ html[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.jqgfi
  line-height:1.6!important;text-overflow:ellipsis!important;white-space:normal;overflow-wrap:normal
 }
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout]:not([data-ny-layout=engine],[data-ny-layout=head])>tbody>tr>td{padding:13px 16px!important;min-width:76px;max-width:460px}
-html[data-ny-shell][data-nymx=on] body table[data-ny-layout=engine]>tbody>tr.jqgrow>td{padding-block:9px!important;min-height:44px;height:auto!important}
+html[data-ny-shell][data-nymx=on] body table[data-ny-layout=engine]>tbody>tr.jqgrow>td{padding-block:6px!important;min-height:38px;height:auto!important}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:nth-child(even):not(.jqgfirstrow,.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit],[data-ny-head]){background-color:var(--ny-subtle)!important}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr:not(.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit]):is(:hover,:focus-within)>td:not(.success,.warning,.danger,.info){background-color:var(--ny-hover)!important}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout]>tbody>tr[aria-selected=true]:not(.success,.warning,.danger,.info,[data-ny-hit])>td{background-color:var(--ny-tint)!important}
@@ -38,7 +38,7 @@ html[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=title]
 html[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=description]{min-width:230px!important}
 html[data-ny-shell][data-nymx=on] body .ny-table-frame tr>[data-ny-column=time]{min-width:141px!important;font-variant-numeric:tabular-nums}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>[data-ny-column=action]{text-align:center!important}
-html[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=action] :is(a,button,input[type=button]){display:inline-flex;align-items:center;justify-content:center;min-height:31px;border:0;border-radius:11px;background-color:var(--ny-tint);color:var(--ny-blue);padding:6px 12px!important;font-size:13px;font-weight:550;text-decoration:none;margin:3px}
+html[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=action] :is(a,button,input[type=button]){display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;border:0;border-radius:10px;background-color:var(--ny-tint);color:var(--ny-blue);padding:4px 10px!important;font-size:13px;font-weight:550;text-decoration:none;margin:2px;white-space:nowrap}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout] [data-ny-column=state]{text-align:center!important;font-size:13px!important}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=ok]{color:var(--ny-success)!important;font-weight:600}
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-status=wait]{color:var(--ny-warning)!important;font-weight:600}
@@ -75,4 +75,24 @@ html[data-ny-shell][data-nymx=on] body table[data-ny-layout] tr>td[data-ny-colum
  white-space:normal!important;overflow-wrap:anywhere!important
 }
 html[data-ny-shell][data-nymx=on] body table[data-ny-layout=list] tr>td:not([data-ny-column=description]){max-width:none!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-first-fixed,.tablehead-second-fixed,.tablehead-third-fixed,.tablehead-last-fixed){
+ background-color:var(--ny-header)!important;border-color:var(--ny-line)!important;z-index:3!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){
+ background-color:var(--ny-surface)!important;border-color:var(--ny-line)!important;z-index:2!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:nth-child(even):not(.jqgfirstrow,.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit],[data-ny-head])>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){
+ background-color:var(--ny-subtle)!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:not(.ui-state-highlight,.selected,.active,[aria-selected=true],.success,.warning,.danger,.info,[data-ny-hit]):is(:hover,:focus-within)>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed):not(.success,.warning,.danger,.info){
+ background-color:var(--ny-hover)!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view table[data-ny-layout]>tbody>tr:is(.ui-state-highlight,.selected,.active,[aria-selected=true]):not(.success,.warning,.danger,.info,[data-ny-hit])>:is(.table-first-fixed,.table-second-fixed,.table-third-fixed,.table-last-fixed){
+ background-color:var(--ny-tint)!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-first-fixed,.table-first-fixed,.tablehead-second-fixed,.table-second-fixed,.tablehead-third-fixed,.table-third-fixed,.tablehead-last-fixed,.table-last-fixed)::after{
+ background-color:var(--ny-line)!important
+}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-second-fixed,.table-second-fixed){left:var(--ny-sticky-2,44px)!important}
+html[data-ny-shell][data-nymx=on] body .ui-jqgrid-view :is(.tablehead-third-fixed,.table-third-fixed){left:var(--ny-sticky-3,136px)!important}
 }
