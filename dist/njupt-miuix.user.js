@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         南邮教务 · Miuix
 // @namespace    local.njupt.miuix
-// @version      7.15.3
+// @version      7.15.4
 // @description  整页教务工作台、课程周历与日程、图表与成绩、考试、选课、申请、信息维护和评价。
 // @license      MIT
 // @homepageURL  https://github.com/WiIIiamWei/njupt-jwglxt-enhanced
@@ -33576,6 +33576,10 @@ html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {
     if (/^\/xsxy\/xsxyqk_cxXsxyqkIndex2?\.html\/?$/i.test(path) && document.querySelector("#bodyContainer :is(ul.treeview,#information)")) return "study";
   }
   __name(specialPage, "specialPage");
+  function keepSearchBackspace(e) {
+    if (e.key === "Backspace" && e.target.type === "search") e.stopPropagation();
+  }
+  __name(keepSearchBackspace, "keepSearchBackspace");
   function mountSpecial(kind, page2, style) {
     const host = document.createElement("div");
     host.id = `ny-${kind}-view-host`;
@@ -33586,6 +33590,7 @@ html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {
       if (topLevel) page2.setAttribute("data-ny-special-nav", "");
       if (kind === "exam") (init_exam_view2(), __toCommonJS(exam_view_exports)).mountExamView({ host });
       else (init_study_view2(), __toCommonJS(study_view_exports)).mountStudyView({ host });
+      host.shadowRoot.addEventListener("keydown", keepSearchBackspace);
       page2.setAttribute(`data-ny-${kind}-page`, "on");
       (init_dialogs2(), __toCommonJS(dialogs_exports)).installDialogs();
     } catch (err) {
@@ -33614,6 +33619,7 @@ html:is([data-nymx=on],[data-ny-login],[data-ny-pending]) {
     const host = document.createElement("div");
     host.id = "njupt-miuix";
     const root = host.attachShadow({ mode: "open" });
+    root.addEventListener("keydown", keepSearchBackspace);
     document.body.insertBefore(host, document.body.firstChild);
     function fallback() {
       page2.removeAttribute("data-nyhome");

@@ -17,6 +17,12 @@ function specialPage(path){
   if(/^\/xsxy\/xsxyqk_cxXsxyqkIndex2?\.html\/?$/i.test(path)&&document.querySelector('#bodyContainer :is(ul.treeview,#information)'))return 'study'
 }
 
+// The school's document handler sees the shadow host as a div and cancels
+// Backspace. Keep the key inside our search fields without cancelling the edit.
+function keepSearchBackspace(e){
+  if(e.key==='Backspace'&&e.target.type==='search')e.stopPropagation()
+}
+
 function mountSpecial(kind,page,style){
   const host=document.createElement('div')
   host.id=`ny-${kind}-view-host`
@@ -27,6 +33,7 @@ function mountSpecial(kind,page,style){
     if(topLevel)page.setAttribute('data-ny-special-nav','')
     if(kind==='exam')require('./exam-view.js').mountExamView({host})
     else require('./study-view.js').mountStudyView({host})
+    host.shadowRoot.addEventListener('keydown',keepSearchBackspace)
     page.setAttribute(`data-ny-${kind}-page`,'on')
     require('./dialogs.js').installDialogs()
   }catch(err){
@@ -55,6 +62,7 @@ function start(){
   const host=document.createElement('div')
   host.id='njupt-miuix'
   const root=host.attachShadow({mode:'open'})
+  root.addEventListener('keydown',keepSearchBackspace)
   document.body.insertBefore(host,document.body.firstChild)
   function fallback(){
     page.removeAttribute('data-nyhome')
